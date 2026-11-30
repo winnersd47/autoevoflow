@@ -1,0 +1,162 @@
+name: "AutoEvoFlow — Граф: предложения от бесплатных ИИ"
+
+# Часть А регулярной задачи графа («новые модели из скрайпера, которых нет в графе») на бесплатных ИИ вместо Claude.
+# См. frontend/CLAUDE.md → «Бесплатная цепочка ИИ для графа». Схема: код ищет и проверяет, модель только оформляет.
+#
+# НИЧЕГО не пишет в граф и НЕ коммитит в репозиторий (иначе каждый прогон плодил бы деплои Vercel). Результат:
+# артефакт прогона, сводка в интерфейсе Actions и комментарий в Issue «Граф: предложения и проверки бесплатных ИИ»
+# (его читают без авторизации, оттуда предложения берёт человек или Claude раз в неделю).
+#
+# Почему в Actions: из офисной сети Gemini и Groq недоступны (геоблок), здесь работают.
+# Секреты — те же, что у публикатора (Settings → Secrets and variables → Actions); новых не нужно:
+#   GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY (хотя бы один), по желанию MISTRAL_API_KEY, CEREBRAS_API_KEY, NVIDIA_API_KEY.
+#   Платные DeepSeek/Qwen/Яндекс сюда сознательно не подключены.
+#
+# Режимы запуска (Run workflow):
+#   backtest — проверка качества: те же узлы, что раньше добавил Claude, прогоняются через бесплатную цепочку и сверяются
+#              с тем, что записал Claude (год, двигатель, мощность, родители) + контрольные «ловушки» (слух, выдумка, дубль);
+#   propose  — настоящие кандидаты из очереди скрайпера (latest-cars.json берётся из кэша Actions, как у публикатора).
+# Расписание выключено до проверки качества бэктестом; потом раскомментировать schedule (между запусками публикатора).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'backtest — сверка с узлами, которые добавил Claude; propose — настоящие кандидаты скрайпера'
+        type: choice
+        options: [backtest, propose]
+        default: backtest
+      limit:
+        description: 'Сколько взять: эталонных узлов (backtest) или кандидатов (propose)'
+        default: '14'
+      no_judge:
+        description: 'Без второй модели-проверяющей (экономит квоту)'
+        type: boolean
+        default: false
+  # schedule:
+  #   - cron: '37 12 * * *'   # раз в сутки, между запусками публикатора (≈08:00 и ≈21:30 UTC)
+
+# Два прогона одновременно делили бы минутный лимит токенов Groq и дрались бы за квоту Gemini.
+concurrency:
+  group: graph-llm
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  graph-llm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GEMINI_API_KEY:     ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY:       ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      MISTRAL_API_KEY:    ${{ secrets.MISTRAL_API_KEY }}
+      CEREBRAS_API_KEY:   ${{ secrets.CEREBRAS_API_KEY }}
+      NVIDIA_API_KEY:     ${{ secrets.NVIDIA_API_KEY }}
+      MODE:               ${{ inputs.mode || 'propose' }}
+      LIMIT:              ${{ inputs.limit || '6' }}
+      NO_JUDGE:           ${{ inputs.no_judge || 'false' }}
+
+    steps:
+      - name: Проверка секретов (ИИ)
+        run: |
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$GROQ_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error title=Не заданы секреты репозитория::нужен хотя бы один из GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY"
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Зависимости не нужны: скрипты используют только встроенное в Node (fetch и т.п.).
+      - name: Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Барьеры (цитаты, числа, дубли, связи, валидатор) проверяются без сети и моделей: если они сломаны, дальше идти нельзя.
+      - name: Проверка барьеров (без сети)
+        working-directory: frontend
+        run: node scripts/test-graph-gap-fill-llm.js
+
+      # Очередь скрайпера живёт в кэше Actions (так же, как у публикатора), а не в git.
+      - name: Очередь скрайпера из кэша
+        if: ${{ env.MODE == 'propose' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: frontend/public/data/latest-cars.json
+          key: latest-cars-graph-llm-${{ github.run_id }}
+          restore-keys: latest-cars-
+
+      - name: Какие кандидаты уже смотрели (кэш)
+        if: ${{ env.MODE == 'propose' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: frontend/public/data/graph-llm-state.json
+          key: graph-llm-state-restore-${{ github.run_id }}
+          restore-keys: graph-llm-state-
+
+      - name: Бэктест против Claude
+        if: ${{ env.MODE == 'backtest' }}
+        working-directory: frontend
+        run: |
+          [[ "$LIMIT" =~ ^[0-9]+$ ]] || LIMIT=14
+          FLAGS=""; [ "$NO_JUDGE" = "true" ] && FLAGS="--no-judge"
+          node scripts/backtest-graph-gap-fill.js --limit="$LIMIT" --out="$RUNNER_TEMP/graph-llm-result.json" --md="$RUNNER_TEMP/graph-llm-summary.md" $FLAGS
+
+      - name: Предложения по кандидатам скрайпера
+        if: ${{ env.MODE == 'propose' }}
+        working-directory: frontend
+        run: |
+          [[ "$LIMIT" =~ ^[0-9]+$ ]] || LIMIT=6
+          FLAGS=""; [ "$NO_JUDGE" = "true" ] && FLAGS="--no-judge"
+          node scripts/graph-gap-fill-llm.js --limit="$LIMIT" --out="$RUNNER_TEMP/graph-llm-result.json" --md="$RUNNER_TEMP/graph-llm-summary.md" $FLAGS
+
+      - name: Запомнить, каких кандидатов уже смотрели
+        if: ${{ always() && env.MODE == 'propose' && hashFiles('frontend/public/data/graph-llm-state.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: frontend/public/data/graph-llm-state.json
+          key: graph-llm-state-${{ github.run_id }}
+
+      - name: Сводка в интерфейсе Actions
+        if: always()
+        run: |
+          if [ -s "$RUNNER_TEMP/graph-llm-summary.md" ]; then cat "$RUNNER_TEMP/graph-llm-summary.md" >> "$GITHUB_STEP_SUMMARY"; else echo "Сводки нет — смотрите лог шагов." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Артефакт прогона
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: graph-llm-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/graph-llm-result.json
+            ${{ runner.temp }}/graph-llm-summary.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      # Комментарий в Issue — читается без авторизации. По расписанию без предложений не пишем (не шуметь).
+      - name: Комментарий в Issue
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          SUMMARY="$RUNNER_TEMP/graph-llm-summary.md"
+          [ -s "$SUMMARY" ] || { echo "сводки нет — комментарий не нужен"; exit 0; }
+          if [ "$MODE" = "propose" ]; then
+            node -e "process.exit(require('$RUNNER_TEMP/graph-llm-result.json').stats.proposals > 0 ? 0 : 1)" || { echo "предложений нет — комментарий не нужен"; exit 0; }
+          fi
+          gh label create graph-llm --color 1d76db --description "Результаты бесплатных ИИ для графа" 2>/dev/null || true
+          NUM=$(gh issue list --label graph-llm --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$NUM" ]; then
+            NUM=$(gh issue create --label graph-llm --title "Граф: предложения и проверки бесплатных ИИ" \
+              --body "Сюда пишет workflow «Граф: предложения от бесплатных ИИ»: результаты бэктеста и очередь предложений новых узлов. Граф они НЕ меняют — подтверждает человек." | grep -oE '[0-9]+$')
+          fi
+          { echo "Прогон: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID (режим: $MODE)"; echo; head -c 60000 "$SUMMARY"; } > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$NUM" --body-file "$RUNNER_TEMP/comment.md"
