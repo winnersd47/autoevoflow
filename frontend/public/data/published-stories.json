@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "modelKey": "ram__trx__2027",
+      "id": "tn-3768-trx-owner-has-ordered-2027-ram-trx-wondering-if-04cd3b",
+      "brand": "Ram",
+      "brandSlug": "ram",
+      "name": "2027 Ram TRX",
+      "fullName": "2027 Ram TRX",
+      "year": 2027,
+      "story": "🏛 <b>ИСТОРИЯ</b>\nВ группе владельцев Ram TRX обсуждалась покупка нового <i>Ram 1500 TRX SRT</i> вместо уже имеющегося 2022 TRX.  \n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nНовая модель 2027 возвращается с <b>777 л.с.</b> и <i>supercharged 6.2L HEMI V8</i>, предлагается только в кузове 4x4 Crew Cab с кузовом длиной <b>5'7\"</b>.  \n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\nСтартовая цена указана как <b>$99 995</b>. В обсуждении упомянуто, что Ford Raptor R доступен по MSRP около <b>$120 000</b>.  \n\n🔮 <b>ПРОГНОЗ</b>\nОжидается, что дальнейшие детали о комплектациях и датах поставки будут объявлены позже.",
+      "imageUrl": "https://www.torquenews.com/sites/default/files/images/2027-ram-1500-trx-srt-optimized.jpeg",
+      "pageUrl": "https://autoevo.agc-flow.online/latest/tn-3768-trx-owner-has-ordered-2027-ram-trx-wondering-if-04cd3b",
+      "source": "torquenews",
+      "sourceLabel": "Torque News",
+      "publishedAt": "2026-11-30T07:58:57.350Z",
+      "teaserSentAt": "2026-11-30T07:58:59.076Z"
+    },
+    {
       "modelKey": "genesis__g80-hybrid__2028",
       "id": "carscoops-2328198-2028-genesis-g80-hybrid-length",
       "brand": "Genesis",
@@ -915,22 +931,7 @@
       "sourceLabel": "Road & Track",
       "publishedAt": "2026-10-27T02:04:57.889Z",
       "teaserSentAt": "2026-10-27T02:04:59.568Z"
-    },
-    {
-      "modelKey": "lamborghini__revuelto-sv__2027",
-      "id": "cad-photos-a74218841-2027-lamborghini-revuelto-sv-drive-cee4e9",
-      "brand": "Lamborghini",
-      "brandSlug": "lamborghini",
-      "name": "2027 Lamborghini Revuelto SV",
-      "fullName": "2027 Lamborghini Revuelto SV",
-      "year": 2027,
-      "story": "<b>🏛 ИСТОРИЯ</b>  \n<b>1964</b> года в <i>350 GT</i> задал фундамент: <b>270</b> л.с. на передной оси. Но истинный сдвиг — <b>1966</b>: <i>Miura</i> перенесла двигатель туда, где раньше был багажник. Это стало началом эпохи.\n\n<b>🧬 ЭВОЛЮЦИЯ</b>  \nОт <b>270</b> л.с. <i>350 GT</i> до <b>1015</b> л.с. <i>PHEV V12</i> Revuelto — прирост в <b>376%</b>. Платформа <i>Fenomeno</i> (от Revuelto → Fenomeno) дала раму с углепластиковыми элементами, а наследие <i>Miura</i> вернулось в <i>Revuelto Miura 60 Homage</i>.\n\n<b>⚡ ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>  \n<b>1065</b> л.с. <i>SV</i> против <b>1050</b> у <i>Revuelto Impavido</i> — разница в <b>15</b> л.с. Меньше, чем кажется. Но GT3-подвеска и аэродинамика дают <b>3:1</b> внизу и <b>+25%</b> сцепления. Против <i>McLaren W1</i> (<b>1200</b> л.с.) — это не про мощность, а про калибр.\n\n<b>🔮 ПРОГНОЗ</b>  \nК <b>2030</b> ожидается <i>Revuelto SV Ultra Super Trofeo</i> с топливными элементами. Гибридный V12 станет платформой для кроссовера <i>Lamborghini Lanzador</i>, а <i>Fenomeno</i>-шасси перейдёт в серийные модели.",
-      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/85924b2e-4dfe-49b3-90a9-719928b07867.jpg",
-      "pageUrl": "https://autoevo.agc-flow.online/latest/cad-photos-a74218841-2027-lamborghini-revuelto-sv-drive-cee4e9",
-      "source": "caranddriver",
-      "sourceLabel": "Car and Driver",
-      "publishedAt": "2026-10-26T20:05:14.080Z"
     }
   ],
-  "updatedAt": "2026-11-27T21:07:58.055Z"
+  "updatedAt": "2026-11-30T07:58:57.350Z"
 }
