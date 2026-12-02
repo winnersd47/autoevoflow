@@ -579,7 +579,9 @@
     "jlp-2326150-2027-toyota-sienna-hybrid-updates-mpg-specs",
     "aw-news-a74545291-2028-volvo-xc60-xc90-phev-drive-review",
     "carscoops-2328198-2028-genesis-g80-hybrid-length",
-    "tn-3768-trx-owner-has-ordered-2027-ram-trx-wondering-if-04cd3b"
+    "tn-3768-trx-owner-has-ordered-2027-ram-trx-wondering-if-04cd3b",
+    "carscoops-2331987-2028-bmw-m3-touring-spied",
+    "ncs-subaru-2027-forester_wilderness_hybrid"
   ],
   "keys": [
     "mercedes__amg-gt53:-536-hp__2027",
@@ -935,7 +937,9 @@
     "toyota__sienna__2027",
     "volvo__xc60-phev__2028",
     "genesis__g80-hybrid__2028",
-    "ram__trx__2027"
+    "ram__trx__2027",
+    "bmw__m3-touring__2028",
+    "subaru__forester-wilderness-hybrid__2027"
   ],
   "records": {
     "lexus__gs300__1994": {
@@ -3930,8 +3934,26 @@
         "tn-3768-trx-owner-has-ordered-2027-ram-trx-wondering-if-04cd3b"
       ],
       "updatedAt": "2026-11-30T07:58:59.078Z"
+    },
+    "bmw__m3-touring__2028": {
+      "messageId": 566,
+      "hasPhoto": true,
+      "channelId": "-1004431862248",
+      "ids": [
+        "carscoops-2331987-2028-bmw-m3-touring-spied"
+      ],
+      "updatedAt": "2026-12-02T02:05:21.894Z"
+    },
+    "subaru__forester-wilderness-hybrid__2027": {
+      "messageId": 567,
+      "hasPhoto": true,
+      "channelId": "-1004431862248",
+      "ids": [
+        "ncs-subaru-2027-forester_wilderness_hybrid"
+      ],
+      "updatedAt": "2026-12-02T02:05:42.225Z"
     }
   },
-  "updatedAt": "2026-11-30T07:58:59.078Z",
-  "total": 580
+  "updatedAt": "2026-12-02T02:05:42.225Z",
+  "total": 582
 }

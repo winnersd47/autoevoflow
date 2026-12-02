@@ -160,5 +160,17 @@
     "articleId": "carscoops-2328198-2028-genesis-g80-hybrid-length",
     "articleTitle": "2028 Genesis G80 Hybrid",
     "usedAt": "2026-11-27T21:07:58.055Z"
+  },
+  "bmw-m3": {
+    "source": "carscoops",
+    "articleId": "carscoops-2331987-2028-bmw-m3-touring-spied",
+    "articleTitle": "2028 BMW M3 Touring",
+    "usedAt": "2026-12-02T02:05:20.204Z"
+  },
+  "subaru-forester-wilderness-hybrid": {
+    "source": "netcarshow",
+    "articleId": "ncs-subaru-2027-forester_wilderness_hybrid",
+    "articleTitle": "Subaru Forester Wilderness Hybrid",
+    "usedAt": "2026-12-02T02:05:40.525Z"
   }
 }
