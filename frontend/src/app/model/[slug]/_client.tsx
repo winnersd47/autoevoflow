@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ChevronLeft, Network, BarChart3, Layers, Info, Sparkles } from "lucide-react";
+import { ChevronLeft, Network, BarChart3, Layers, Info, Sparkles, Gamepad2 } from "lucide-react";
 import { useModel, useModelGenerations, useModelEvolution, useAnalysis } from "@/lib/api";
 import { useDemoModel } from "@/lib/demo-data";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -12,13 +12,14 @@ import AIAnalysisPanel from "@/components/ui/AIAnalysisPanel";
 import GenerationCard from "@/components/ui/GenerationCard";
 import WallpaperGallery from "@/components/ui/WallpaperGallery";
 import NextGenDesigner from "@/components/ui/NextGenDesigner";
+import GamesTab from "@/components/ui/GamesTab";
 import dynamic from "next/dynamic";
 
 const EvolutionGraph = dynamic(() => import("@/components/graph/EvolutionGraph"), { ssr: false });
 
 // ─── Tab types ────────────────────────────────────────────────────────────────
 
-type TabId = "timeline" | "graph" | "gallery" | "analysis" | "nextgen";
+type TabId = "timeline" | "graph" | "gallery" | "games" | "analysis" | "nextgen";
 
 // ─── Spec Table ───────────────────────────────────────────────────────────────
 
@@ -56,6 +57,7 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
     { id: "timeline", label: t("model.tabTimeline"), icon: Layers },
     { id: "graph",    label: t("model.tabGraph"),    icon: Network },
     { id: "gallery",  label: t("model.tabGallery"),  icon: BarChart3 },
+    { id: "games",    label: t("model.tabGames"),    icon: Gamepad2 },
     { id: "analysis", label: t("model.tabAnalysis"), icon: Info },
     { id: "nextgen",  label: t("model.tabNextgen"),  icon: Sparkles },
   ];
@@ -212,6 +214,11 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
             {/* Gallery Tab */}
             {activeTab === "gallery" && generations && (
               <WallpaperGallery generations={generations} />
+            )}
+
+            {/* Games Tab: «Виртуальный тест-драйв» — в каких играх встречается модель (данные IGCD.net) */}
+            {activeTab === "games" && (
+              <GamesTab slug={slug} modelName={`${model.brand?.name ?? ""} ${model.name}`.trim()} />
             )}
 
             {/* AI Analysis Tab */}
