@@ -59,5 +59,7 @@ public/data/evolution/graph.backup-*.json
 
 # Local Netlify folder
 .netlify
+*.db
+*.log.err
 
 .vercel

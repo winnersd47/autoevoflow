@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
+const APP_URL =
+  process.env.URL ||                      // Netlify injects this automatically
+  process.env.NEXT_PUBLIC_APP_URL ||
+  "http://localhost:3067";
+
 const nextConfig = {
+  env: { NEXT_PUBLIC_APP_URL: APP_URL },
   images: { unoptimized: true },
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },

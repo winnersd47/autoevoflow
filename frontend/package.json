@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next dev -p 3200",
+    "dev": "cross-env NODE_OPTIONS=--max-old-space-size=4096 next dev -p 3067",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -63,6 +63,7 @@
     "zustand": "^4.5.4"
   },
   "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.16.10",
     "@types/cytoscape": "^3.21.4",
     "@types/d3": "^7.4.3",
     "@types/node": "^20.14.12",
