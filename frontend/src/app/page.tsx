@@ -3,6 +3,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { IndustryGate } from "@/components/industry/IndustryGate";
 import {
   Cpu,
   Network,
@@ -113,7 +114,7 @@ const BRANDS = [
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
-export default function HomePage() {
+function AutoHomePage() {
   const { data: stats } = useQuery<HomeStats>({ queryKey: ["home-stats"], queryFn: fetchHomeStats, staleTime: 10 * 60 * 1000 });
   const { t, locale } = useLocale();
 
@@ -784,4 +785,14 @@ function FAQSection({ t }: { t: (key: string) => string }) {
       </div>
     </section>
   )
+}
+
+// Главная для автомобилей — страница выше как есть; для других отраслей — главная выбранной отрасли
+// (переключатель отраслей в шапке, см. components/industry).
+export default function HomePage() {
+  return (
+    <IndustryGate section="home">
+      <AutoHomePage />
+    </IndustryGate>
+  );
 }

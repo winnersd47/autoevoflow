@@ -20,7 +20,7 @@ export const OG_COLORS = {
 // оверрайд на будущее (например, для staging), сейчас нигде не задан.
 export function ogSiteOrigin(): string {
   if (process.env.OG_SITE_ORIGIN) return process.env.OG_SITE_ORIGIN.replace(/\/$/, '')
-  if (process.env.NODE_ENV !== 'production') return 'http://127.0.0.1:3200'
+  if (process.env.NODE_ENV !== 'production') return 'http://127.0.0.1:3067'
   return (process.env.SITE_URL || 'https://autoevo.agc-flow.online').replace(/\/$/, '')
 }
 

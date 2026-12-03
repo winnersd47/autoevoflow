@@ -6,7 +6,7 @@ type TranslationTree = { [key: string]: string | TranslationTree }
 
 const en: TranslationTree = {
   nav: {
-    home: 'Home', brands: 'Brands', evolution: 'Evolution', latest: 'Latest', search: 'Search', compare: 'Compare', reels: 'Reels', ask: 'Ask AI',
+    home: 'Home', brands: 'Brands', evolution: 'Evolution', latest: 'Latest', search: 'Search', compare: 'Compare', reels: 'Reels', ask: 'Ask AI', community: 'Community',
     signIn: 'Sign in', signInUp: 'Sign in / Sign up', notifications: 'Notifications',
     profile: 'Profile', favorites: 'Favorites', settings: 'Settings', signOut: 'Sign out',
   },
@@ -154,7 +154,7 @@ const en: TranslationTree = {
     generationsShort: '{count} gen.', activeBadge: 'Active', discontinuedBadge: 'Discontinued',
   },
   model: {
-    tabTimeline: 'Timeline', tabGraph: 'Evolution Graph', tabGallery: 'Gallery', tabAnalysis: 'AI Analysis', tabNextgen: 'Next-Gen AI',
+    tabTimeline: 'Timeline', tabGraph: 'Evolution Graph', tabGallery: 'Gallery', tabAnalysis: 'AI Analysis', tabNextgen: 'Next-Gen AI', discuss: 'Discuss',
     tabGames: 'In Games',
     gamesTitle: 'Virtual test drive',
     gamesLead: 'Racing simulators and games recreate cars in 3D: many models can be viewed from every angle, sat in and driven. Here is where {model} appears.',
@@ -162,13 +162,12 @@ const en: TranslationTree = {
     gamesSectionRacing: 'Racing simulators and racing games',
     gamesSectionOther: 'Other games',
     gamesKindSim: 'Simulator', gamesKindRacing: 'Racing',
-    gamesShowAll: 'Show all ({count})', gamesCollapse: 'Collapse', gamesVariants: '{count} variants',
+    gamesShowAll: 'Show all ({count})', gamesCollapse: 'Collapse',
     gamesEmpty: 'No game records found for this model yet.',
-    gamesEmptyHint: 'Models are matched to the IGCD database automatically, so some may be missed; IGCD contributors also keep adding records.',
-    gamesSource: 'Data: IGCD.net (Internet Game Cars Database), a community database. The list may be incomplete: games contain background cars and models contributors have not added yet. Source:',
-    gamesOpenIgcd: 'Open in IGCD',
+    gamesEmptyHint: 'Models are matched to the car lists of games automatically, so some may be missed.',
+    gamesNote: 'The list is compiled automatically and may be incomplete: games also contain background cars and models we have not matched yet.',
     gamesPending: 'Game data for this make is still being collected.',
-    gamesPendingHint: 'The list is built from the IGCD database gradually: makes are added as they are processed.',
+    gamesPendingHint: 'The list is built gradually: makes are added as they are processed.',
     introduced: 'Introduced', ended: 'Ended', generationsLabel: 'Generations',
     notFound: 'Model Not Found', browseAll: 'Browse All Brands',
     noGraph: 'Evolution graph not available', noAnalysis: 'No AI analysis available yet.',
@@ -248,7 +247,7 @@ const en: TranslationTree = {
 
 const ru: TranslationTree = {
   nav: {
-    home: 'Главная', brands: 'Бренды', evolution: 'Эволюция', latest: 'Новинки', search: 'Поиск', compare: 'Сравнение', reels: 'Лента', ask: 'Спросить ИИ',
+    home: 'Главная', brands: 'Бренды', evolution: 'Эволюция', latest: 'Новинки', search: 'Поиск', compare: 'Сравнение', reels: 'Лента', ask: 'Спросить ИИ', community: 'Сообщество',
     signIn: 'Войти', signInUp: 'Войти / Регистрация', notifications: 'Уведомления',
     profile: 'Профиль', favorites: 'Избранное', settings: 'Настройки', signOut: 'Выйти',
   },
@@ -396,7 +395,7 @@ const ru: TranslationTree = {
     generationsShort: '{count} пок.', activeBadge: 'В производстве', discontinuedBadge: 'Снята',
   },
   model: {
-    tabTimeline: 'Хронология', tabGraph: 'Граф эволюции', tabGallery: 'Галерея', tabAnalysis: 'ИИ-анализ', tabNextgen: 'ИИ-прогноз',
+    tabTimeline: 'Хронология', tabGraph: 'Граф эволюции', tabGallery: 'Галерея', tabAnalysis: 'ИИ-анализ', tabNextgen: 'ИИ-прогноз', discuss: 'Обсудить',
     tabGames: 'В играх',
     gamesTitle: 'Виртуальный тест-драйв',
     gamesLead: 'Гоночные симуляторы и игры воссоздают автомобили в 3D: многие модели можно рассмотреть со всех сторон, сесть в салон и проверить в деле, проехав за рулём. Вот где встречается {model}.',
@@ -404,13 +403,12 @@ const ru: TranslationTree = {
     gamesSectionRacing: 'Гоночные симуляторы и гонки',
     gamesSectionOther: 'Другие игры',
     gamesKindSim: 'Симулятор', gamesKindRacing: 'Гонки',
-    gamesShowAll: 'Показать все ({count})', gamesCollapse: 'Свернуть', gamesVariants: '{count} вариантов',
+    gamesShowAll: 'Показать все ({count})', gamesCollapse: 'Свернуть',
     gamesEmpty: 'Для этой модели пока не нашли записей об играх.',
-    gamesEmptyHint: 'Модели сопоставляются с базой IGCD автоматически, поэтому часть может не найтись; кроме того, участники IGCD продолжают добавлять записи.',
-    gamesSource: 'Данные: IGCD.net (Internet Game Cars Database) — база сообщества энтузиастов. Список может быть неполным: в играх встречаются фоновые машины и модели, которые участники ещё не добавили. Источник:',
-    gamesOpenIgcd: 'Открыть в IGCD',
+    gamesEmptyHint: 'Модели сопоставляются со списками автомобилей в играх автоматически, поэтому часть может не найтись.',
+    gamesNote: 'Список составлен автоматически и может быть неполным: в играх есть и фоновые машины, и модели, которые мы пока не сопоставили.',
     gamesPending: 'Данные об играх для этой марки ещё собираются.',
-    gamesPendingHint: 'Список составляется по базе IGCD постепенно: марки добавляются по мере обработки.',
+    gamesPendingHint: 'Список составляется постепенно: марки добавляются по мере обработки.',
     introduced: 'Начало', ended: 'Конец', generationsLabel: 'Поколений',
     notFound: 'Модель не найдена', browseAll: 'Все бренды',
     noGraph: 'Граф эволюции недоступен', noAnalysis: 'ИИ-анализ ещё недоступен.',

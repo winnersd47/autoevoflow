@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { LocaleProvider } from '@/contexts/LocaleContext'
 import { useAppStore, type AuthUser } from '@/store'
+import { IndustryProvider } from '@/components/industry/IndustryContext'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -41,7 +42,7 @@ export function AppProviders({
     <QueryClientProvider client={queryClient}>
       <LocaleProvider>
         <AuthHydrator initialUser={initialUser} />
-        {children}
+        <IndustryProvider>{children}</IndustryProvider>
         {process.env['NODE_ENV'] === 'development' && <ReactQueryDevtools />}
       </LocaleProvider>
     </QueryClientProvider>

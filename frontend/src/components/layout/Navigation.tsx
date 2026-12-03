@@ -21,11 +21,13 @@ import {
   Compass,
   Clapperboard,
   MessageCircle,
+  Users,
 } from 'lucide-react'
 import { useLocale } from '@/contexts/LocaleContext'
 import { AppLogo } from '@/components/ui/AppLogo'
 import { useAppStore } from '@/store'
 import { signOut } from '@/lib/auth-client'
+import { IndustrySwitcher, AccountLink, IndustryOptions } from '@/components/industry/IndustrySwitcher'
 
 // ─── Language Switcher ─────────────────────────────────────────────────────────
 
@@ -65,6 +67,8 @@ function NavLink({
   return (
     <Link
       href={href}
+      title={label}
+      aria-label={label}
       className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200
         ${active
           ? 'text-[#00d4ff]'
@@ -72,7 +76,8 @@ function NavLink({
         }`}
     >
       <Icon className="w-4 h-4" />
-      {label}
+      {/* Подписи — только на широких экранах: десять пунктов меню иначе не помещаются (на узких остаются иконки с подсказкой) */}
+      <span className="hidden xl:inline">{label}</span>
       {active && (
         <>
           <motion.div
@@ -113,18 +118,9 @@ function UserDropdown() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
+  // Не владелец сайта: вход и аккаунт участника (форум и подписки) — на /account. Владелец входит через /login.
   if (isGuest) {
-    return (
-      <Link
-        href="/login"
-        className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold
-          bg-[#00d4ff] text-black hover:bg-[#00e8ff] hover:shadow-[0_0_16px_rgba(0,212,255,0.4)]
-          transition-all duration-200 active:scale-[0.97]"
-      >
-        <Zap className="w-4 h-4" />
-        {t('nav.signIn')}
-      </Link>
-    )
+    return <AccountLink />
   }
 
   return (
@@ -243,6 +239,14 @@ function MobileDrawer({
               </button>
             </div>
 
+            {/* Отрасль */}
+            <div className="px-3 pt-4">
+              <div className="px-1 pb-1.5 text-2xs font-semibold uppercase tracking-[0.2em] text-white/35">Отрасль</div>
+              <div className="rounded-xl border border-white/10 overflow-hidden">
+                <IndustryOptions onPick={onClose} />
+              </div>
+            </div>
+
             {/* Nav */}
             <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
               {navItems.map((item) => {
@@ -278,7 +282,7 @@ function MobileDrawer({
                 </button>
               ) : (
                 <Link
-                  href="/login"
+                  href="/account"
                   onClick={onClose}
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold
                     bg-[#00d4ff] text-black hover:bg-[#00e8ff] transition-all"
@@ -312,6 +316,7 @@ export function Navigation() {
     { label: t('nav.search'), href: '/search', icon: Search },
     { label: t('nav.compare'), href: '/compare', icon: BarChart3 },
     { label: t('nav.ask'), href: '/ask', icon: MessageCircle },
+    { label: t('nav.community'), href: '/community', icon: Users },
   ]
 
   useEffect(() => {
@@ -365,6 +370,9 @@ export function Navigation() {
               <span>{t('nav.search')}</span>
               <span className="px-1 py-0.5 rounded bg-white/8 text-white/25 text-[9px] border border-white/10">⌘K</span>
             </Link>
+
+            {/* Отрасль: переключает контент всего сайта */}
+            <IndustrySwitcher />
 
             {/* Language switcher */}
             <LanguageSwitcher />

@@ -1,0 +1,2368 @@
+{
+ "schema": 1,
+ "industry": "electronics",
+ "title": "Смартфоны, ноутбуки, видеокарты",
+ "generatedAt": "2026-11-23T07:14:23.062Z",
+ "previewFamily": "apple-iphone",
+ "categories": [
+  {
+   "id": "gpu",
+   "title": "Видеокарты"
+  },
+  {
+   "id": "phone",
+   "title": "Смартфоны"
+  },
+  {
+   "id": "laptop",
+   "title": "Ноутбуки"
+  }
+ ],
+ "companies": [
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "country": "США",
+   "color": "#76B900"
+  },
+  {
+   "id": "amd",
+   "name": "AMD",
+   "country": "США",
+   "color": "#ED1C24"
+  },
+  {
+   "id": "intel",
+   "name": "Intel",
+   "country": "США",
+   "color": "#0071C5"
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "country": "США",
+   "color": "#C7C7CC"
+  },
+  {
+   "id": "samsung",
+   "name": "Samsung",
+   "country": "Южная Корея",
+   "color": "#4F6BFF"
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "country": "США",
+   "color": "#4285F4"
+  }
+ ],
+ "families": [
+  {
+   "id": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "title": "GeForce"
+  },
+  {
+   "id": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "title": "Radeon"
+  },
+  {
+   "id": "intel-arc",
+   "company": "intel",
+   "category": "gpu",
+   "title": "Arc"
+  },
+  {
+   "id": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "title": "iPhone"
+  },
+  {
+   "id": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "title": "Galaxy S"
+  },
+  {
+   "id": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "title": "Pixel"
+  },
+  {
+   "id": "apple-macbook-air",
+   "company": "apple",
+   "category": "laptop",
+   "title": "MacBook Air"
+  },
+  {
+   "id": "apple-macbook-pro",
+   "company": "apple",
+   "category": "laptop",
+   "title": "MacBook Pro"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "gf-256",
+   "label": "GeForce 256",
+   "year": 1999,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "GeForce 256",
+    "url": "https://en.wikipedia.org/wiki/GeForce_256",
+    "qid": "Q1028816"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-2",
+   "label": "GeForce 2",
+   "year": 2000,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "GeForce 2 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_2_series",
+    "qid": "Q1028889"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-3",
+   "label": "GeForce 3",
+   "year": 2001,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "GeForce 3 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_3_series",
+    "qid": "Q1028881"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-4",
+   "label": "GeForce 4",
+   "year": 2002,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "GeForce 4 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_4_series",
+    "qid": "Q1028872"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-fx",
+   "label": "GeForce FX (5)",
+   "year": 2003,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "GeForce FX series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_FX_series",
+    "qid": "Q1028832"
+   },
+   "verified": true,
+   "verifyNote": "год найден в карточке статьи (инфобокс)"
+  },
+  {
+   "id": "gf-6",
+   "label": "GeForce 6",
+   "year": 2004,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "GeForce 6 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_6_series",
+    "qid": "Q1028865"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-7",
+   "label": "GeForce 7",
+   "year": 2005,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "GeForce 7 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_7_series",
+    "qid": "Q1028854"
+   },
+   "verified": true,
+   "verifyNote": "год найден в карточке статьи (инфобокс)"
+  },
+  {
+   "id": "gf-8",
+   "label": "GeForce 8",
+   "year": 2006,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Tesla",
+   "note": null,
+   "wiki": {
+    "title": "GeForce 8 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_8_series",
+    "qid": "Q1029536"
+   },
+   "verified": true,
+   "verifyNote": "год найден в карточке статьи (инфобокс)"
+  },
+  {
+   "id": "gf-9",
+   "label": "GeForce 9",
+   "year": 2008,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Tesla",
+   "note": null,
+   "wiki": {
+    "title": "GeForce 9 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_9_series",
+    "qid": "Q1029186"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-200",
+   "label": "GeForce 200",
+   "year": 2008,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Tesla",
+   "note": null,
+   "wiki": {
+    "title": "GeForce 200 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_200_series",
+    "qid": "Q137255"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-400",
+   "label": "GeForce 400",
+   "year": 2010,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Fermi",
+   "note": null,
+   "wiki": {
+    "title": "GeForce 400 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_400_series",
+    "qid": "Q137292"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-500",
+   "label": "GeForce 500",
+   "year": 2010,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Fermi",
+   "note": null,
+   "wiki": {
+    "title": "GeForce 500 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_500_series",
+    "qid": "Q137351"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-600",
+   "label": "GeForce 600",
+   "year": 2012,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Kepler",
+   "note": null,
+   "wiki": {
+    "title": "GeForce 600 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_600_series",
+    "qid": "Q137069"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-700",
+   "label": "GeForce 700",
+   "year": 2013,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Kepler",
+   "note": null,
+   "wiki": {
+    "title": "GeForce 700 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_700_series",
+    "qid": "Q5529420"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-900",
+   "label": "GeForce 900",
+   "year": 2014,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Maxwell",
+   "note": null,
+   "wiki": {
+    "title": "GeForce 900 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_900_series",
+    "qid": "Q16927918"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-10",
+   "label": "GeForce 10",
+   "year": 2016,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Pascal",
+   "note": null,
+   "wiki": {
+    "title": "GeForce 10 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_10_series",
+    "qid": "Q24033460"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-20",
+   "label": "GeForce 20 (RTX)",
+   "year": 2018,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Turing",
+   "note": null,
+   "wiki": {
+    "title": "GeForce RTX 20 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_RTX_20_series",
+    "qid": "Q56196481"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-16",
+   "label": "GeForce 16 (GTX)",
+   "year": 2019,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Turing",
+   "note": null,
+   "wiki": {
+    "title": "GeForce GTX 16 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_GTX_16_series",
+    "qid": "Q61866970"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-30",
+   "label": "GeForce 30",
+   "year": 2020,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Ampere",
+   "note": null,
+   "wiki": {
+    "title": "GeForce RTX 30 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_RTX_30_series",
+    "qid": "Q98822806"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-40",
+   "label": "GeForce 40",
+   "year": 2022,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Ada Lovelace",
+   "note": null,
+   "wiki": {
+    "title": "GeForce RTX 40 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_RTX_40_series",
+    "qid": "Q114058172"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gf-50",
+   "label": "GeForce 50",
+   "year": 2025,
+   "family": "nvidia-geforce",
+   "company": "nvidia",
+   "category": "gpu",
+   "platform": "Blackwell",
+   "note": null,
+   "wiki": {
+    "title": "GeForce RTX 50 series",
+    "url": "https://en.wikipedia.org/wiki/GeForce_RTX_50_series",
+    "qid": "Q128210968"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-r100",
+   "label": "Radeon R100",
+   "year": 2000,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Radeon R100 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_R100_series",
+    "qid": "Q298882"
+   },
+   "verified": true,
+   "verifyNote": "год найден в карточке статьи (инфобокс)"
+  },
+  {
+   "id": "rd-r200",
+   "label": "Radeon R200 (8000)",
+   "year": 2001,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Radeon R200 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_R200_series",
+    "qid": "Q298888"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-r300",
+   "label": "Radeon 9000 (R300)",
+   "year": 2002,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Radeon 9000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_9000_series",
+    "qid": "Q7280114"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-r400",
+   "label": "Radeon X800 (R400)",
+   "year": 2004,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Radeon X800 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_X800_series",
+    "qid": "Q7280121"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-r500",
+   "label": "Radeon X1000 (R500)",
+   "year": 2005,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Radeon X1000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_X1000_series",
+    "qid": "Q298914"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-hd2000",
+   "label": "Radeon HD 2000",
+   "year": 2007,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "TeraScale",
+   "note": null,
+   "wiki": {
+    "title": "Radeon HD 2000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_HD_2000_series",
+    "qid": "Q10366633"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-hd3000",
+   "label": "Radeon HD 3000",
+   "year": 2007,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "TeraScale",
+   "note": null,
+   "wiki": {
+    "title": "Radeon HD 3000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_HD_3000_series",
+    "qid": "Q298898"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-hd4000",
+   "label": "Radeon HD 4000",
+   "year": 2008,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "TeraScale",
+   "note": null,
+   "wiki": {
+    "title": "Radeon HD 4000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_HD_4000_series",
+    "qid": "Q4489474"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-hd5000",
+   "label": "Radeon HD 5000",
+   "year": 2009,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "TeraScale",
+   "note": null,
+   "wiki": {
+    "title": "Radeon HD 5000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_HD_5000_series",
+    "qid": "Q13218505"
+   },
+   "verified": true,
+   "verifyNote": "год найден в карточке статьи (инфобокс)"
+  },
+  {
+   "id": "rd-hd6000",
+   "label": "Radeon HD 6000",
+   "year": 2010,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "TeraScale",
+   "note": null,
+   "wiki": {
+    "title": "Radeon HD 6000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_HD_6000_series",
+    "qid": "Q294755"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-hd7000",
+   "label": "Radeon HD 7000",
+   "year": 2012,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "GCN",
+   "note": null,
+   "wiki": {
+    "title": "Radeon HD 7000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_HD_7000_series",
+    "qid": "Q294758"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-200",
+   "label": "Radeon Rx 200",
+   "year": 2013,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "GCN",
+   "note": null,
+   "wiki": {
+    "title": "Radeon 200 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_200_series",
+    "qid": "Q1256912"
+   },
+   "verified": true,
+   "verifyNote": "год найден в карточке статьи (инфобокс)"
+  },
+  {
+   "id": "rd-300",
+   "label": "Radeon 300",
+   "year": 2015,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "GCN",
+   "note": null,
+   "wiki": {
+    "title": "Radeon 300 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_300_series",
+    "qid": "Q16672015"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-rx400",
+   "label": "Radeon RX 400",
+   "year": 2016,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "GCN (Polaris)",
+   "note": null,
+   "wiki": {
+    "title": "Radeon 400 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_400_series",
+    "qid": "Q19864051"
+   },
+   "verified": true,
+   "verifyNote": "год найден в карточке статьи (инфобокс)"
+  },
+  {
+   "id": "rd-rx500",
+   "label": "Radeon RX 500",
+   "year": 2017,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "GCN (Polaris)",
+   "note": null,
+   "wiki": {
+    "title": "Radeon 500 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_500_series",
+    "qid": "Q29652955"
+   },
+   "verified": true,
+   "verifyNote": "год найден в карточке статьи (инфобокс)"
+  },
+  {
+   "id": "rd-vega",
+   "label": "Radeon RX Vega",
+   "year": 2017,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "GCN (Vega)",
+   "note": null,
+   "wiki": {
+    "title": "Radeon RX Vega series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_RX_Vega_series",
+    "qid": "Q30640197"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-vii",
+   "label": "Radeon VII",
+   "year": 2019,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "GCN (Vega)",
+   "note": null,
+   "wiki": {
+    "title": "Radeon RX Vega series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_RX_Vega_series",
+    "qid": "Q30640197"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-rx5000",
+   "label": "Radeon RX 5000",
+   "year": 2019,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "RDNA",
+   "note": null,
+   "wiki": {
+    "title": "Radeon RX 5000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_RX_5000_series",
+    "qid": "Q64167209"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-rx6000",
+   "label": "Radeon RX 6000",
+   "year": 2020,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "RDNA 2",
+   "note": null,
+   "wiki": {
+    "title": "Radeon RX 6000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_RX_6000_series",
+    "qid": "Q100887313"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-rx7000",
+   "label": "Radeon RX 7000",
+   "year": 2022,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "RDNA 3",
+   "note": null,
+   "wiki": {
+    "title": "Radeon RX 7000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_RX_7000_series",
+    "qid": "Q115051763"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "rd-rx9000",
+   "label": "Radeon RX 9000",
+   "year": 2025,
+   "family": "amd-radeon",
+   "company": "amd",
+   "category": "gpu",
+   "platform": "RDNA 4",
+   "note": null,
+   "wiki": {
+    "title": "Radeon RX 9000 series",
+    "url": "https://en.wikipedia.org/wiki/Radeon_RX_9000_series",
+    "qid": "Q131702531"
+   },
+   "verified": true,
+   "verifyNote": "год найден в карточке статьи (инфобокс)"
+  },
+  {
+   "id": "arc-alchemist",
+   "label": "Arc Alchemist (A-серия)",
+   "year": 2022,
+   "family": "intel-arc",
+   "company": "intel",
+   "category": "gpu",
+   "platform": "Xe-HPG",
+   "note": null,
+   "wiki": {
+    "title": "Intel Arc",
+    "url": "https://en.wikipedia.org/wiki/Intel_Arc",
+    "qid": "Q108523499"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "arc-battlemage",
+   "label": "Arc Battlemage (B-серия)",
+   "year": 2024,
+   "family": "intel-arc",
+   "company": "intel",
+   "category": "gpu",
+   "platform": "Xe2",
+   "note": null,
+   "wiki": {
+    "title": "Intel Arc",
+    "url": "https://en.wikipedia.org/wiki/Intel_Arc",
+    "qid": "Q108523499"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-1",
+   "label": "iPhone (1-го поколения)",
+   "year": 2007,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone (1st generation)",
+    "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+    "qid": "Q621427"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-3g",
+   "label": "iPhone 3G",
+   "year": 2008,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 3G",
+    "url": "https://en.wikipedia.org/wiki/IPhone_3G",
+    "qid": "Q300947"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-3gs",
+   "label": "iPhone 3GS",
+   "year": 2009,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 3GS",
+    "url": "https://en.wikipedia.org/wiki/IPhone_3GS",
+    "qid": "Q300859"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-4",
+   "label": "iPhone 4",
+   "year": 2010,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 4",
+    "url": "https://en.wikipedia.org/wiki/IPhone_4",
+    "qid": "Q300890"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-4s",
+   "label": "iPhone 4S",
+   "year": 2011,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 4s",
+    "url": "https://en.wikipedia.org/wiki/IPhone_4s",
+    "qid": "Q245135"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-5",
+   "label": "iPhone 5",
+   "year": 2012,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 5",
+    "url": "https://en.wikipedia.org/wiki/IPhone_5",
+    "qid": "Q61504"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-5s",
+   "label": "iPhone 5s",
+   "year": 2013,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 5s",
+    "url": "https://en.wikipedia.org/wiki/IPhone_5s",
+    "qid": "Q14850354"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-6",
+   "label": "iPhone 6",
+   "year": 2014,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 6",
+    "url": "https://en.wikipedia.org/wiki/IPhone_6",
+    "qid": "Q18010890"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-6s",
+   "label": "iPhone 6s",
+   "year": 2015,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 6s",
+    "url": "https://en.wikipedia.org/wiki/IPhone_6s",
+    "qid": "Q20962117"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-7",
+   "label": "iPhone 7",
+   "year": 2016,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 7",
+    "url": "https://en.wikipedia.org/wiki/IPhone_7",
+    "qid": "Q26831164"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-8",
+   "label": "iPhone 8",
+   "year": 2017,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 8",
+    "url": "https://en.wikipedia.org/wiki/IPhone_8",
+    "qid": "Q29480689"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-x",
+   "label": "iPhone X",
+   "year": 2017,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone X",
+    "url": "https://en.wikipedia.org/wiki/IPhone_X",
+    "qid": "Q39510168"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-xs",
+   "label": "iPhone XS",
+   "year": 2018,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone XS",
+    "url": "https://en.wikipedia.org/wiki/IPhone_XS",
+    "qid": "Q56599248"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-11",
+   "label": "iPhone 11",
+   "year": 2019,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 11",
+    "url": "https://en.wikipedia.org/wiki/IPhone_11",
+    "qid": "Q67214165"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-12",
+   "label": "iPhone 12",
+   "year": 2020,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 12",
+    "url": "https://en.wikipedia.org/wiki/IPhone_12",
+    "qid": "Q96608989"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-13",
+   "label": "iPhone 13",
+   "year": 2021,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 13",
+    "url": "https://en.wikipedia.org/wiki/IPhone_13",
+    "qid": "Q108118280"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-14",
+   "label": "iPhone 14",
+   "year": 2022,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 14",
+    "url": "https://en.wikipedia.org/wiki/IPhone_14",
+    "qid": "Q110397828"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-15",
+   "label": "iPhone 15",
+   "year": 2023,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 15",
+    "url": "https://en.wikipedia.org/wiki/IPhone_15",
+    "qid": "Q121992935"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-16",
+   "label": "iPhone 16",
+   "year": 2024,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 16",
+    "url": "https://en.wikipedia.org/wiki/IPhone_16",
+    "qid": "Q130267745"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "ip-17",
+   "label": "iPhone 17",
+   "year": 2025,
+   "family": "apple-iphone",
+   "company": "apple",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "IPhone 17",
+    "url": "https://en.wikipedia.org/wiki/IPhone_17",
+    "qid": "Q136193312"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-1",
+   "label": "Galaxy S",
+   "year": 2010,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S series",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series",
+    "qid": "Q73389"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-2",
+   "label": "Galaxy S II",
+   "year": 2011,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S II",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_II",
+    "qid": "Q154851"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-3",
+   "label": "Galaxy S III",
+   "year": 2012,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S III",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_III",
+    "qid": "Q140944"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-4",
+   "label": "Galaxy S4",
+   "year": 2013,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S4",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S4",
+    "qid": "Q5812783"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-5",
+   "label": "Galaxy S5",
+   "year": 2014,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S5",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S5",
+    "qid": "Q15618594"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-6",
+   "label": "Galaxy S6",
+   "year": 2015,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S6",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S6",
+    "qid": "Q18941713"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-7",
+   "label": "Galaxy S7",
+   "year": 2016,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S7",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S7",
+    "qid": "Q22893875"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-8",
+   "label": "Galaxy S8",
+   "year": 2017,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S8",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S8",
+    "qid": "Q28864618"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-9",
+   "label": "Galaxy S9",
+   "year": 2018,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S9",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S9",
+    "qid": "Q50102300"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-10",
+   "label": "Galaxy S10",
+   "year": 2019,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S10",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S10",
+    "qid": "Q60021939"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-20",
+   "label": "Galaxy S20",
+   "year": 2020,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S20",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S20",
+    "qid": "Q78585853"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-21",
+   "label": "Galaxy S21",
+   "year": 2021,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S21",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21",
+    "qid": "Q104537157"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-22",
+   "label": "Galaxy S22",
+   "year": 2022,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S22",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22",
+    "qid": "Q110800451"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-23",
+   "label": "Galaxy S23",
+   "year": 2023,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S23",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23",
+    "qid": "Q115127699"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-24",
+   "label": "Galaxy S24",
+   "year": 2024,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S24",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+    "qid": "Q124306770"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "gs-25",
+   "label": "Galaxy S25",
+   "year": 2025,
+   "family": "samsung-galaxy-s",
+   "company": "samsung",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Samsung Galaxy S25",
+    "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+    "qid": "Q131852338"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "px-1",
+   "label": "Pixel / Pixel XL",
+   "year": 2016,
+   "family": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Google Pixel",
+    "url": "https://en.wikipedia.org/wiki/Google_Pixel",
+    "qid": "Q25021298"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "px-2",
+   "label": "Pixel 2",
+   "year": 2017,
+   "family": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Pixel 2",
+    "url": "https://en.wikipedia.org/wiki/Pixel_2",
+    "qid": "Q41605741"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "px-3",
+   "label": "Pixel 3",
+   "year": 2018,
+   "family": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Pixel 3",
+    "url": "https://en.wikipedia.org/wiki/Pixel_3",
+    "qid": "Q57179556"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "px-4",
+   "label": "Pixel 4",
+   "year": 2019,
+   "family": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Pixel 4",
+    "url": "https://en.wikipedia.org/wiki/Pixel_4",
+    "qid": "Q70956086"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "px-5",
+   "label": "Pixel 5",
+   "year": 2020,
+   "family": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "Pixel 5",
+    "url": "https://en.wikipedia.org/wiki/Pixel_5",
+    "qid": "Q99762018"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "px-6",
+   "label": "Pixel 6",
+   "year": 2021,
+   "family": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "platform": "Google Tensor",
+   "note": null,
+   "wiki": {
+    "title": "Pixel 6",
+    "url": "https://en.wikipedia.org/wiki/Pixel_6",
+    "qid": "Q108939091"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "px-7",
+   "label": "Pixel 7",
+   "year": 2022,
+   "family": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "platform": "Google Tensor G2",
+   "note": null,
+   "wiki": {
+    "title": "Pixel 7",
+    "url": "https://en.wikipedia.org/wiki/Pixel_7",
+    "qid": "Q114438993"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "px-8",
+   "label": "Pixel 8",
+   "year": 2023,
+   "family": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "platform": "Google Tensor G3",
+   "note": null,
+   "wiki": {
+    "title": "Pixel 8",
+    "url": "https://en.wikipedia.org/wiki/Pixel_8",
+    "qid": "Q122317241"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "px-9",
+   "label": "Pixel 9",
+   "year": 2024,
+   "family": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "platform": "Google Tensor G4",
+   "note": null,
+   "wiki": {
+    "title": "Pixel 9",
+    "url": "https://en.wikipedia.org/wiki/Pixel_9",
+    "qid": "Q129065924"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "px-10",
+   "label": "Pixel 10",
+   "year": 2025,
+   "family": "google-pixel",
+   "company": "google",
+   "category": "phone",
+   "platform": "Google Tensor G5",
+   "note": null,
+   "wiki": {
+    "title": "Pixel 10",
+    "url": "https://en.wikipedia.org/wiki/Pixel_10",
+    "qid": "Q135915215"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mba-2008",
+   "label": "MacBook Air (2008)",
+   "year": 2008,
+   "family": "apple-macbook-air",
+   "company": "apple",
+   "category": "laptop",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "MacBook Air (Intel-based)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
+    "qid": "Q106743392"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mba-2010",
+   "label": "MacBook Air (2010)",
+   "year": 2010,
+   "family": "apple-macbook-air",
+   "company": "apple",
+   "category": "laptop",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "MacBook Air (Intel-based)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
+    "qid": "Q106743392"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mba-2018",
+   "label": "MacBook Air Retina (2018)",
+   "year": 2018,
+   "family": "apple-macbook-air",
+   "company": "apple",
+   "category": "laptop",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "MacBook Air (Intel-based)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Air_(Intel-based)",
+    "qid": "Q106743392"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mba-m1",
+   "label": "MacBook Air (M1)",
+   "year": 2020,
+   "family": "apple-macbook-air",
+   "company": "apple",
+   "category": "laptop",
+   "platform": "Apple M1",
+   "note": null,
+   "wiki": {
+    "title": "MacBook Air (Apple silicon)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+    "qid": "Q102127904"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mba-m2",
+   "label": "MacBook Air (M2)",
+   "year": 2022,
+   "family": "apple-macbook-air",
+   "company": "apple",
+   "category": "laptop",
+   "platform": "Apple M2",
+   "note": null,
+   "wiki": {
+    "title": "MacBook Air (Apple silicon)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+    "qid": "Q102127904"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mba-m3",
+   "label": "MacBook Air (M3)",
+   "year": 2024,
+   "family": "apple-macbook-air",
+   "company": "apple",
+   "category": "laptop",
+   "platform": "Apple M3",
+   "note": null,
+   "wiki": {
+    "title": "MacBook Air (Apple silicon)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+    "qid": "Q102127904"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mba-m4",
+   "label": "MacBook Air (M4)",
+   "year": 2025,
+   "family": "apple-macbook-air",
+   "company": "apple",
+   "category": "laptop",
+   "platform": "Apple M4",
+   "note": null,
+   "wiki": {
+    "title": "MacBook Air (Apple silicon)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+    "qid": "Q102127904"
+   },
+   "verified": false,
+   "verifyNote": "года нет во вводной части статьи — проверить вручную"
+  },
+  {
+   "id": "mbp-2006",
+   "label": "MacBook Pro (2006)",
+   "year": 2006,
+   "family": "apple-macbook-pro",
+   "company": "apple",
+   "category": "laptop",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "MacBook Pro (Intel-based)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Intel-based)",
+    "qid": "Q111956238"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mbp-2012",
+   "label": "MacBook Pro Retina (2012)",
+   "year": 2012,
+   "family": "apple-macbook-pro",
+   "company": "apple",
+   "category": "laptop",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "MacBook Pro (Intel-based)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Intel-based)",
+    "qid": "Q111956238"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mbp-2016",
+   "label": "MacBook Pro Touch Bar (2016)",
+   "year": 2016,
+   "family": "apple-macbook-pro",
+   "company": "apple",
+   "category": "laptop",
+   "platform": null,
+   "note": null,
+   "wiki": {
+    "title": "MacBook Pro (Intel-based)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Intel-based)",
+    "qid": "Q111956238"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mbp-2021",
+   "label": "MacBook Pro 14/16 (M1 Pro/Max)",
+   "year": 2021,
+   "family": "apple-macbook-pro",
+   "company": "apple",
+   "category": "laptop",
+   "platform": "Apple M1 Pro / M1 Max",
+   "note": null,
+   "wiki": {
+    "title": "MacBook Pro (Apple silicon)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+    "qid": "Q111955126"
+   },
+   "verified": true,
+   "verifyNote": "год найден во вводной части статьи"
+  },
+  {
+   "id": "mbp-2023a",
+   "label": "MacBook Pro (M2 Pro/Max)",
+   "year": 2023,
+   "family": "apple-macbook-pro",
+   "company": "apple",
+   "category": "laptop",
+   "platform": "Apple M2 Pro / M2 Max",
+   "note": null,
+   "wiki": {
+    "title": "MacBook Pro (Apple silicon)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+    "qid": "Q111955126"
+   },
+   "verified": false,
+   "verifyNote": "года нет во вводной части статьи — проверить вручную"
+  },
+  {
+   "id": "mbp-2023b",
+   "label": "MacBook Pro (M3)",
+   "year": 2023,
+   "family": "apple-macbook-pro",
+   "company": "apple",
+   "category": "laptop",
+   "platform": "Apple M3 / M3 Pro / M3 Max",
+   "note": null,
+   "wiki": {
+    "title": "MacBook Pro (Apple silicon)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+    "qid": "Q111955126"
+   },
+   "verified": false,
+   "verifyNote": "года нет во вводной части статьи — проверить вручную"
+  },
+  {
+   "id": "mbp-2024",
+   "label": "MacBook Pro (M4)",
+   "year": 2024,
+   "family": "apple-macbook-pro",
+   "company": "apple",
+   "category": "laptop",
+   "platform": "Apple M4 / M4 Pro / M4 Max",
+   "note": null,
+   "wiki": {
+    "title": "MacBook Pro (Apple silicon)",
+    "url": "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+    "qid": "Q111955126"
+   },
+   "verified": false,
+   "verifyNote": "года нет во вводной части статьи — проверить вручную"
+  }
+ ],
+ "edges": [
+  {
+   "source": "gf-256",
+   "target": "gf-2",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-2",
+   "target": "gf-3",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-3",
+   "target": "gf-4",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-4",
+   "target": "gf-fx",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-fx",
+   "target": "gf-6",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-6",
+   "target": "gf-7",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-7",
+   "target": "gf-8",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-8",
+   "target": "gf-9",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-9",
+   "target": "gf-200",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-200",
+   "target": "gf-400",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-400",
+   "target": "gf-500",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-500",
+   "target": "gf-600",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-600",
+   "target": "gf-700",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-700",
+   "target": "gf-900",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-900",
+   "target": "gf-10",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-10",
+   "target": "gf-20",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-20",
+   "target": "gf-16",
+   "type": "variant_of"
+  },
+  {
+   "source": "gf-20",
+   "target": "gf-30",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-30",
+   "target": "gf-40",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gf-40",
+   "target": "gf-50",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-r100",
+   "target": "rd-r200",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-r200",
+   "target": "rd-r300",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-r300",
+   "target": "rd-r400",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-r400",
+   "target": "rd-r500",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-r500",
+   "target": "rd-hd2000",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-hd2000",
+   "target": "rd-hd3000",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-hd3000",
+   "target": "rd-hd4000",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-hd4000",
+   "target": "rd-hd5000",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-hd5000",
+   "target": "rd-hd6000",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-hd6000",
+   "target": "rd-hd7000",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-hd7000",
+   "target": "rd-200",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-200",
+   "target": "rd-300",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-300",
+   "target": "rd-rx400",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-rx400",
+   "target": "rd-rx500",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-rx500",
+   "target": "rd-vega",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-vega",
+   "target": "rd-vii",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-vii",
+   "target": "rd-rx5000",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-rx5000",
+   "target": "rd-rx6000",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-rx6000",
+   "target": "rd-rx7000",
+   "type": "evolves_into"
+  },
+  {
+   "source": "rd-rx7000",
+   "target": "rd-rx9000",
+   "type": "evolves_into"
+  },
+  {
+   "source": "arc-alchemist",
+   "target": "arc-battlemage",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-1",
+   "target": "ip-3g",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-3g",
+   "target": "ip-3gs",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-3gs",
+   "target": "ip-4",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-4",
+   "target": "ip-4s",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-4s",
+   "target": "ip-5",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-5",
+   "target": "ip-5s",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-5s",
+   "target": "ip-6",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-6",
+   "target": "ip-6s",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-6s",
+   "target": "ip-7",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-7",
+   "target": "ip-8",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-8",
+   "target": "ip-x",
+   "type": "variant_of"
+  },
+  {
+   "source": "ip-x",
+   "target": "ip-xs",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-xs",
+   "target": "ip-11",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-11",
+   "target": "ip-12",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-12",
+   "target": "ip-13",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-13",
+   "target": "ip-14",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-14",
+   "target": "ip-15",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-15",
+   "target": "ip-16",
+   "type": "evolves_into"
+  },
+  {
+   "source": "ip-16",
+   "target": "ip-17",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-1",
+   "target": "gs-2",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-2",
+   "target": "gs-3",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-3",
+   "target": "gs-4",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-4",
+   "target": "gs-5",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-5",
+   "target": "gs-6",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-6",
+   "target": "gs-7",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-7",
+   "target": "gs-8",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-8",
+   "target": "gs-9",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-9",
+   "target": "gs-10",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-10",
+   "target": "gs-20",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-20",
+   "target": "gs-21",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-21",
+   "target": "gs-22",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-22",
+   "target": "gs-23",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-23",
+   "target": "gs-24",
+   "type": "evolves_into"
+  },
+  {
+   "source": "gs-24",
+   "target": "gs-25",
+   "type": "evolves_into"
+  },
+  {
+   "source": "px-1",
+   "target": "px-2",
+   "type": "evolves_into"
+  },
+  {
+   "source": "px-2",
+   "target": "px-3",
+   "type": "evolves_into"
+  },
+  {
+   "source": "px-3",
+   "target": "px-4",
+   "type": "evolves_into"
+  },
+  {
+   "source": "px-4",
+   "target": "px-5",
+   "type": "evolves_into"
+  },
+  {
+   "source": "px-5",
+   "target": "px-6",
+   "type": "evolves_into"
+  },
+  {
+   "source": "px-6",
+   "target": "px-7",
+   "type": "evolves_into"
+  },
+  {
+   "source": "px-7",
+   "target": "px-8",
+   "type": "evolves_into"
+  },
+  {
+   "source": "px-8",
+   "target": "px-9",
+   "type": "evolves_into"
+  },
+  {
+   "source": "px-9",
+   "target": "px-10",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mba-2008",
+   "target": "mba-2010",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mba-2010",
+   "target": "mba-2018",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mba-2018",
+   "target": "mba-m1",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mba-m1",
+   "target": "mba-m2",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mba-m2",
+   "target": "mba-m3",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mba-m3",
+   "target": "mba-m4",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mbp-2006",
+   "target": "mbp-2012",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mbp-2012",
+   "target": "mbp-2016",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mbp-2016",
+   "target": "mbp-2021",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mbp-2021",
+   "target": "mbp-2023a",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mbp-2023a",
+   "target": "mbp-2023b",
+   "type": "evolves_into"
+  },
+  {
+   "source": "mbp-2023b",
+   "target": "mbp-2024",
+   "type": "evolves_into"
+  }
+ ],
+ "meta": {
+  "source": "Курируемая родословная; годы сверены со статьями Wikipedia",
+  "notes": "verified:true означает, что год выхода найден в статье Wikipedia (во вводной части или в карточке) — необходимое, но не достаточное условие. Поле platform (архитектура/чип) курируется вручную и автоматически не сверяется.",
+  "verifiedCount": 100,
+  "totalCount": 104,
+  "offline": false
+ }
+}
