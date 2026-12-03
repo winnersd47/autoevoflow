@@ -2,11 +2,12 @@
 
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Box, Gamepad2, ExternalLink, Flag } from "lucide-react";
+import { Box, Gamepad2, Flag } from "lucide-react";
 import { useLocale } from "@/contexts/LocaleContext";
 
-// «Виртуальный тест-драйв»: в каких играх встречается модель (данные IGCD.net).
+// «Виртуальный тест-драйв»: в каких играх присутствует модель.
 // Акцент — гоночные симуляторы: в них автомобили воссозданы в 3D, их можно рассмотреть со всех сторон и проехать за рулём.
+// Показываем только соответствия «модель → игры» (название и год игры); вид игры определяется по названию (src/lib/racing-games.ts).
 
 type Kind = "sim" | "racing" | "other";
 
@@ -14,17 +15,13 @@ interface GameRow {
   title: string;
   year: number | null;
   kind: Kind;
-  vehicles: number;
-  modelYears: number[];
   generations: { id: string; label: string; year?: number }[];
-  igcdUrl: string | null;
 }
 
 interface GamesResponse {
   available: boolean;
   covered: boolean;
   multiGeneration: boolean;
-  source: { name: string; url: string; fetchedAt?: string | null };
   games: GameRow[];
   counts: { total: number; sim: number; racing: number; other: number };
 }
@@ -49,22 +46,10 @@ function GameCard({ g, showGen }: { g: GameRow; showGen: boolean }) {
         <span className={g.kind === "sim" ? "badge-primary" : "badge-surface"}>
           {g.kind === "sim" ? t("model.gamesKindSim") : t("model.gamesKindRacing")}
         </span>
-        {g.vehicles > 1 && <span className="text-xs text-text-muted">{t("model.gamesVariants", { count: g.vehicles })}</span>}
         {showGen && g.generations.map(gen => (
           <span key={gen.id} className="badge-surface">{gen.label}</span>
         ))}
       </div>
-      {g.igcdUrl && (
-        <a
-          href={g.igcdUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-auto inline-flex items-center gap-1 text-xs text-text-secondary hover:text-primary transition-colors"
-        >
-          <ExternalLink className="w-3 h-3" />
-          {t("model.gamesOpenIgcd")}
-        </a>
-      )}
     </div>
   );
 }
@@ -93,7 +78,6 @@ export default function GamesTab({ slug, modelName }: { slug: string; modelName:
   const racing = (data?.games ?? []).filter(g => g.kind !== "other");
   const other = (data?.games ?? []).filter(g => g.kind === "other");
   const visibleOther = showAll ? other : other.slice(0, OTHER_PREVIEW);
-  const source = data?.source ?? { name: "IGCD.net", url: "https://www.igcd.net/" };
 
   return (
     <div className="max-w-5xl space-y-8" data-testid="games-tab">
@@ -151,14 +135,7 @@ export default function GamesTab({ slug, modelName }: { slug: string; modelName:
                     <span className="ml-2 text-xs text-text-muted">{g.generations.map(x => x.label).join(", ")}</span>
                   )}
                 </span>
-                <span className="flex items-center gap-3 shrink-0 text-text-muted">
-                  {g.year ?? ""}
-                  {g.igcdUrl && (
-                    <a href={g.igcdUrl} target="_blank" rel="noopener noreferrer" aria-label={t("model.gamesOpenIgcd")} className="hover:text-primary transition-colors">
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </span>
+                <span className="shrink-0 text-text-muted">{g.year ?? ""}</span>
               </li>
             ))}
           </ul>
@@ -170,11 +147,8 @@ export default function GamesTab({ slug, modelName }: { slug: string; modelName:
         </section>
       )}
 
-      {/* Атрибуция источника — обязательна */}
-      <p className="text-xs text-text-muted">
-        {t("model.gamesSource")}{" "}
-        <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">{source.name}</a>
-      </p>
+      {/* Честное предупреждение: список составлен автоматически и может быть неполным */}
+      {data?.available && <p className="text-xs text-text-muted">{t("model.gamesNote")}</p>}
     </div>
   );
 }

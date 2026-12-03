@@ -216,7 +216,7 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
               <WallpaperGallery generations={generations} />
             )}
 
-            {/* Games Tab: «Виртуальный тест-драйв» — в каких играх встречается модель (данные IGCD.net) */}
+            {/* Games Tab: «Виртуальный тест-драйв» — в каких играх встречается модель */}
             {activeTab === "games" && (
               <GamesTab slug={slug} modelName={`${model.brand?.name ?? ""} ${model.name}`.trim()} />
             )}

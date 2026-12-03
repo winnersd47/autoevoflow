@@ -1,9 +1,9 @@
 /**
- * GET /api/models/[id]/games — в каких играх встречается модель (вкладка «В играх» на /model/[slug]).
+ * GET /api/models/[id]/games — в каких играх присутствует модель (вкладка «В играх» на /model/[slug]).
  *
  * [id] — тот же modelSlug (или id узла), что и у /api/models/[id]: узлы graph.json с одинаковым (modelSlug || id)
- * образуют модель, каждый узел — её поколение. Данные игр лежат по маркам в public/data/games/<brandId>.json
- * (собирает scripts/scrape-igcd.js из IGCD.net — Internet Game Cars Database; источник обязателен к показу).
+ * образуют модель, каждый узел — её поколение. Данные лежат по маркам в public/data/games/<brandId>.json (формат и сборка —
+ * scripts/build-games-data.js): только соответствия «узел графа → игры, где он встречается» (название игры и год).
  * Путь под /api/models — публичный (исключён в matcher middleware), ответ зависит только от файлов деплоя → CDN-кэш.
  */
 import { NextResponse } from 'next/server'
@@ -15,18 +15,16 @@ import path from 'path'
 export const dynamic = 'force-dynamic'
 
 interface GraphNode { id: string; label: string; year?: number; brandId: string; modelSlug?: string }
-interface StoredGame { title: string; year: number | null; vehicles: number; modelYears: number[]; vehicleIds: number[] }
 interface BrandGames {
-  fetchedAt?: string
-  nodes: Record<string, { games: StoredGame[] }>
-  shared: { nodeIds: string[]; games: StoredGame[] }[]
+  games: [string, number | null][]            // таблица игр марки: [название, год]
+  nodes: Record<string, number[]>             // id узла графа → номера игр из таблицы
+  shared: { nodeIds: string[]; games: number[] }[] // модель присутствует, а поколение неизвестно
 }
 interface GameRow {
-  title: string; year: number | null; kind: GameKind; vehicles: number; modelYears: number[]
-  generations: { id: string; label: string; year?: number }[]; igcdUrl: string | null
+  title: string; year: number | null; kind: GameKind
+  generations: { id: string; label: string; year?: number }[]
 }
 
-const IGCD_URL = 'https://www.igcd.net/'
 const DATA = path.join(process.cwd(), 'public', 'data')
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9а-яё]+/g, '')
 
@@ -48,18 +46,17 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
 
   const rows = new Map<string, GameRow>()
   const ids = new Set(group.map(n => n.id))
-  const add = (g: StoredGame, node?: GraphNode) => {
-    const k = `${norm(g.title)}|${g.year ?? 0}`
+  const add = (i: number, node?: GraphNode) => {
+    const g = brand?.games?.[i]
+    if (!g) return
+    const k = `${norm(g[0])}|${g[1] ?? 0}`
     let r = rows.get(k)
-    if (!r) { r = { title: g.title, year: g.year, kind: classifyGame(g.title), vehicles: 0, modelYears: [], generations: [], igcdUrl: null }; rows.set(k, r) }
-    r.vehicles += g.vehicles
-    for (const y of g.modelYears) if (!r.modelYears.includes(y)) r.modelYears.push(y)
+    if (!r) { r = { title: g[0], year: g[1], kind: classifyGame(g[0]), generations: [] }; rows.set(k, r) }
     if (node && !r.generations.some(x => x.id === node.id)) r.generations.push({ id: node.id, label: node.label, year: node.year })
-    if (!r.igcdUrl && g.vehicleIds?.length) r.igcdUrl = `${IGCD_URL}vehicle.php?id=${g.vehicleIds[0]}`
   }
   if (brand) {
-    for (const n of group) for (const g of brand.nodes[n.id]?.games ?? []) add(g, n)
-    for (const s of brand.shared ?? []) if (s.nodeIds.some(id => ids.has(id))) for (const g of s.games) add(g)
+    for (const n of group) for (const i of brand.nodes?.[n.id] ?? []) add(i, n)
+    for (const s of brand.shared ?? []) if (s.nodeIds.some(id => ids.has(id))) for (const i of s.games) add(i)
   }
 
   const games = Array.from(rows.values()).sort((a, b) =>
@@ -73,9 +70,8 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
   return NextResponse.json({
     slug: key,
     available: games.length > 0,
-    covered: brand !== null, // false = данные по этой марке ещё не собраны (обход IGCD идёт постепенно), true = марка обработана
+    covered: brand !== null, // false = данные по этой марке ещё не собраны, true = марка обработана
     multiGeneration: group.length > 1,
-    source: { name: 'IGCD.net', url: IGCD_URL, fetchedAt: brand?.fetchedAt ?? null },
     games,
     counts,
   }, { headers: games.length ? CDN_CACHE_DATA : CDN_CACHE_MISS })
