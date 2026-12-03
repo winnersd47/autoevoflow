@@ -10,7 +10,7 @@ import { useLocale } from "@/contexts/LocaleContext";
 import Timeline from "@/components/ui/Timeline";
 import AIAnalysisPanel from "@/components/ui/AIAnalysisPanel";
 import GenerationCard from "@/components/ui/GenerationCard";
-import WallpaperGallery from "@/components/ui/WallpaperGallery";
+import PhotoGallery from "@/components/ui/PhotoGallery";
 import NextGenDesigner from "@/components/ui/NextGenDesigner";
 import GamesTab from "@/components/ui/GamesTab";
 import dynamic from "next/dynamic";
@@ -213,7 +213,7 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
 
             {/* Gallery Tab */}
             {activeTab === "gallery" && generations && (
-              <WallpaperGallery generations={generations} />
+              <PhotoGallery slug={slug} generations={generations} />
             )}
 
             {/* Games Tab: «Виртуальный тест-драйв» — в каких играх встречается модель */}

@@ -127,39 +127,38 @@ function ReelCardView({ card, priority, onBroken }: { card: ReelCard; priority: 
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-surface flex flex-col justify-end snap-start"
+      className="relative w-full overflow-hidden flex items-center justify-center snap-start"
       style={{ height: CARD_HEIGHT }}
     >
-      {/* Фото — через внутренний прокси, никогда напрямую на caricos/netcarshow.
-          heroImageUrl/thumbnailUrl в model-JSON гарантирует только то, что ссылка
-          ЕСТЬ, а не что она ещё жива (сайты-источники переезжают/404-ят) — при
-          реальной ошибке загрузки карточку удаляем из ленты (onBroken), а не
-          показываем сломанное превью. */}
-      {!imgError ? (
-        <>
-          <Image
-            src={imageUrl}
-            alt={card.title}
-            fill
-            priority={priority}
-            sizes="100vw"
-            className="object-cover"
-            onError={() => { setImgError(true); onBroken() }}
-          />
-          {/* Тёмный скрим снизу — для читаемости текста поверх фото */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/5 pointer-events-none" />
-        </>
-      ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-surface-elevated to-surface">
-          <Car className="w-16 h-16 text-primary/20" />
+      <div className="w-full max-w-3xl px-4 sm:px-6 flex flex-col gap-5">
+        {/* Фото — компактный блок 16:9, а не на весь экран (по просьбе владельца 03.12.2026): высота не больше
+            46% высоты окна, чтобы под фото всегда помещались название и кнопка. Через внутренний прокси, никогда
+            напрямую на caricos/netcarshow. heroImageUrl/thumbnailUrl в model-JSON гарантирует только то, что ссылка
+            ЕСТЬ, а не что она ещё жива (сайты-источники переезжают/404-ят) — при реальной ошибке загрузки карточку
+            удаляем из ленты (onBroken), а не показываем сломанное превью. */}
+        <div className="relative w-full aspect-video max-h-[46dvh] rounded-2xl overflow-hidden bg-surface border border-border shadow-xl">
+          {!imgError ? (
+            <Image
+              src={imageUrl}
+              alt={card.title}
+              fill
+              priority={priority}
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="object-cover"
+              onError={() => { setImgError(true); onBroken() }}
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-surface-elevated to-surface">
+              <Car className="w-16 h-16 text-primary/20" />
+            </div>
+          )}
         </div>
-      )}
 
       {/* Контент — брендирование, название, год, спеки, переход на карточку модели */}
-      <div className="relative z-10 w-full px-5 pb-12 sm:px-10 sm:pb-16 flex flex-col gap-3">
+      <div className="w-full flex flex-col gap-3">
         {card.brandName && <span className="section-label w-fit">{card.brandName}</span>}
 
-        <h2 className="font-display text-3xl sm:text-5xl font-black text-text-primary leading-[1.08] max-w-[95%]">
+        <h2 className="font-display text-2xl sm:text-4xl font-black text-text-primary leading-[1.1]">
           {card.title}
         </h2>
 
@@ -190,6 +189,7 @@ function ReelCardView({ card, priority, onBroken }: { card: ReelCard; priority: 
           Подробнее
           <ArrowRight className="w-4 h-4" />
         </Link>
+      </div>
       </div>
     </section>
   )
