@@ -30,8 +30,7 @@ import {
   Mail,
   MessagesSquare,
 } from "lucide-react";
-import { usePlatformStats } from "@/lib/api";
-import type { PlatformStats } from "@/lib/types";
+import { useQuery } from "@tanstack/react-query";
 import { useLocale } from "@/contexts/LocaleContext";
 import dynamic from "next/dynamic";
 import { AppMark as AppLogoMark } from "@/components/ui/AppLogo";
@@ -64,19 +63,27 @@ function AnimatedCounter({ target, label, suffix = "" }: { target: number; label
   );
 }
 
-// ─── Stat Fallback ────────────────────────────────────────────────────────────
+// ─── Честные цифры и факты для главной ────────────────────────────────────────
+// Считаются по данным графа (GET /api/stats/platform). Выдуманных запасных значений нет: пока данных нет, блоки цифр и фактов не показываются.
 
-const DEMO_STATS: PlatformStats = {
-  totalBrands: 142,
-  totalModels: 3_847,
-  totalGenerations: 18_230,
-  totalImages: 94_560,
-  totalAnalyses: 7_812,
-  evolutionConnections: 42_180,
-  countriesRepresented: 38,
-  yearRange: [1886, 2026],
-  lastUpdated: new Date().toISOString(),
-};
+interface HomeStats {
+  totalBrands: number;
+  totalModels: number;
+  totalGenerations: number;
+  evolutionConnections: number;
+  totalGames: number;
+  facts: {
+    oldest: { year: number; brand: string; label: string; slug: string } | null;
+    mostGenerations: { brand: string; brandId: string; count: number } | null;
+    longestChain: { count: number; brand: string; from: { label: string; year: number }; to: { label: string; year: number; slug: string } } | null;
+  };
+}
+
+async function fetchHomeStats(): Promise<HomeStats> {
+  const res = await fetch("/api/stats/platform");
+  if (!res.ok) throw new Error(`stats ${res.status}`);
+  return res.json();
+}
 
 // ─── Featured Cards are built inside HomePage using t() ──────────────────────
 
@@ -107,8 +114,7 @@ const BRANDS = [
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function HomePage() {
-  const { data: stats } = usePlatformStats();
-  const displayStats = stats ?? DEMO_STATS;
+  const { data: stats } = useQuery<HomeStats>({ queryKey: ["home-stats"], queryFn: fetchHomeStats, staleTime: 10 * 60 * 1000 });
   const { t, locale } = useLocale();
 
   const FEATURED_STORIES = [
@@ -143,6 +149,16 @@ export default function HomePage() {
       year: t("home.story3Year"),
     },
   ];
+
+  // Любопытные факты — только то, что посчитано по данным графа (см. /api/stats/platform)
+  const facts: { href: string; icon: React.ElementType; text: string }[] = [];
+  const f = stats?.facts;
+  if (f?.oldest) facts.push({ href: `/model/${f.oldest.slug}`, icon: Compass, text: t("home.factOldest", { brand: f.oldest.brand, label: f.oldest.label, year: f.oldest.year }) });
+  if (f?.mostGenerations) facts.push({ href: `/brand/${f.mostGenerations.brandId}`, icon: Car, text: t("home.factBrand", { brand: f.mostGenerations.brand, count: f.mostGenerations.count }) });
+  if (f?.longestChain) facts.push({
+    href: `/model/${f.longestChain.to.slug}`, icon: GitBranch,
+    text: t("home.factChain", { count: f.longestChain.count, brand: f.longestChain.brand, fromLabel: f.longestChain.from.label, fromYear: f.longestChain.from.year, toLabel: f.longestChain.to.label, toYear: f.longestChain.to.year }),
+  });
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -209,24 +225,25 @@ export default function HomePage() {
       </section>
 
       {/* ── Stats Bar ─────────────────────────────────────────────────────── */}
-      <section className="relative z-10 py-16 border-y border-border">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8"
-          >
-            <AnimatedCounter target={displayStats.totalBrands} label={t("home.statBrands")} />
-            <AnimatedCounter target={displayStats.totalModels} label={t("home.statModels")} />
-            <AnimatedCounter target={displayStats.totalGenerations} label={t("home.statGenerations")} />
-            <AnimatedCounter target={displayStats.totalImages} label={t("home.statImages")} suffix="+" />
-            <AnimatedCounter target={displayStats.evolutionConnections} label={t("home.statLinks")} />
-            <AnimatedCounter target={displayStats.totalAnalyses} label={t("home.statAnalyses")} />
-          </motion.div>
-        </div>
-      </section>
+      {stats && (
+        <section className="relative z-10 py-16 border-y border-border" data-testid="home-stats">
+          <div className="max-w-7xl mx-auto px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="flex flex-wrap justify-center gap-x-16 gap-y-8"
+            >
+              <AnimatedCounter target={stats.totalBrands} label={t("home.statBrands")} />
+              <AnimatedCounter target={stats.totalModels} label={t("home.statModels")} />
+              <AnimatedCounter target={stats.totalGenerations} label={t("home.statGenerations")} />
+              <AnimatedCounter target={stats.evolutionConnections} label={t("home.statLinks")} />
+              {stats.totalGames > 0 && <AnimatedCounter target={stats.totalGames} label={t("home.statGames")} />}
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* ── Featured Evolution Stories ────────────────────────────────────── */}
       <section className="relative z-10 py-24 px-6">
@@ -324,7 +341,7 @@ export default function HomePage() {
 
           <div className="text-center mt-8">
             <Link href="/brands" className="btn-ghost">
-              {t("home.viewAllBrands", { count: displayStats.totalBrands })}
+              {stats ? t("home.viewAllBrands", { count: stats.totalBrands }) : t("nav.brands")}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -616,43 +633,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Testimonials ──────────────────────────────────────────────────── */}
-      <section className="relative z-10 py-24 px-6 bg-surface/30">
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <span className="section-label block mb-3">{t('home.testimonialsBadge')}</span>
-            <h2 className="section-heading text-4xl">{t('home.testimonialsHeading')}</h2>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { text: t('home.testimonial1Text'), author: t('home.testimonial1Author'), role: t('home.testimonial1Role') },
-              { text: t('home.testimonial2Text'), author: t('home.testimonial2Author'), role: t('home.testimonial2Role') },
-              { text: t('home.testimonial3Text'), author: t('home.testimonial3Author'), role: t('home.testimonial3Role') },
-            ].map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12, duration: 0.5 }}
-                className="glass rounded-2xl border border-border p-6 flex flex-col"
-              >
-                <Quote className="w-6 h-6 text-primary/40 mb-4" />
-                <p className="text-text-secondary text-sm leading-relaxed flex-1 italic">&ldquo;{item.text}&rdquo;</p>
-                <div className="mt-5 pt-4 border-t border-border">
-                  <p className="text-sm font-semibold text-text-primary">{item.author}</p>
-                  <p className="text-xs text-text-muted">{item.role}</p>
-                </div>
-              </motion.div>
-            ))}
+      {/* ── Любопытные факты: считаются по данным графа (вместо отзывов) ──────── */}
+      {facts.length > 0 && (
+        <section className="relative z-10 py-24 px-6 bg-surface/30" data-testid="home-facts">
+          <div className="max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <span className="section-label block mb-3">{t('home.factsBadge')}</span>
+              <h2 className="section-heading text-4xl">{t('home.factsHeading')}</h2>
+            </motion.div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {facts.map((fact, i) => (
+                <motion.div
+                  key={fact.href}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.12, duration: 0.5 }}
+                >
+                  <Link
+                    href={fact.href}
+                    className="glass rounded-2xl border border-border hover:border-primary/30 transition-all duration-300 p-6 flex flex-col h-full group"
+                  >
+                    <fact.icon className="w-7 h-7 text-gold mb-4 group-hover:scale-110 transition-transform" />
+                    <p className="text-text-secondary leading-relaxed flex-1">{fact.text}</p>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── FAQ ───────────────────────────────────────────────────────────── */}
       <FAQSection t={t} />

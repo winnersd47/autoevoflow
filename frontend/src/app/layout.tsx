@@ -47,7 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#050508" />
-        <meta name="description" content="AutoEvoFlow — познавательно-развлекательный ресурс об автомобилях: родословные моделей за 140+ лет, ИИ-исследование по разделам, сравнения и виртуальный тест-драйв в играх. An educational and entertainment resource about cars: 140+ years of model lineages, AI-assisted discovery in every section, comparisons and a virtual test drive in games." />
+        <meta name="description" content="AutoEvoFlow — познавательно-развлекательный ресурс об автомобилях: родословные моделей за 100+ лет, ИИ-исследование по разделам, сравнения и виртуальный тест-драйв в играх. An educational and entertainment resource about cars: 100+ years of model lineages, AI-assisted discovery in every section, comparisons and a virtual test drive in games." />
         <link rel="icon" href="/favicon.ico" />
         <title>AutoEvoFlow — познавательно-развлекательный ресурс об автомобилях</title>
       </head>

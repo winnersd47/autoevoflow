@@ -13,7 +13,7 @@ const en: TranslationTree = {
   home: {
     badge: 'Learn · Explore · Play',
     heroTitleSub: 'The World of Cars',
-    heroText: 'An educational and entertainment resource about cars: see how cars changed over 140+ years, which legends are related, and where you can take them for a virtual spin. Flip through stories, compare models, ask questions.',
+    heroText: 'An educational and entertainment resource about cars: see how cars changed over 100+ years, which legends are related, and where you can take them for a virtual spin. Flip through stories, compare models, ask questions.',
     startExploring: 'Start Exploring', evolutionGraph: 'Evolution Graph', scroll: 'Scroll',
     statBrands: 'Brands', statModels: 'Models', statGenerations: 'Generations',
     statImages: 'Images', statLinks: 'Evolution Links', statAnalyses: 'AI Analyses',
@@ -72,14 +72,12 @@ const en: TranslationTree = {
     pricingFreePrice: '€0', pricingProPrice: '€4.99', pricingPremiumPrice: '€14.99',
     pricingFreeCta: 'Get Started', pricingProCta: 'Start Pro', pricingPremiumCta: 'Go Premium',
     pricingMostPopular: 'Most Popular',
-    // Testimonials
-    testimonialsBadge: 'Testimonials', testimonialsHeading: 'What enthusiasts say',
-    testimonial1Text: 'The evolution graph completely changed how I think about automotive design.',
-    testimonial1Author: 'Marco R.', testimonial1Role: 'Car Designer',
-    testimonial2Text: 'Finally a tool that connects the dots between different manufacturer philosophies.',
-    testimonial2Author: 'Sarah K.', testimonial2Role: 'Automotive Journalist',
-    testimonial3Text: 'The AI analysis of the Ferrari lineage was more insightful than any book I\'ve read.',
-    testimonial3Author: 'Dmitri V.', testimonial3Role: 'Collector',
+    // Curious facts (computed from the graph, GET /api/stats/platform)
+    statGames: 'Games Listed',
+    factsBadge: 'Did You Know?', factsHeading: 'Curious Facts From the Graph',
+    factOldest: 'The oldest generation in the graph is the {brand} {label} from {year}.',
+    factBrand: '{brand} holds the record for generations in the graph: {count}.',
+    factChain: 'The longest unbroken line of successors has {count} generations: from the {fromYear} {brand} {fromLabel} to the {toYear} {toLabel}.',
     // FAQ
     faqBadge: 'FAQ', faqHeading: 'Frequently asked questions',
     faqQ1: 'What data sources does AutoEvoFlow use?',
@@ -257,7 +255,7 @@ const ru: TranslationTree = {
   home: {
     badge: 'Узнавай · Исследуй · Играй',
     heroTitleSub: 'Мир автомобилей',
-    heroText: 'Познавательно-развлекательный ресурс об автомобилях: как менялись машины за 140+ лет, какие легенды в родстве и где их можно «прокатить» в играх. Листайте истории, сравнивайте модели, задавайте вопросы.',
+    heroText: 'Познавательно-развлекательный ресурс об автомобилях: как менялись машины за 100+ лет, какие легенды в родстве и где их можно «прокатить» в играх. Листайте истории, сравнивайте модели, задавайте вопросы.',
     startExploring: 'Начать исследование', evolutionGraph: 'Граф эволюции', scroll: 'Листать',
     statBrands: 'Брендов', statModels: 'Моделей', statGenerations: 'Поколений',
     statImages: 'Изображений', statLinks: 'Связей эволюции', statAnalyses: 'ИИ-анализов',
@@ -316,14 +314,12 @@ const ru: TranslationTree = {
     pricingFreePrice: '₽0', pricingProPrice: '₽490', pricingPremiumPrice: '₽1 490',
     pricingFreeCta: 'Начать бесплатно', pricingProCta: 'Подключить Pro', pricingPremiumCta: 'Подключить Premium',
     pricingMostPopular: 'Популярный',
-    // Testimonials
-    testimonialsBadge: 'Отзывы', testimonialsHeading: 'Что говорят энтузиасты',
-    testimonial1Text: 'Граф эволюции полностью изменил моё восприятие автомобильного дизайна.',
-    testimonial1Author: 'Марко Р.', testimonial1Role: 'Автомобильный дизайнер',
-    testimonial2Text: 'Наконец-то инструмент, который соединяет философии разных производителей.',
-    testimonial2Author: 'Сара К.', testimonial2Role: 'Автомобильный журналист',
-    testimonial3Text: 'ИИ-анализ линейки Ferrari оказался содержательнее любой книги, которую я читал.',
-    testimonial3Author: 'Дмитрий В.', testimonial3Role: 'Коллекционер',
+    // Любопытные факты (считаются по графу, GET /api/stats/platform)
+    statGames: 'Игр в списках',
+    factsBadge: 'А вы знали?', factsHeading: 'Любопытные факты из графа',
+    factOldest: 'Самое старое поколение в графе — {brand} {label}, {year} год.',
+    factBrand: '{brand} — рекордсмен по числу поколений в графе: {count}.',
+    factChain: 'Самая длинная непрерывная цепочка наследников — {count} поколений: от {brand} {fromLabel} ({fromYear}) до {toLabel} ({toYear}).',
     // FAQ
     faqBadge: 'Вопросы и ответы', faqHeading: 'Часто задаваемые вопросы',
     faqQ1: 'Какие источники данных использует AutoEvoFlow?',

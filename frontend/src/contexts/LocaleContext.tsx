@@ -17,7 +17,10 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const stored = localStorage.getItem('autoevoflow_locale') as Locale | null
-      if (stored === 'en' || stored === 'ru') setLocaleState(stored)
+      if (stored === 'en' || stored === 'ru') { setLocaleState(stored); return }
+      // первый визит: язык браузера — русскоязычный посетитель сразу видит русский интерфейс (выбор в переключателе сохраняется)
+      const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]
+      if (langs.some(l => /^ru\b/i.test(l || ''))) setLocaleState('ru')
     } catch { /* ignore */ }
   }, [])
 

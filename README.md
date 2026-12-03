@@ -7,7 +7,7 @@
 [![Node 20+](https://img.shields.io/badge/node-20+-green.svg)](https://nodejs.org/)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](docker/docker-compose.yml)
 
-**Learn · Explore · Play.** AutoEvoFlow is an educational and entertainment resource about cars (Russian: *познавательно-развлекательный ресурс об автомобилях*): see how cars changed over 140+ years, which legends are related, how they differ, and in which games you can take them for a virtual test drive.
+**Learn · Explore · Play.** AutoEvoFlow is an educational and entertainment resource about cars (Russian: *познавательно-развлекательный ресурс об автомобилях*): see how cars changed over 100+ years, which legends are related, how they differ, and in which games you can take them for a virtual test drive.
 
 AI is the research engine, section by section — each section has its own tool for finding unique and useful information:
 
