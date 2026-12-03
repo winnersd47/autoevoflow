@@ -47,9 +47,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#050508" />
-        <meta name="description" content="AutoEvoFlow — explore car lineages with semantic search, interactive evolution graphs and AI-powered design analysis" />
+        <meta name="description" content="AutoEvoFlow — познавательно-развлекательный ресурс об автомобилях: родословные моделей за 140+ лет, ИИ-исследование по разделам, сравнения и виртуальный тест-драйв в играх. An educational and entertainment resource about cars: 140+ years of model lineages, AI-assisted discovery in every section, comparisons and a virtual test drive in games." />
         <link rel="icon" href="/favicon.ico" />
-        <title>AutoEvoFlow</title>
+        <title>AutoEvoFlow — познавательно-развлекательный ресурс об автомобилях</title>
       </head>
       <body className={`font-sans bg-background text-text-primary antialiased min-h-screen overflow-x-hidden`}>
         <AppProviders initialUser={initialUser}>
@@ -86,7 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </span>
               </div>
               <p className="text-text-muted text-xs">
-                &copy; {new Date().getFullYear()} AutoEvoFlow. Powered by CLIP, DINOv2 &amp; Neo4j.
+                &copy; {new Date().getFullYear()} AutoEvoFlow — познавательно-развлекательный ресурс об автомобилях · An educational and entertainment resource about cars.
               </p>
               <div className="flex items-center gap-4 text-xs text-text-muted">
                 <span className="badge-primary">v0.1.0</span>

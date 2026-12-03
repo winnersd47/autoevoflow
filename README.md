@@ -1,4 +1,4 @@
-# Automotive AI Evolution Platform
+# AutoEvoFlow — an educational and entertainment resource about cars
 
 [![CI](https://github.com/your-org/automotive-ai-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/automotive-ai-platform/actions/workflows/ci.yml)
 [![Deploy](https://github.com/your-org/automotive-ai-platform/actions/workflows/deploy.yml/badge.svg)](https://github.com/your-org/automotive-ai-platform/actions/workflows/deploy.yml)
@@ -7,7 +7,22 @@
 [![Node 20+](https://img.shields.io/badge/node-20+-green.svg)](https://nodejs.org/)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](docker/docker-compose.yml)
 
-An AI-powered platform for tracking, visualizing, and analyzing the design evolution of automobiles across brands and decades. It combines computer vision (CLIP, DINOv2), graph databases (Neo4j), vector similarity search (pgvector), and large language models to create an interactive automotive design knowledge graph.
+**Learn · Explore · Play.** AutoEvoFlow is an educational and entertainment resource about cars (Russian: *познавательно-развлекательный ресурс об автомобилях*): see how cars changed over 140+ years, which legends are related, how they differ, and in which games you can take them for a virtual test drive.
+
+AI is the research engine, section by section — each section has its own tool for finding unique and useful information:
+
+| Section | AI-assisted tool | What it reveals |
+|---|---|---|
+| Evolution Graph | interactive family tree; AI helps find missing links, facts are checked against sources | hidden family ties: shared platforms, successors, who inspired whom |
+| Smart Search | search by meaning or by photo | cars you cannot name, look-alikes and relatives |
+| Comparison Lab | AI side-by-side analysis of two generations | what they share, how they differ, which path connects them |
+| Ask AI | a guide that answers from the graph data | straight answers with the facts behind them |
+| Latest | automatic news scanner with checks of what is truly new | real premieres instead of clickbait |
+| Reels | a swipeable feed of model cards | a quick way to stumble upon an unknown car |
+| Model pages | AI design analysis, next-generation forecast, "In Games" tab | where a car came from, where it is heading, where you can drive it |
+| Community | forums and live chat | answers and corrections from fellow enthusiasts |
+
+Under the hood it combines computer vision (CLIP, DINOv2), graph databases (Neo4j), vector similarity search (pgvector) and large language models to build an interactive automotive knowledge graph.
 
 ---
 

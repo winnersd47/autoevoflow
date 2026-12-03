@@ -28,6 +28,7 @@ import {
   Shield,
   RefreshCw,
   Mail,
+  MessagesSquare,
 } from "lucide-react";
 import { usePlatformStats } from "@/lib/api";
 import type { PlatformStats } from "@/lib/types";
@@ -79,15 +80,19 @@ const DEMO_STATS: PlatformStats = {
 
 // ─── Featured Cards are built inside HomePage using t() ──────────────────────
 
-// ─── Tech Stack ───────────────────────────────────────────────────────────────
+// ─── Инструменты по разделам ──────────────────────────────────────────────────
+// Позиционирование: познавательно-развлекательный ресурс, где ИИ — способ исследования: в каждом разделе свой инструмент,
+// который выявляет уникальную и полезную информацию. Тексты — i18n home.tool<Id>Name / Tool / Finds; описывать только то, что раздел реально умеет.
 
-const TECH_STACK = [
-  { icon: Brain, label: "CLIP", desc: "Vision-Language Embeddings", color: "text-primary" },
-  { icon: Sparkles, label: "DINOv2", desc: "Self-Supervised Vision", color: "text-gold" },
-  { icon: Database, label: "Neo4j", desc: "Graph Database", color: "text-success" },
-  { icon: Network, label: "pgvector", desc: "Vector Similarity", color: "text-purple-400" },
-  { icon: Cpu, label: "GPT-4o", desc: "AI Analysis", color: "text-orange-400" },
-  { icon: Globe, label: "FastAPI", desc: "High-Performance API", color: "text-pink-400" },
+const SECTION_TOOLS = [
+  { id: "Evolution", href: "/evolution", icon: Network, color: "text-primary" },
+  { id: "Search", href: "/search", icon: Search, color: "text-gold" },
+  { id: "Compare", href: "/compare", icon: BarChart3, color: "text-success" },
+  { id: "Ask", href: "/ask", icon: Brain, color: "text-purple-400" },
+  { id: "Latest", href: "/latest", icon: Zap, color: "text-orange-400" },
+  { id: "Reels", href: "/reels", icon: Sparkles, color: "text-pink-400" },
+  { id: "Models", href: "/brands", icon: Car, color: "text-primary" },
+  { id: "Community", href: "/community", icon: MessagesSquare, color: "text-gold" },
 ];
 
 // ─── Brand Logos (placeholder grid) ──────────────────────────────────────────
@@ -178,7 +183,7 @@ export default function HomePage() {
             >
               <span className="gradient-text-primary">AutoEvoFlow</span>
               <br />
-              <span className="text-text-primary">AI Platform</span>
+              <span className="text-text-primary">{t("home.heroTitleSub")}</span>
             </motion.h1>
 
             <motion.p
@@ -326,8 +331,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Technology Section ────────────────────────────────────────────── */}
-      <section className="relative z-10 py-24 px-6">
+      {/* ── Инструменты по разделам: ИИ-исследование и полезные находки ───── */}
+      <section className="relative z-10 py-24 px-6" data-testid="home-tools">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -335,26 +340,34 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <span className="section-label block mb-3">{t("home.techBadge")}</span>
-            <h2 className="section-heading text-4xl mb-4">{t("home.techHeading")}</h2>
+            <span className="section-label block mb-3">{t("home.toolsBadge")}</span>
+            <h2 className="section-heading text-4xl mb-4">{t("home.toolsHeading")}</h2>
             <p className="text-text-secondary max-w-xl mx-auto">
-              {t("home.techDesc")}
+              {t("home.toolsDesc")}
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {TECH_STACK.map((tech, i) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {SECTION_TOOLS.map((tool, i) => (
               <motion.div
-                key={tech.label}
+                key={tool.id}
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.4 }}
-                className="glass rounded-xl p-5 border border-border hover:border-primary/30 transition-all duration-300 group"
+                transition={{ delay: i * 0.06, duration: 0.4 }}
               >
-                <tech.icon className={`w-8 h-8 ${tech.color} mb-3 group-hover:scale-110 transition-transform`} />
-                <h3 className="font-display text-base font-bold text-text-primary mb-1">{tech.label}</h3>
-                <p className="text-text-muted text-sm">{tech.desc}</p>
+                <Link
+                  href={tool.href}
+                  className="glass rounded-xl p-5 border border-border hover:border-primary/30 transition-all duration-300 group flex flex-col h-full"
+                >
+                  <tool.icon className={`w-8 h-8 ${tool.color} mb-3 group-hover:scale-110 transition-transform`} />
+                  <h3 className="font-display text-base font-bold text-text-primary mb-1">{t(`home.tool${tool.id}Name`)}</h3>
+                  <p className="text-text-muted text-sm mb-3">{t(`home.tool${tool.id}Tool`)}</p>
+                  <p className="text-text-secondary text-sm mt-auto flex items-start gap-2">
+                    <Lightbulb className="w-4 h-4 text-gold shrink-0 mt-0.5" />
+                    <span>{t(`home.tool${tool.id}Finds`)}</span>
+                  </p>
+                </Link>
               </motion.div>
             ))}
           </div>
@@ -552,7 +565,7 @@ export default function HomePage() {
                 name: t('home.pricingProTitle'), price: t('home.pricingProPrice'), sub: t('home.pricingPaidPeriod'), icon: Zap, color: 'border-primary/40', highlight: true,
                 badge: t('home.pricingMostPopular'),
                 features: [
-                  'Visual Search (CLIP)',
+                  locale === 'ru' ? 'Поиск по фотографии' : 'Search by photo',
                   'AI ' + t('home.statAnalyses').toLowerCase() + ' ' + (locale === 'ru' ? 'по запросу' : 'on demand'),
                   locale === 'ru' ? 'Экспорт графа JSON / PNG' : 'Graph export JSON / PNG',
                 ],

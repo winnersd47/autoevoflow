@@ -14,7 +14,7 @@ const SECTIONS = [
   {
     num: '2',
     title: 'Description of Service',
-    text: 'AutoEvoFlow is an automotive intelligence platform that provides information about car models, evolution graphs, AI-powered design analysis, and visual search capabilities. The Service is provided on a "as-is" basis and is intended for informational and educational purposes. Some features are available on a subscription basis as described in our pricing section.',
+    text: 'AutoEvoFlow is an educational and entertainment resource about cars. It provides information about car models, evolution graphs, AI-assisted research tools in each section (analysis, comparison, questions and visual search) and a virtual test drive in games. The Service is provided on a "as-is" basis and is intended for informational, educational and entertainment purposes. Some features are available on a subscription basis as described in our pricing section.',
   },
   {
     num: '3',

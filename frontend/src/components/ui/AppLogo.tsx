@@ -186,7 +186,7 @@ export function AppLogo({
             className="font-semibold uppercase tracking-[0.18em] text-white/30"
             style={{ fontSize: sub, letterSpacing: "0.18em" }}
           >
-            AI&nbsp;EVOLUTION&nbsp;PLATFORM
+            LEARN&nbsp;·&nbsp;EXPLORE&nbsp;·&nbsp;PLAY
           </span>
         </span>
       )}
