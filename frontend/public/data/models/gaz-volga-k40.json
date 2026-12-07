@@ -16,5 +16,29 @@
   "createdAt": "2026-10-29T16:23:27.785Z",
   "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/GAZ-31_%22Volga%22_in_Minsk.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/GAZ-31_%22Volga%22_in_Minsk.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-  "updatedAt": "2026-10-29T16:23:27.785Z"
+  "updatedAt": "2026-10-29T16:23:27.785Z",
+  "nextgenPrediction": {
+    "predictedYear": 2030,
+    "confidence": 0.78,
+    "predictedHp": 235,
+    "predictedEngine": "plug-in hybrid (PHEV) 2.0L turbo + electric motor",
+    "designTrends": [
+      "Крупные матричные светодиодные фары с динамичной анимацией",
+      "Плавающий кузовной профиль с более высоким дорожным просветом",
+      "Боковые линии в виде «зубчатых» арок, подчёркивающих динамику",
+      "Экологичные материалы: переработанный алюминий, веганская кожа и биопластик",
+      "Минималистичный интерьер с бесшовным панорамным дисплеем"
+    ],
+    "techTrends": [
+      "ADAS уровня 3 с автопилотом на трассе и функцией «автопарковки»",
+      "Система OTA‑обновлений и модульный программный блок AI‑ассистента",
+      "Трёхмоторный привод с электромотором на передней оси и задним e‑axle",
+      "Солнечная крыша, подпитывающая 12‑В бортовую сеть",
+      "Интеграция 5G и V2X для коммуникации с инфраструктурой"
+    ],
+    "narrative": "Следующее поколение Volga K40 будет построено на полностью новой гибридной платформе «Эко‑Титан», объединяющей 2,0‑литровый турбодвигатель с мощным электромотором. Эта комбинация обеспечивает 235 л.с. и суммарный крутящий момент более 500 Н·м, позволяя автомобилю разгоняться до 0–100 км/ч за 6,8 секунды, при этом средний расход топлива падает до 4,5 л/100 км, а электрический диапазон достигает 80 км. Концепция «Гибридный универсал» сохраняет традиционную практичность кроссовера, но добавляет экологическую ответственность и современный цифровой опыт.\n\nДизайн K40 2030 года подчёркнут динамичными линиями и световыми элементами, которые меняются в зависимости от режима вождения. Интерьер ориентирован на «цифровой кокпит»: 15‑дюймовый изогнутый OLED‑экран, голосовой AI‑ассистент и полностью настраиваемая панель приборов. Благодаря модульному программному обеспечению, владелец может получать новые функции через OTA‑обновления, а система автономного вождения уровня 3 делает поездки более безопасными и комфортными.",
+    "imagePrompt": "Futuristic mid-size SUV crossover, 2030 model, sleek angular LED headlights, floating roof, large wheel arches, hybrid powertrain badge, sustainable material textures, panoramic digital cockpit visible through glass, set on an urban road with subtle neon lighting, ultra-realistic, high detail, cinematic lighting",
+    "marketContext": "Volga K40 PHEV 2030 позиционируется как премиум‑мейнстрим кроссовер, конкурируя с Toyota RAV4 Hybrid, Hyundai Tucson PHEV и Kia Sportage e‑Hybrid.",
+    "generatedAt": "2026-12-07T21:34:28.176Z"
+  }
 }
