@@ -1,0 +1,26 @@
+{
+  "id": "ncs-lamborghini-lamborghini-temerario-spyder",
+  "slug": "lamborghini-temerario-spyder",
+  "name": "Lamborghini Temerario Spyder",
+  "fullName": "2027 Lamborghini Temerario Spyder",
+  "brandId": "lamborghini",
+  "bodyType": "other",
+  "segment": "other",
+  "primaryMarket": "global",
+  "startYear": 2027,
+  "isActive": true,
+  "description": "The Spyder reinterprets the Temerario design language that was introduced at the model launch, with through a new architecture conceived around the open-air driving experience.",
+  "generationCount": 1,
+  "heroImageUrl": "https://www.netcarshow.com/Lamborghini-Temerario_Spyder-2027-wallpaper.jpg",
+  "thumbnailUrl": "https://www.netcarshow.com/R/Lamborghini-Temerario_Spyder-2027-thb.jpg",
+  "tags": [
+    "new",
+    "2027"
+  ],
+  "aiAnalysisAvailable": false,
+  "sourceUrl": "https://www.netcarshow.com/lamborghini/2027-temerario_spyder/",
+  "isLatest": true,
+  "scrapedAt": "2026-11-19T07:33:54.469Z",
+  "createdAt": "2026-11-19T07:34:24.020Z",
+  "updatedAt": "2026-11-19T07:34:24.020Z"
+}

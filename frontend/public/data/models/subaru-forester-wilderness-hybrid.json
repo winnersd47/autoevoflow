@@ -1,0 +1,26 @@
+{
+  "id": "ncs-subaru-subaru-forester-wilderness-hybrid",
+  "slug": "subaru-forester-wilderness-hybrid",
+  "name": "Subaru Forester Wilderness Hybrid",
+  "fullName": "2027 Subaru Forester Wilderness Hybrid",
+  "brandId": "subaru",
+  "bodyType": "other",
+  "segment": "other",
+  "primaryMarket": "global",
+  "startYear": 2027,
+  "isActive": true,
+  "description": "Subaru Forester Wilderness Hybrid utilizes longer coil springs and shock absorbers to increase ground clearance from 8.7 inches in the Forester Hybrid to 9.3 inches...",
+  "generationCount": 1,
+  "heroImageUrl": "https://www.netcarshow.com/Subaru-Forester_Wilderness_Hybrid-2027-wallpaper.jpg",
+  "thumbnailUrl": "https://www.netcarshow.com/R/Subaru-Forester_Wilderness_Hybrid-2027-thb.jpg",
+  "tags": [
+    "new",
+    "2027"
+  ],
+  "aiAnalysisAvailable": false,
+  "sourceUrl": "https://www.netcarshow.com/subaru/2027-forester_wilderness_hybrid/",
+  "isLatest": true,
+  "scrapedAt": "2026-12-02T01:18:53.346Z",
+  "createdAt": "2026-12-02T01:19:23.134Z",
+  "updatedAt": "2026-12-02T01:19:23.135Z"
+}

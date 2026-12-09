@@ -1,0 +1,26 @@
+{
+  "id": "ncs-toyota-toyota-sienna",
+  "slug": "toyota-toyota-sienna",
+  "name": "2027 Toyota Sienna",
+  "fullName": "2027 Toyota Sienna",
+  "brandId": "toyota",
+  "bodyType": "other",
+  "segment": "other",
+  "primaryMarket": "global",
+  "startYear": 2027,
+  "isActive": true,
+  "description": "In addition to Toyota's latest hybrid powertrain, the 2027 Sienna has updated steering and brakes, plus new safety features and a built-in dash cam.",
+  "generationCount": 1,
+  "heroImageUrl": "https://www.jalopnik.com/img/gallery/2027-toyota-sienna-now-gets-up-to-37-mpg-combined-and-itll-be-better-to-drive-too/intro-1795477377.jpg",
+  "thumbnailUrl": "https://www.jalopnik.com/img/gallery/2027-toyota-sienna-now-gets-up-to-37-mpg-combined-and-itll-be-better-to-drive-too/intro-1795477377.jpg",
+  "tags": [
+    "new",
+    "2027"
+  ],
+  "aiAnalysisAvailable": false,
+  "sourceUrl": "https://www.jalopnik.com/2326150/2027-toyota-sienna-hybrid-updates-mpg-specs/",
+  "isLatest": true,
+  "scrapedAt": "2026-11-24T20:04:01.933Z",
+  "createdAt": "2026-11-24T20:04:02.793Z",
+  "updatedAt": "2026-11-24T20:04:02.794Z"
+}

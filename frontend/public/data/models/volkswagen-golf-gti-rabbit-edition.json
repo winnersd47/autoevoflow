@@ -1,0 +1,26 @@
+{
+  "id": "ncs-volkswagen-volkswagen-golf-gti-rabbit-edition",
+  "slug": "volkswagen-golf-gti-rabbit-edition",
+  "name": "Volkswagen Golf GTI Rabbit Edition",
+  "fullName": "2027 Volkswagen Golf GTI Rabbit Edition",
+  "brandId": "volkswagen",
+  "bodyType": "other",
+  "segment": "other",
+  "primaryMarket": "global",
+  "startYear": 2027,
+  "isActive": true,
+  "description": "Distinguishing itself from other GTI models, the GTI Rabbit Edition boasts enthusiast-favorite blacked-out design accents, including front and rear emblems...",
+  "generationCount": 1,
+  "heroImageUrl": "https://www.netcarshow.com/Volkswagen-Golf_GTI_Rabbit_Edition-2027-wallpaper.jpg",
+  "thumbnailUrl": "https://www.netcarshow.com/R/Volkswagen-Golf_GTI_Rabbit_Edition-2027-thb.jpg",
+  "tags": [
+    "new",
+    "2027"
+  ],
+  "aiAnalysisAvailable": false,
+  "sourceUrl": "https://www.netcarshow.com/volkswagen/2027-golf_gti_rabbit_edition/",
+  "isLatest": true,
+  "scrapedAt": "2026-11-19T20:04:01.159Z",
+  "createdAt": "2026-11-19T20:04:31.052Z",
+  "updatedAt": "2026-11-19T20:04:31.053Z"
+}

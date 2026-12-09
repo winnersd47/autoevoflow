@@ -1,0 +1,26 @@
+{
+  "id": "ncs-ford-ford-mustang-gtd-1901-edition",
+  "slug": "ford-mustang-gtd-1901-edition",
+  "name": "Ford Mustang GTD 1901 Edition",
+  "fullName": "2028 Ford Mustang GTD 1901 Edition",
+  "brandId": "ford",
+  "bodyType": "other",
+  "segment": "other",
+  "primaryMarket": "global",
+  "startYear": 2028,
+  "isActive": true,
+  "description": "Mustang GTD 1901's deep Royal Red color and its broad black off-center racing stripe with a bright red centerline pay tribute to Henry Ford's very first 1901 two-cylinder race car.",
+  "generationCount": 1,
+  "heroImageUrl": "https://www.netcarshow.com/Ford-Mustang_GTD_1901_Edition-2028-wallpaper.jpg",
+  "thumbnailUrl": "https://www.netcarshow.com/R/Ford-Mustang_GTD_1901_Edition-2028-thb.jpg",
+  "tags": [
+    "new",
+    "2028"
+  ],
+  "aiAnalysisAvailable": false,
+  "sourceUrl": "https://www.netcarshow.com/ford/2028-mustang_gtd_1901_edition/",
+  "isLatest": true,
+  "scrapedAt": "2026-11-17T13:48:54.417Z",
+  "createdAt": "2026-11-17T13:49:23.965Z",
+  "updatedAt": "2026-11-17T13:49:23.966Z"
+}
