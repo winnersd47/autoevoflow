@@ -35,6 +35,9 @@ async function fetchModelName(slug: string): Promise<string | null> {
 // В href попадают только адреса https: данные наши, но ссылку вида javascript: / data: не пропускаем в любом случае
 const safeUrl = (u?: string) => (u && /^https:\/\//i.test(u) ? u : undefined);
 
+// В списке снимки маленькие (112–160 px): берём стандартный размер миниатюры Commons — 330 px вместо 1280 px, иначе страница с сотней фото тянет десятки мегабайт
+const smallThumb = (u: string) => u.replace(/\/\d+px-([^/?]+)(\?|$)/, "/330px-$1$2");
+
 const linkCls = "text-primary hover:underline underline-offset-2";
 
 export default function PhotoCredits({ slug }: { slug: string }) {
@@ -105,7 +108,7 @@ export default function PhotoCredits({ slug }: { slug: string }) {
                 return (
                   <li key={p.id} className="flex gap-3 sm:gap-4 items-start glass rounded-xl border border-border p-3" data-testid="photo-credit">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.url} alt={p.title} loading="lazy" className="w-28 sm:w-40 shrink-0 aspect-[16/10] object-cover rounded-lg bg-surface" />
+                    <img src={smallThumb(p.url)} alt={p.title} loading="lazy" className="w-28 sm:w-40 shrink-0 aspect-[16/10] object-cover rounded-lg bg-surface" />
                     <div className="min-w-0 text-sm space-y-1">
                       <div className="font-medium text-text-primary break-words">{p.title}</div>
                       <div className="text-text-secondary break-words">{ru ? "Автор" : "Author"}: {p.credit?.author || "Wikimedia Commons"}</div>

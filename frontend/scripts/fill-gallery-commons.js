@@ -16,7 +16,7 @@
  *   --only-free оставляет только лицензии без обязательной атрибуции (общественное достояние, CC0).
  * Опции: --delay=700 (мс между запросами), --force (пересобрать все), --upgrade (дособрать галереи, собранные до включения CC BY / CC BY-SA: готовые и пустые;
  *   возобновляемо — повторный запуск пропускает уже обработанные), --dry (только сопоставление, без записи), --per-node=12, --graph=путь, --out=каталог
- * Отчёт: .cache/gallery-report.json (по каждой обработанной модели: категория, число фото, причины отказа).
+ * Отчёт: .cache/gallery-report.json (по каждой обработанной модели: категория, число фото, причины отказа; в режиме --dry не пишется).
  */
 const fs = require('fs')
 const path = require('path')
@@ -126,7 +126,8 @@ async function main() {
   for (const [slug, nodes] of order) {
     try {
       const { images, perNode } = await processModel(client, slug, nodes, catCache, identity)
-      report[slug] = { at: new Date().toISOString(), photos: images.length, policy: POLICY, nodes: perNode }
+      // в режиме --dry отчёт не пишется: иначе пробный прогон пометил бы модель «обработанной» и --upgrade её пропустил бы (файл остался бы прежним)
+      if (!dry) report[slug] = { at: new Date().toISOString(), photos: images.length, policy: POLICY, nodes: perNode }
       if (images.length && !dry) {
         fs.mkdirSync(OUT, { recursive: true })
         fs.writeFileSync(path.join(OUT, `${slug}.json`), JSON.stringify({ v: 1, slug, generatedAt: new Date().toISOString(), images }))
@@ -135,11 +136,11 @@ async function main() {
       console.log(`${images.length ? '✓' : '·'} ${slug.padEnd(34)} поколений ${String(nodes.length).padStart(2)} · с категорией ${perNode.filter(p => p.category).length} · фото ${images.length}`)
     } catch (e) {
       console.error(`✗ ${slug}: ${e.message}`)
-      report[slug] = { at: new Date().toISOString(), error: e.message }
+      if (!dry) report[slug] = { at: new Date().toISOString(), error: e.message }
     }
-    if (done % 10 === 0) { fs.mkdirSync(path.dirname(REPORT), { recursive: true }); fs.writeFileSync(REPORT, JSON.stringify(report, null, 1)) }
+    if (!dry && done % 10 === 0) { fs.mkdirSync(path.dirname(REPORT), { recursive: true }); fs.writeFileSync(REPORT, JSON.stringify(report, null, 1)) }
   }
-  fs.mkdirSync(path.dirname(REPORT), { recursive: true }); fs.writeFileSync(REPORT, JSON.stringify(report, null, 1))
+  if (!dry) { fs.mkdirSync(path.dirname(REPORT), { recursive: true }); fs.writeFileSync(REPORT, JSON.stringify(report, null, 1)) }
   console.log(`\nГотово: моделей ${done}, с фото ${withPhotos}, фото всего ${total}, запросов к Commons ${client.calls}.`)
 }
 
