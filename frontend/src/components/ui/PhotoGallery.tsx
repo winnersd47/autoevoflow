@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
+import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Download } from "lucide-react";
@@ -8,8 +9,10 @@ import { useLocale } from "@/contexts/LocaleContext";
 import type { Generation } from "@/lib/types";
 import WallpaperGallery from "@/components/ui/WallpaperGallery";
 
-// Вкладка «Галерея»: просто фотографии модели (по решению владельца — без подписей авторов). Файлы фото — public/data/gallery/<modelSlug>.json
-// (scripts/fill-gallery-commons.js: только снимки без обязательной атрибуции). Нет фото — прежнее поведение: обои из данных поколений или пустое состояние.
+// Вкладка «Галерея»: просто фотографии модели (по решению владельца — без подписей авторов под снимками). Файлы фото — public/data/gallery/<modelSlug>.json
+// (scripts/fill-gallery-commons.js: Wikimedia Commons, свободные лицензии). Автор и лицензия каждого снимка показаны на отдельной странице
+// «Источники и авторы фото» (/model/<slug>/photos, PhotoCredits) — ссылка на неё под галереей; этого требуют лицензии CC BY / CC BY-SA.
+// Нет фото — прежнее поведение: обои из данных поколений или пустое состояние.
 
 interface Photo { id: string; gen: string; genLabel: string; url: string; full: string; w: number; h: number; title: string }
 interface GalleryResponse { available: boolean; images: Photo[] }
@@ -63,6 +66,7 @@ function Lightbox({ photos, index, onClose, onPrev, onNext }: { photos: Photo[];
 }
 
 export default function PhotoGallery({ slug, generations }: { slug: string; generations: Generation[] }) {
+  const { locale } = useLocale();
   const { data, isLoading } = useQuery<GalleryResponse>({
     queryKey: ["model-gallery", slug],
     queryFn: () => fetchGallery(slug),
@@ -125,6 +129,15 @@ export default function PhotoGallery({ slug, generations }: { slug: string; gene
           </div>
         </section>
       ))}
+      <div className="text-center">
+        <Link
+          href={`/model/${encodeURIComponent(slug)}/photos`}
+          className="text-xs text-white/40 hover:text-white/70 underline underline-offset-4 transition-colors"
+          data-testid="photo-credits-link"
+        >
+          {locale === "ru" ? "Источники и авторы фото" : "Photo sources and credits"}
+        </Link>
+      </div>
       <AnimatePresence>
         {open !== null && photos[open] && <Lightbox photos={photos} index={open} onClose={close} onPrev={prev} onNext={next} />}
       </AnimatePresence>

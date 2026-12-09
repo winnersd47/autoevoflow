@@ -99,4 +99,33 @@ check('имя модели из группы обязательно в назв�
   assert.equal(C.matchCategory(node, 'Category:Porsche 987 Boxster S', ['porsche']).ok, true)
 })
 
+check('выбор моделей для наполнения: по умолчанию без готового файла; --upgrade дособирает прежние и ошибочные; без категорий не пересматриваем; --force — все', () => {
+  const { selectModels } = require('./fill-gallery-commons')
+  const order = ['a', 'b', 'c', 'd', 'e', 'f'].map(k => [k, []])
+  const report = {
+    a: { nodes: [{ node: 'a1', category: 'Category:X' }] },                         // готова прежней политикой (есть файл)
+    b: { nodes: [{ node: 'b1', category: 'Category:Y' }] },                         // была пустой, но категория нашлась
+    c: { nodes: [{ node: 'c1', category: null }, { node: 'c2', category: null }] }, // категории нет ни у одного узла
+    d: { policy: 'attribution', nodes: [{ node: 'd1', category: 'Category:Z' }] },  // уже обработана новой политикой
+    e: { error: 'HTTP 500' },                                                       // прошлый раз была ошибка
+  }
+  const exists = k => k === 'a' || k === 'd'
+  const names = o => selectModels(order, { report, exists, ...o }).map(x => x[0])
+  assert.deepEqual(names({}), ['b', 'e', 'f'])
+  assert.deepEqual(names({ upgrade: true }), ['a', 'b', 'e', 'f'])
+  assert.deepEqual(names({ force: true }), ['a', 'b', 'c', 'd', 'e', 'f'])
+})
+
+check('ссылка на лицензию: http → https, недостающая строится по названию CC BY / CC BY-SA, голое «Attribution» не берётся', () => {
+  assert.equal(C.licenseLink('CC BY-SA 3.0', 'http://creativecommons.org/licenses/by-sa/3.0/'), 'https://creativecommons.org/licenses/by-sa/3.0/')
+  assert.equal(C.licenseLink('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'), 'https://creativecommons.org/licenses/by-sa/4.0')
+  assert.equal(C.licenseLink('CC BY 4.0', ''), 'https://creativecommons.org/licenses/by/4.0/')
+  assert.equal(C.licenseLink('CC BY-SA 3.0 de', ''), 'https://creativecommons.org/licenses/by-sa/3.0/de/')
+  assert.equal(C.licenseLink('Attribution', ''), '')
+  assert.equal(C.licenseLink('Public domain', ''), '')
+  assert.equal(C.acceptablePhoto(photo({ license: 'Attribution' }), { allowAttribution: true }), false)
+  assert.equal(C.acceptablePhoto(photo({ license: 'CC BY 2.0', licenseUrl: '' }), { allowAttribution: true }), true)
+  assert.equal(C.toGalleryImage({ ...photo({ license: 'CC BY-SA 3.0' }), thumbUrl: 'u', url: 'u', licenseUrl: 'http://creativecommons.org/licenses/by-sa/3.0/' }, z3c).credit.licenseUrl, 'https://creativecommons.org/licenses/by-sa/3.0/')
+})
+
 console.log(`\nПройдено проверок: ${passed}${process.exitCode ? ' — ЕСТЬ ПРОВАЛЫ' : ' — все'}`)

@@ -14,8 +14,6 @@
   "tags": [],
   "aiAnalysisAvailable": false,
   "createdAt": "2026-10-29T18:20:20.253Z",
-  "heroImageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/1993ToyotaMR2Hardtop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-  "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/1993ToyotaMR2Hardtop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "updatedAt": "2026-10-29T18:20:20.253Z",
   "nextgenPrediction": {
     "predictedYear": 2034,
@@ -40,5 +38,6 @@
     "imagePrompt": "Futuristic mid-engine sports car with sleek carbon fiber body, active rear wing, neon LED headlights, Toyota badge, set on a neon-lit city night, hyper-realistic, high detail",
     "marketContext": "Модель будет ориентирована на премиум‑сегмент спортивных гибридов, конкурируя с BMW i8, Porsche 718 Cayman и новыми электросуперкарами от Tesla и Rivian.",
     "generatedAt": "2026-11-16T10:14:28.538Z"
-  }
+  },
+  "heroLocked": true
 }

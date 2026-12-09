@@ -4,7 +4,8 @@
  *
  * Почему Commons: фото там лежат под свободными лицензиями (CC0, общественное достояние, CC BY, CC BY-SA), есть публичный API и категории по
  * моделям и кузовам («BMW Z3 M (E36/8)»). Условие лицензий BY/BY-SA — указывать автора и лицензию: они сохраняются вместе с фото и показываются
- * в галерее. Вежливость к серверу: описательный User-Agent, последовательные запросы с паузой, параметр maxlag, повтор с ожиданием при 429/503.
+ * на странице «Источники и авторы фото» (/model/<slug>/photos; подписей под самими фото нет — решение владельца). Вежливость к серверу:
+ * описательный User-Agent, последовательные запросы с паузой, параметр maxlag, повтор с ожиданием при 429/503.
  *
  * Сопоставление узла графа с категорией СТРОГОЕ (лучше пустая галерея, чем чужая машина — так получилось с героем «Z3 M», у которого лежало
  * фото Z4 G29): марка обязана быть в названии категории, все коды узла (с цифрами: z3, e36, 8) — тоже, а лишних кодов в категории быть не должно.
@@ -150,8 +151,20 @@ function bestCategory(node, candidates, brandTokens, requiredWords = []) {
 // «подписи авторов не надо, просто изображения»). Лицензии CC BY / CC BY-SA требуют указывать автора и лицензию — они берутся только с
 // опцией allowAttribution (и тогда автора нужно показывать где-то на сайте, например отдельной страницей «Источники фото»).
 const LICENSE_FREE_NO_ATTRIBUTION = /^(cc0|public domain|pd[ -]|no restrictions|copyrighted free use)/i
-const LICENSE_ATTRIBUTION = /^(cc[ -]by([ -]sa)?[ -]\d|attribution)/i
+// только CC BY / CC BY-SA с версией: голое «Attribution» (шаблон Commons без версии лицензии и без ссылки на её текст) не берём — условий из него не понять
+const LICENSE_ATTRIBUTION = /^cc[ -]by([ -]sa)?[ -]\d/i
 const LICENSE_BAD = /gfdl|non-?free|fair use|by-nc|by-nd|all rights|unknown/i
+
+/**
+ * Ссылка на текст лицензии для страницы «Источники и авторы фото». Берётся из метаданных Commons (http → https: страница показывает только https-ссылки),
+ * а если её там нет — строится для CC BY / CC BY-SA по названию («CC BY-SA 3.0 de» → …/by-sa/3.0/de/). Не получилось — пустая строка (такое фото не берём).
+ */
+function licenseLink(license, url) {
+  const u = String(url || '').trim().replace(/^http:\/\/creativecommons\.org\//i, 'https://creativecommons.org/')
+  if (/^https:\/\//i.test(u)) return u
+  const m = /^cc[ -]by(-sa|[ -]sa)?[ -](\d\.\d)(?:[ -]([a-z]{2}))?$/i.exec(String(license || '').trim())
+  return m ? `https://creativecommons.org/licenses/by${m[1] ? '-sa' : ''}/${m[2]}/${m[3] ? m[3].toLowerCase() + '/' : ''}` : ''
+}
 const TITLE_BAD = /interior|dashboard|cockpit|engine|motor\b|wheel|rim\b|detail|badge|logo|emblem|\bkey\b|seat|cluster|steering|trunk|cargo|diagram|drawing|blueprint|poster|brochure|advert|screenshot|\bmap\b|wreck|crash|burn|damaged|scrap|junk|model car|toy|lego|diecast|scale model|museum plaque|sign\b|license plate|tail ?light|headlight|exhaust/i
 
 /**
@@ -166,7 +179,7 @@ function acceptablePhoto(f, { allowAttribution = false } = {}) {
   if (TITLE_BAD.test(f.title)) return false
   const lic = f.license || ''
   if (LICENSE_BAD.test(lic)) return false
-  return LICENSE_FREE_NO_ATTRIBUTION.test(lic) || (allowAttribution && LICENSE_ATTRIBUTION.test(lic))
+  return LICENSE_FREE_NO_ATTRIBUTION.test(lic) || (allowAttribution && LICENSE_ATTRIBUTION.test(lic) && !!licenseLink(lic, f.licenseUrl))
 }
 
 /** До `limit` фото: крупные вперёд, не больше `perAuthor` от одного автора (разнообразие), без дублей. */
@@ -190,8 +203,8 @@ function toGalleryImage(f, node) {
     gen: node.id, genLabel: node.label,
     url: f.thumbUrl, full: f.url, w: f.thumbWidth, h: f.thumbHeight,
     title: f.title.replace(/^File:/i, '').replace(/\.[a-z0-9]+$/i, ''),
-    credit: { author: noAuthor ? 'Wikimedia Commons' : f.artist.slice(0, 120), license: f.license, licenseUrl: f.licenseUrl || '', pageUrl: f.pageUrl },
+    credit: { author: noAuthor ? 'Wikimedia Commons' : f.artist.slice(0, 120), license: f.license, licenseUrl: licenseLink(f.license, f.licenseUrl), pageUrl: f.pageUrl },
   }
 }
 
-module.exports = { Commons, tokens, nodeKeys, matchCategory, bestCategory, acceptablePhoto, pickPhotos, toGalleryImage, strip, identityWords, buildIdentityIndex, titleConflicts }
+module.exports = { Commons, tokens, nodeKeys, matchCategory, bestCategory, acceptablePhoto, pickPhotos, toGalleryImage, strip, identityWords, buildIdentityIndex, titleConflicts, licenseLink, LICENSE_FREE_NO_ATTRIBUTION, LICENSE_ATTRIBUTION, LICENSE_BAD }

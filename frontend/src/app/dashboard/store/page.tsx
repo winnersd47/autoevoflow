@@ -36,8 +36,8 @@ const PLANS: Plan[] = [
     price: { eur: null, rub: null },
     tagline: 'Всё необходимое для изучения',
     features: [
-      { text: 'Граф эволюции — 322 узла, 383 связи',    live: true  },
-      { text: 'Каталог 180+ моделей с историей',         live: true  },
+      { text: 'Граф эволюции автомобилей',               live: true  },
+      { text: 'Каталог моделей с историей',              live: true  },
       { text: 'AI-анализ 7 брендов (кэш)',               live: true  },
       { text: 'ДНК-радар брендов',                       live: true  },
       { text: 'Сравнение до 4 моделей',                  live: true  },

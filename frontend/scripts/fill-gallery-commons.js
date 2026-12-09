@@ -11,9 +11,11 @@
  *   node scripts/fill-gallery-commons.js --model=bmw-z3m        — одна модель (modelSlug)
  *   node scripts/fill-gallery-commons.js --limit=100            — первые N моделей по числу поколений, у которых галереи ещё нет
  *   node scripts/fill-gallery-commons.js --all                  — все модели (долго: ≈ 3 с на поколение; можно прервать — готовые файлы остаются)
- * Лицензии: по умолчанию ТОЛЬКО без обязательной атрибуции (общественное достояние, CC0) — подписи авторов на сайте не показываются; --allow-attribution
- *   добавляет CC BY / CC BY-SA (тогда автора и лицензию нужно показывать на сайте — условие этих лицензий).
- * Опции: --delay=700 (мс между запросами), --force (пересобрать готовые), --dry (только сопоставление, без записи), --per-node=12, --graph=путь, --out=каталог
+ * Лицензии: общественное достояние, CC0, CC BY, CC BY-SA. Подписей под фото на сайте нет (решение владельца 03.12.2026), а автор и лицензия каждого
+ *   снимка сохраняются в данных и показываются на странице «Источники и авторы фото» (/model/<slug>/photos) — этого требуют CC BY / CC BY-SA.
+ *   --only-free оставляет только лицензии без обязательной атрибуции (общественное достояние, CC0).
+ * Опции: --delay=700 (мс между запросами), --force (пересобрать все), --upgrade (дособрать галереи, собранные до включения CC BY / CC BY-SA: готовые и пустые;
+ *   возобновляемо — повторный запуск пропускает уже обработанные), --dry (только сопоставление, без записи), --per-node=12, --graph=путь, --out=каталог
  * Отчёт: .cache/gallery-report.json (по каждой обработанной модели: категория, число фото, причины отказа).
  */
 const fs = require('fs')
@@ -28,8 +30,9 @@ const OUT = arg('out', path.join(ROOT, 'public/data/gallery'))
 const REPORT = path.join(ROOT, '.cache', 'gallery-report.json')
 const PER_NODE = Number(arg('per-node', 12))
 const dry = flag('dry')
-// По умолчанию — только фото без обязательной атрибуции (общественное достояние, CC0): подписей авторов на сайте нет (решение владельца 03.12.2026).
-const PICK_OPTS = { allowAttribution: flag('allow-attribution') }
+// Автор и лицензия каждого снимка хранятся в данных и показываются на странице «Источники и авторы фото»; --only-free оставляет только фото без обязательной атрибуции.
+const PICK_OPTS = { allowAttribution: !flag('only-free') }
+const POLICY = PICK_OPTS.allowAttribution ? 'attribution' : 'free'
 
 const cleanQ = s => String(s || '').replace(/\s+/g, ' ').trim()
 
@@ -83,6 +86,21 @@ function refilter(graph, identity) {
   console.log(`Проверено галерей: ${files}; убрано фото с чужой моделью в названии: ${removed}; удалено пустых галерей: ${deleted}; фото осталось: ${kept}${dry ? ' (режим --dry: файлы не менялись)' : ''}`)
 }
 
+/**
+ * Какие модели обрабатывать. По умолчанию — только без готового файла. --upgrade — ещё и готовые/пустые, обработанные прежней политикой (без CC BY / CC BY-SA)
+ * или с ошибкой; уже обработанные новой политикой пропускаются (прогон возобновляем). --force — все. Модели, у которых по отчёту ни у одного узла нет
+ * категории, не пересматриваются (результат не зависит от лицензий — зря тратить запросы к Commons не нужно).
+ */
+function selectModels(order, { force = false, upgrade = false, report = {}, exists = () => false } = {}) {
+  if (force) return order
+  return order.filter(([k]) => {
+    const r = report[k]
+    if (r && Array.isArray(r.nodes) && r.nodes.length && r.nodes.every(n => !n.category)) return false
+    if (upgrade) return !(r && !r.error && r.policy === 'attribution')
+    return !exists(k)
+  })
+}
+
 async function main() {
   const graph = JSON.parse(fs.readFileSync(GRAPH, 'utf8'))
   const identity = C.buildIdentityIndex(graph.nodes)
@@ -93,7 +111,9 @@ async function main() {
   const one = arg('model', null)
   if (one) order = order.filter(([k]) => k === one)
   else order.sort((a, b) => b[1].length - a[1].length)
-  if (!flag('force')) order = order.filter(([k]) => !fs.existsSync(path.join(OUT, `${k}.json`)))
+  const report = fs.existsSync(REPORT) ? JSON.parse(fs.readFileSync(REPORT, 'utf8')) : {}
+  // --model=<slug> — явная просьба: обрабатываем эту модель всегда; в остальных режимах отбираем по отчёту и готовым файлам
+  if (!one) order = selectModels(order, { force: flag('force'), upgrade: flag('upgrade'), report, exists: k => fs.existsSync(path.join(OUT, `${k}.json`)) })
   const limit = arg('limit', null) ? Number(arg('limit')) : (flag('all') || one ? Infinity : 0)
   if (!limit) { console.log('Укажите --model=<slug>, --limit=N или --all'); process.exit(2) }
   order = order.slice(0, limit)
@@ -101,13 +121,12 @@ async function main() {
 
   const client = new C.Commons({ delayMs: Number(arg('delay', 700)) })
   const catCache = new Map()
-  const report = fs.existsSync(REPORT) ? JSON.parse(fs.readFileSync(REPORT, 'utf8')) : {}
   let done = 0, withPhotos = 0, total = 0
   console.log(`Моделей в работе: ${order.length}${dry ? ' · режим --dry' : ''} · пауза ${client.delayMs} мс`)
   for (const [slug, nodes] of order) {
     try {
       const { images, perNode } = await processModel(client, slug, nodes, catCache, identity)
-      report[slug] = { at: new Date().toISOString(), photos: images.length, nodes: perNode }
+      report[slug] = { at: new Date().toISOString(), photos: images.length, policy: POLICY, nodes: perNode }
       if (images.length && !dry) {
         fs.mkdirSync(OUT, { recursive: true })
         fs.writeFileSync(path.join(OUT, `${slug}.json`), JSON.stringify({ v: 1, slug, generatedAt: new Date().toISOString(), images }))
@@ -124,4 +143,5 @@ async function main() {
   console.log(`\nГотово: моделей ${done}, с фото ${withPhotos}, фото всего ${total}, запросов к Commons ${client.calls}.`)
 }
 
+module.exports = { selectModels }
 if (require.main === module) main().catch(e => { console.error('❌', e); process.exit(1) })

@@ -213,7 +213,8 @@ async function main() {
     if (fs.existsSync(file)) {
       try { data = JSON.parse(fs.readFileSync(file, 'utf-8')) } catch { data = null }
     }
-    if (data?.heroImageUrl || data?.thumbnailUrl) { skippedHasImage++; continue }
+    // heroLocked — подходящего фото нет (будущая/слуховая модель), нечёткий поиск подставил бы снимок другой машины: не заполнять
+    if (data?.heroLocked || data?.heroImageUrl || data?.thumbnailUrl) { skippedHasImage++; continue }
 
     processed++
     const last = nodes[0]

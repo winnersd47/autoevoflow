@@ -28,7 +28,6 @@ import {
   Shield,
   RefreshCw,
   Mail,
-  MessagesSquare,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -85,6 +84,11 @@ async function fetchHomeStats(): Promise<HomeStats> {
   return res.json();
 }
 
+/** «4 038» → «4 000+»: округление вниз для описаний тарифов — цифры по данным графа, не выдуманные. */
+function approx(n: number, locale: string): string {
+  return `${(Math.floor(n / 100) * 100).toLocaleString(locale === "ru" ? "ru-RU" : "en-US")}+`;
+}
+
 // ─── Featured Cards are built inside HomePage using t() ──────────────────────
 
 // ─── Инструменты по разделам ──────────────────────────────────────────────────
@@ -99,7 +103,6 @@ const SECTION_TOOLS = [
   { id: "Latest", href: "/latest", icon: Zap, color: "text-orange-400" },
   { id: "Reels", href: "/reels", icon: Sparkles, color: "text-pink-400" },
   { id: "Models", href: "/brands", icon: Car, color: "text-primary" },
-  { id: "Community", href: "/community", icon: MessagesSquare, color: "text-gold" },
 ];
 
 // ─── Brand Logos (placeholder grid) ──────────────────────────────────────────
@@ -444,22 +447,25 @@ export default function HomePage() {
             <div className="glass-primary rounded-3xl border border-primary/30 p-10 flex flex-col items-center gap-6
               shadow-[0_0_60px_rgba(0,212,255,0.08)]">
               <Network className="w-20 h-20 text-primary opacity-80" />
-              <div className="flex items-center gap-6 text-center">
-                <div>
-                  <p className="font-display text-3xl font-bold text-primary">322</p>
-                  <p className="text-xs text-text-muted mt-1">{t('home.graphNodes')}</p>
+              {/* цифры — по данным графа; пока данных нет, ряд не показываем (запасных выдуманных значений нет) */}
+              {stats && (
+                <div className="flex items-center gap-6 text-center">
+                  <div>
+                    <p className="font-display text-3xl font-bold text-primary">{stats.totalGenerations.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US')}</p>
+                    <p className="text-xs text-text-muted mt-1">{t('home.graphNodes')}</p>
+                  </div>
+                  <div className="w-px h-10 bg-border" />
+                  <div>
+                    <p className="font-display text-3xl font-bold text-primary">{stats.evolutionConnections.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US')}</p>
+                    <p className="text-xs text-text-muted mt-1">{t('home.graphEdges')}</p>
+                  </div>
+                  <div className="w-px h-10 bg-border" />
+                  <div>
+                    <p className="font-display text-3xl font-bold text-primary">{stats.totalBrands.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US')}</p>
+                    <p className="text-xs text-text-muted mt-1">{t('home.graphBrands')}</p>
+                  </div>
                 </div>
-                <div className="w-px h-10 bg-border" />
-                <div>
-                  <p className="font-display text-3xl font-bold text-primary">383</p>
-                  <p className="text-xs text-text-muted mt-1">{t('home.graphEdges')}</p>
-                </div>
-                <div className="w-px h-10 bg-border" />
-                <div>
-                  <p className="font-display text-3xl font-bold text-primary">11</p>
-                  <p className="text-xs text-text-muted mt-1">{t('home.graphBrands')}</p>
-                </div>
-              </div>
+              )}
               <Link href="/evolution" className="btn-primary text-base px-8 py-4">
                 <Network className="w-5 h-5" />
                 {t('home.graphOpen')}
@@ -571,10 +577,11 @@ export default function HomePage() {
               {
                 name: t('home.pricingFreeTitle'), price: t('home.pricingFreePrice'), icon: Star, color: 'border-border',
                 period: t('home.pricingFreePeriod'),
+                // цифры — по данным графа (как в блоке цифр выше); пока данных нет, числа не показываем: запасных выдуманных значений нет
                 features: [
-                  t('home.graphBadge') + ' (322 ' + t('home.graphNodes').toLowerCase() + ')',
-                  t('home.statModels') + ' 180+',
-                  'AI ' + t('home.statAnalyses') + ' (7 ' + t('nav.brands').toLowerCase() + ')',
+                  t('home.graphBadge') + (stats ? ' (' + approx(stats.totalGenerations, locale) + ' ' + t('home.graphNodes').toLowerCase() + ')' : ''),
+                  t('home.statModels') + (stats ? ' ' + approx(stats.totalModels, locale) : ''),
+                  locale === 'ru' ? 'ИИ-анализ моделей' : 'AI model analysis',
                 ],
                 cta: t('home.pricingFreeCta'), ctaHref: '/register', ctaClass: 'btn-secondary w-full justify-center',
               },
@@ -583,7 +590,7 @@ export default function HomePage() {
                 badge: t('home.pricingMostPopular'),
                 features: [
                   locale === 'ru' ? 'Поиск по фотографии' : 'Search by photo',
-                  'AI ' + t('home.statAnalyses').toLowerCase() + ' ' + (locale === 'ru' ? 'по запросу' : 'on demand'),
+                  locale === 'ru' ? 'ИИ-анализ по запросу' : 'AI analysis on demand',
                   locale === 'ru' ? 'Экспорт графа JSON / PNG' : 'Graph export JSON / PNG',
                 ],
                 cta: t('home.pricingProCta'), ctaHref: '/dashboard/store', ctaClass: 'btn-primary w-full justify-center',
