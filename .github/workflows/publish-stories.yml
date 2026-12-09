@@ -10,6 +10,11 @@ name: AutoEvoFlow — Публикация новинок авто
 #   GEMINI_API_KEY (рекомендуется) и/или GROQ_API_KEY — хотя бы один ИИ-ключ
 #   по желанию: OPENROUTER_API_KEY, DEEPSEEK_API_KEY, YANDEX_API_KEY, YANDEX_FOLDER_ID,
 #   QWEN_API_KEY, CEREBRAS_API_KEY, NVIDIA_API_KEY, MISTRAL_API_KEY
+#
+# Шаг «Проверка Telegram-бота» (frontend/scripts/check-telegram-bot.js) перед скрапером сверяет токен
+# и права бота в обоих каналах — при проблеме прогон КРАСНЫЙ и GitHub присылает письмо. Раньше ошибки
+# отправки только писались в лог (publish-new-stories.js всегда завершается кодом 0): прогон
+# оставался зелёным, а постов не было — так прошла неделя 02–09.12.2026.
 
 on:
   schedule:
@@ -80,6 +85,14 @@ jobs:
           node-version: '20'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
+
+      # Только чтение (getMe, getChat, getChatMember) — ничего не публикуется. Идёт ДО установки
+      # зависимостей, скрапера и ИИ: с мёртвым токеном они только жгли бы время и лимиты провайдеров.
+      # Секреты передаются через job-level env выше.
+      - name: Проверка Telegram-бота (токен и права в каналах)
+        if: ${{ !inputs.dry_run }}
+        working-directory: frontend
+        run: node scripts/check-telegram-bot.js
 
       - name: Install dependencies
         working-directory: frontend
