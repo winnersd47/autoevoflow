@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: autoevoflow-backend
+    env: python
+    region: frankfurt
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.render.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    preDeployCommand: alembic upgrade head
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # заполнить вручную (Neon или Render PostgreSQL)
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: ALLOWED_ORIGINS
+        value: https://autoevoflow-agc.netlify.app,https://autoevo.agc-flow.online
+      - key: REDIS_URL
+        sync: false          # опционально: Upstash Redis (бесплатно)
