@@ -13268,28 +13268,6 @@
       "hp": 480
     },
     {
-      "id": "ncs-rolls-royce-2027-rolls-royce-spectre-black-badge-series-",
-      "label": "Spectre Black Badge II",
-      "type": "generation",
-      "year": 2027,
-      "brandId": "rolls-royce",
-      "brandName": "Rolls-Royce",
-      "codeName": "2027",
-      "modelSlug": "rolls-royce-spectre-black-badge-series-ii",
-      "bodyType": "coupe",
-      "segment": "other",
-      "zone": "gt_coupe",
-      "engineType": "ev",
-      "heroImageUrl": "https://www.netcarshow.com/Rolls-Royce-Spectre_Black_Badge_Series_II-2027-wallpaper.jpg",
-      "thumbnailUrl": "https://www.netcarshow.com/R/Rolls-Royce-Spectre_Black_Badge_Series_II-2027-thb.jpg",
-      "description": "For Black Badge Spectre Series II, a suite of new design enhancements further dramatise the marque's alter ego, amplifying its intense and uncompromising character.",
-      "sourceUrl": "https://www.netcarshow.com/rolls-royce/2027-spectre_black_badge_series_ii/",
-      "isLatest": true,
-      "scrapedAt": "2026-06-05T07:31:48.971Z",
-      "hp": 670,
-      "note": "Подтверждено веб-поиском (autoevolution.com, carbuzz.com, bmwblog.com) — реальный среднециклевой рестайлинг Series II (2027): батарея 102→112 кВтч, запас хода WLTP +18% (627км/390 миль), заряд быстрее на 14%, новые 23\" диски, отделка Duality Twill. Black Badge Series II в режиме Infinity Mode выдаёт до 680 PS/670 л.с. — самый мощный серийный Rolls-Royce в истории (было ошибочно указано 650 л.с.)."
-    },
-    {
       "id": "ncs-rolls-royce-2027-rolls-royce-spectre-series-ii",
       "label": "Spectre Series II",
       "type": "generation",
@@ -19307,7 +19285,7 @@
     },
     {
       "id": "renault-espace-5",
-      "label": "Espace V",
+      "label": "Espace VI (E-Tech)",
       "brandId": "renault",
       "brandName": "Renault",
       "year": 2023,
@@ -19318,7 +19296,8 @@
       "hp": 200,
       "engineType": "i4h",
       "modelSlug": "renault-espace-5",
-      "familyKey": "renault-espace"
+      "familyKey": "renault-espace",
+      "note": "Шестое поколение (2023, кроссоверный кузов, полный гибрид E-Tech 200 л.с.). Раньше ошибочно называлось Espace V."
     },
     {
       "id": "jag-xk120",
@@ -24404,7 +24383,7 @@
       "type": "generation",
       "bodyType": "hatchback",
       "segment": "mainstream",
-      "zone": "midsize_sed",
+      "zone": "hatchback",
       "hp": 75,
       "engineType": "i4"
     },
@@ -24434,7 +24413,7 @@
       "type": "generation",
       "bodyType": "hatchback",
       "segment": "mainstream",
-      "zone": "midsize_sed",
+      "zone": "hatchback",
       "hp": 75,
       "engineType": "i4"
     },
@@ -24449,7 +24428,7 @@
       "type": "generation",
       "bodyType": "hatchback",
       "segment": "mainstream",
-      "zone": "midsize_sed",
+      "zone": "hatchback",
       "hp": 101,
       "engineType": "i4"
     },
@@ -24479,7 +24458,7 @@
       "type": "generation",
       "bodyType": "hatchback",
       "segment": "mainstream",
-      "zone": "midsize_sed",
+      "zone": "hatchback",
       "hp": 90,
       "engineType": "i4"
     },
@@ -24494,9 +24473,10 @@
       "type": "generation",
       "bodyType": "hatchback",
       "segment": "mainstream",
-      "zone": "midsize_sed",
-      "hp": 130,
-      "engineType": "i4h"
+      "zone": "hatchback",
+      "hp": 100,
+      "engineType": "i3t",
+      "note": "База TCe 100 i3t (гибрид E-Tech 140 появился в 2020)."
     },
     {
       "id": "ren-megane-1",
@@ -24509,7 +24489,7 @@
       "type": "generation",
       "bodyType": "hatchback",
       "segment": "mainstream",
-      "zone": "midsize_sed",
+      "zone": "hatchback",
       "hp": 90,
       "engineType": "i4"
     },
@@ -24524,7 +24504,7 @@
       "type": "generation",
       "bodyType": "hatchback",
       "segment": "mainstream",
-      "zone": "midsize_sed",
+      "zone": "hatchback",
       "hp": 115,
       "engineType": "i4"
     },
@@ -24554,7 +24534,7 @@
       "type": "generation",
       "bodyType": "hatchback",
       "segment": "mainstream",
-      "zone": "midsize_sed",
+      "zone": "hatchback",
       "hp": 130,
       "engineType": "i4t"
     },
@@ -24584,7 +24564,7 @@
       "type": "generation",
       "bodyType": "hatchback",
       "segment": "mainstream",
-      "zone": "midsize_sed",
+      "zone": "hatchback",
       "hp": 130,
       "engineType": "i4t"
     },
@@ -26303,9 +26283,9 @@
       "bodyType": "suv",
       "segment": "exec",
       "zone": "suv_large",
-      "hp": 315,
-      "engineType": "v8",
-      "note": "ИСПРАВЛЕНО: hp=272 соответствовал мотору T6 (2.9 biturbo I6, 272 л.с.) при engineType='v8' — внутреннее противоречие. Для флагманской версии поколения указан реальный V8: мотор Yamaha 4.4л DOHC 32V, добавлен в линейку в 2005г., 315 л.с./325 lb-ft, полный привод, первый V8 сертифицирован по ULEV2 в США. Источники: carbuzz.com, edmunds.com, Wikipedia (Volvo B8444S engine)."
+      "hp": 210,
+      "engineType": "i5t",
+      "note": "База 2.5T 210 л.с. (V8 315 — с 2005)."
     },
     {
       "id": "volvo-xc90-2",
@@ -26364,7 +26344,7 @@
       "bodyType": "suv",
       "segment": "exec",
       "zone": "suv_mid",
-      "hp": 300,
+      "hp": 254,
       "engineType": "i4t"
     },
     {
@@ -26379,7 +26359,7 @@
       "bodyType": "suv",
       "segment": "compact",
       "zone": "suv_compact",
-      "hp": 247,
+      "hp": 190,
       "engineType": "i4t"
     },
     {
@@ -26439,8 +26419,9 @@
       "bodyType": "sedan",
       "segment": "exec",
       "zone": "exec_sed",
-      "hp": 210,
-      "engineType": "i5t"
+      "hp": 140,
+      "engineType": "i5",
+      "note": "База 2.4 140 л.с."
     },
     {
       "id": "volvo-s60-2",
@@ -26454,9 +26435,9 @@
       "bodyType": "sedan",
       "segment": "exec",
       "zone": "exec_sed",
-      "hp": 300,
-      "engineType": "i6t",
-      "note": "ИСПРАВЛЕНО: engineType был 'i6' (атмосферный) при hp=254 — атмосферного рядного 6-цилиндрового мотора Volvo в этот период не существовало, 254 л.с. соответствует турбо-I5 T5 (появился позже в цикле). При старте продаж S60 Gen2 (2010/MY2011) в США был доступен только T6 AWD — турбо 3.0 I6, 300 л.с./325 lb-ft, 0-100 за 5.2с. Источники: edmunds.com, thedrivershub.com, motormatchup.com."
+      "hp": 238,
+      "engineType": "i6",
+      "note": "База 3.2 i6 238 л.с. (T6 304 — топ)."
     },
     {
       "id": "volvo-s60-3",
@@ -26470,7 +26451,7 @@
       "bodyType": "sedan",
       "segment": "exec",
       "zone": "exec_sed",
-      "hp": 316,
+      "hp": 250,
       "engineType": "i4t",
       "codeName": null,
       "note": "ИСПРАВЛЕНО: узел ранее был замаскирован под топ-трим Polestar Engineered (hp=415, PHEV, codeName='Polestar Engineered') вместо базового поколения S60 Gen3. Восстановлены реальные характеристики топовой ICE-версии T6 AWD — 316 л.с./295 lb-ft, 2.0 турбо+компрессор I4, 0-100 за 5.7с. Данные Polestar Engineered вынесены в отдельный узел volvo-s60-3-pe. Источники: motor1.com, thetruthaboutcars.com, usnews.com (2019 Volvo S60 T6 AWD specs)."
@@ -28452,9 +28433,9 @@
       "bodyType": "sedan",
       "segment": "exec",
       "zone": "exec_sed",
-      "hp": 225,
-      "engineType": "i5t",
-      "note": "ИСПРАВЛЕНО: engineType был 'i5' (атмосферный) при hp=225 — атмосферный 2.5 10V на старте продаж 850 (1991) давал только 140 л.с.; 225 л.с. точно соответствует турбомотору 2.3 T5/Turbo (222-225 л.с., с 1992г.). engineType исправлен на 'i5t'. Источники: auto-data.net, parkers.co.uk."
+      "hp": 168,
+      "engineType": "i5",
+      "note": "База 2.5 20V 168 л.с. (T5 225 — топ)."
     },
     {
       "id": "volvo-s70-v70",
@@ -28469,8 +28450,8 @@
       "bodyType": "sedan",
       "segment": "exec",
       "zone": "exec_sed",
-      "hp": 240,
-      "engineType": "i5t",
+      "hp": 170,
+      "engineType": "i5",
       "note": "Переименованный седан 850 (с 1997г.) на платформе P80 — тот же мотор, что и у универсала V70 (см. volvo-v70-1). Ранее в графе хранился как объединённый узел 'S70/V70'; разделён на отдельные седан/универсал по аналогии с принятой конвенцией для более поздних поколений (S60/V60, S90/V90)."
     },
     {
@@ -28486,8 +28467,8 @@
       "bodyType": "estate",
       "segment": "exec",
       "zone": "estate",
-      "hp": 240,
-      "engineType": "i5t",
+      "hp": 170,
+      "engineType": "i5",
       "note": "Переименованный универсал 850 (с 1997г.), платформа P80 — тот же турбо-I5 2.3 (T5), что и у седана S70 (см. volvo-s70-v70). Прямой предок XC70 (1997, приподнятая полноприводная версия) и V70 Gen2 (2000, новая платформа P2). Выделен отдельным узлом из прежнего объединённого 'S70/V70' для единообразия с более поздними поколениями."
     },
     {
@@ -39239,9 +39220,10 @@
       "bodyType": "van",
       "segment": "mainstream",
       "zone": "suv_mid",
-      "hp": 167,
-      "engineType": "v6",
-      "description": "Всё ещё композитный кузов от Matra; топ-версия Quadra — 2.9 V6 с полным приводом."
+      "hp": 108,
+      "engineType": "i4",
+      "description": "Всё ещё композитный кузов от Matra; топ-версия Quadra — 2.9 V6 с полным приводом.",
+      "note": "База 2.2 i4 108 л.с. (V6 167 — топ-вариант 3.0)."
     },
     {
       "id": "renault-espace-3",
@@ -39256,12 +39238,13 @@
       "bodyType": "van",
       "segment": "mainstream",
       "zone": "suv_mid",
-      "hp": 207,
-      "engineType": "v6",
+      "hp": 114,
+      "engineType": "i4",
       "description": "Первый Espace на платформе, разделённой с Safrane; топ-мотор 3.0 V6 24V.",
       "a777TopSpeed": 312,
       "a777Accel": 2.8,
-      "a777Torque": 705
+      "a777Torque": 705,
+      "note": "База 2.0 i4 114 л.с. (V6 207 — топ-вариант)."
     },
     {
       "id": "renault-espace-4",
@@ -39276,9 +39259,10 @@
       "bodyType": "van",
       "segment": "mainstream",
       "zone": "suv_mid",
-      "hp": 245,
-      "engineType": "v6",
-      "description": "Самое долгое поколение (2002–2015); пиковый мотор — 3.5 V6 245 л.с. в топ-версии Initiale."
+      "hp": 135,
+      "engineType": "i4",
+      "description": "Самое долгое поколение (2002–2015); пиковый мотор — 3.5 V6 245 л.с. в топ-версии Initiale.",
+      "note": "База 2.0 16V 135 л.с. (V6 245 — топ-вариант 3.5)."
     },
     {
       "id": "dodge-charger-daytona-ev-4dr",
@@ -60348,10 +60332,10 @@
       "bodyType": "sedan",
       "segment": "exec",
       "zone": "exec_sed",
-      "hp": 204,
-      "engineType": "i6",
+      "hp": 114,
+      "engineType": "i4",
       "engineCC": 2922,
-      "note": "Фейслифт/эволюция 740/760 на той же заднеприводной платформе (новая передняя часть, торпедо, подвеска) — младшая линейка 940 (I4/турбо-I4) и топовая 960 с атмосферным рядным 6-цилиндровым мотором (2.9л, DOHC 24V) — до 204 л.с./267Нм. В последний модельный год (1997-98) 960 был переименован в S90/V90 перед полным снятием RWD-платформы с производства в 1998г. Источники: encycarpedia, auto-data.net (Volvo 960 (964) 3.0 i 24V 204Hp)."
+      "note": "База 2.3 i4 114 л.с. (960 3.0 i6 204 — топ)."
     },
     {
       "id": "volvo-s40-1",
@@ -60366,10 +60350,10 @@
       "bodyType": "sedan",
       "segment": "compact",
       "zone": "midsize_sed",
-      "hp": 200,
-      "engineType": "i4t",
+      "hp": 115,
+      "engineType": "i4",
       "engineCC": 1948,
-      "note": "Первое поколение S40 (1995) — совместная с Mitsubishi разработка (та же платформа у Mitsubishi Carisma), производство на заводе NedCar в Нидерландах; первый компактный переднеприводной Volvo. Топ-версия T4 (B4204T3, 2.0 турбо I4) — около 200 л.с./300Нм, 0-100 за 7.3с. Источники: encycarpedia, ultimatespecs (Volvo S40 I T4)."
+      "note": "База 1.8 i4 115 л.с. (T4 200 — топ)."
     },
     {
       "id": "volvo-s40-v50",
@@ -60384,14 +60368,14 @@
       "bodyType": "sedan",
       "segment": "compact",
       "zone": "midsize_sed",
-      "hp": 220,
-      "engineType": "i5t",
+      "hp": 140,
+      "engineType": "i5",
       "engineCC": 2521,
-      "note": "Второе поколение, седан S40 и универсал V50 на одной платформе Ford C1 (общей с Ford Focus Mk2/Mazda3) — первый переднеприводной Volvo compact без участия Mitsubishi. Топ-версия T5 AWD (2.5 турбо I5) — 220 л.с./236 lb-ft, 0-100 за 7.1с. Источник: auto-data.net (Volvo S40 II 2.5 20V T5 220Hp AWD)."
+      "note": "База 2.4i 140 л.с. (T5 220 — топ)."
     },
     {
       "id": "volvo-v40-3",
-      "label": "V40",
+      "label": "V40 II (2012)",
       "fullName": "Volvo V40 (Gen3)",
       "type": "generation",
       "year": 2012,
@@ -60402,10 +60386,10 @@
       "bodyType": "hatchback",
       "segment": "compact",
       "zone": "hatchback",
-      "hp": 254,
-      "engineType": "i5t",
+      "hp": 180,
+      "engineType": "i4t",
       "engineCC": 2521,
-      "note": "Третье поколение — только хэтчбек (седан S40 снят с производства), полностью новый дизайн на доработанной платформе-наследнице Ford C1. Топ-версия на старте продаж — V40 T5 (2.5 турбо I5, передний привод, R-Design) — 254 л.с./265 lb-ft, 0-100 за 6.1с. Источник: auto-data.net (Volvo V40 (2012) 2.5 T5 254Hp)."
+      "note": "База T4 180 л.с. (T5 254 — топ)."
     },
     {
       "id": "volvo-s80-2",
@@ -60420,10 +60404,10 @@
       "bodyType": "sedan",
       "segment": "flagship",
       "zone": "flagship_sed",
-      "hp": 315,
-      "engineType": "v8",
+      "hp": 238,
+      "engineType": "i6",
       "engineCC": 4414,
-      "note": "Второе поколение S80 (2006) — общая платформа с XC90/XC60 Gen1. Уникальная для линейки флагманская версия V8 (2006-2009) — единственный легковой седан Volvo с V8 в истории: мотор Yamaha 4.4л DOHC 32V, 315 л.с./324 lb-ft, полный привод, 0-100 за 6.5с. Источники: auto-data.net (Volvo S80 II 4.4 V8 315Hp AWD Geartronic), encycarpedia."
+      "note": "База 3.2 i6 238 л.с. (V8 315 — топ)."
     },
     {
       "id": "volvo-s90-1",
@@ -60438,7 +60422,7 @@
       "bodyType": "sedan",
       "segment": "flagship",
       "zone": "flagship_sed",
-      "hp": 316,
+      "hp": 254,
       "engineType": "i4t",
       "engineCC": 1969,
       "note": "Новое поколение флагманского седана на платформе SPA, сменившее S80 (2016) — общая архитектура с XC90 Gen2. Топ ICE-версия на старте продаж — T6 AWD (2.0 турбо+компрессор I4, Drive-E B4204T27) — 316 л.с./295 lb-ft, 0-100 за 5.7с. Источники: auto-data.net, autoevolution (Volvo S90 2016 2.0 T6 320PS/316Hp AWD)."
@@ -60456,10 +60440,10 @@
       "bodyType": "estate",
       "segment": "exec",
       "zone": "estate",
-      "hp": 250,
-      "engineType": "i5t",
+      "hp": 140,
+      "engineType": "i5",
       "engineCC": 2319,
-      "note": "Второе поколение V70 (2000) на платформе P2, общей с S60 Gen1 — универсал, прямой преемник комбинированного узла S70/V70 (1996), восполняет пробел в графе между 1996 и 2016 (ранее V90 ошибочно был связан напрямую с XC70 1997г., см. edgeFixes). Топ-версия без учёта R — V70 T5 (2.3 турбо I5, B5234T3) — 250 л.с./243 lb-ft, 0-100 за 7.1с. Источник: auto-data.net (Volvo V70 II 2.3 T5 250Hp)."
+      "note": "База 2.4 140 л.с. (T5 247 — топ)."
     },
     {
       "id": "volvo-v70r",
@@ -60565,7 +60549,7 @@
       "bodyType": "estate",
       "segment": "exec",
       "zone": "estate",
-      "hp": 302,
+      "hp": 250,
       "engineType": "i4t",
       "engineCC": 1969,
       "note": "Второе поколение V60 (2018) на платформе SPA2, общей с S60 Gen3 — ранее в графе отсутствовало (пропуск поколения: V60 Gen1 2010г. не имел продолжения). Топ ICE-версия на старте продаж — T6 AWD (2.0 турбо+компрессор I4, R-Design Platinum) — 302 л.с./295 lb-ft, 0-100 за 5.4с. Источники: edmunds.com, truecar.com, usnews.com (2018 Volvo V60 T6 AWD R-Design Platinum specs)."
@@ -67078,26 +67062,6 @@
       "note": "Четвёртое поколение X3, премьера июнь 2024. США: 30 xDrive 2.0T (255 л.с.); Европа — 20 xDrive (mild hybrid), 20d, PHEV 30e; топ — M50 xDrive (3.0 I6 mild hybrid, 398 л.с.). Электрический iX3 теперь отдельная модель на Neue Klasse. Источник: Wikipedia, BMW press."
     },
     {
-      "id": "ncs-honda-2027-honda-africa-twin",
-      "label": "2027 Honda Africa Twin",
-      "type": "generation",
-      "year": 2027,
-      "brandId": "honda",
-      "brandName": "Honda",
-      "codeName": "2027",
-      "modelSlug": "honda-honda-africa-twin",
-      "bodyType": "coupe",
-      "segment": "other",
-      "zone": "midsize_sed",
-      "heroImageUrl": "https://www.jalopnik.com/img/gallery/2027-honda-africa-twin-offers-more-displacement-skyhook-suspension-and-the-bikes-funniest-trim-level/intro-1793802079.jpg",
-      "thumbnailUrl": "https://www.jalopnik.com/img/gallery/2027-honda-africa-twin-offers-more-displacement-skyhook-suspension-and-the-bikes-funniest-trim-level/intro-1793802079.jpg",
-      "description": "The Honda Africa Twin is one of the best adventure bikes on the market, but Honda isn&#39;t resting on its laurels.",
-      "sourceUrl": "https://www.jalopnik.com/2306408/2027-honda-africa-twin-displacement-skyhook-suspension/",
-      "isLatest": true,
-      "scrapedAt": "2026-11-04T15:07:47.545Z",
-      "note": "Это мотоцикл (Honda Africa Twin 2027: больший объём, подвеска Skyhook), а не автомобиль — родственников среди машин в графе нет, оставлен одиночным; кандидат на удаление из графа. Источник: Jalopnik, проверено 09.12.2026."
-    },
-    {
       "id": "ncs-rolls-royce-2027-spectre-black-badge-series-ii",
       "label": "Rolls-Royce Spectre Black Badge Series II",
       "type": "generation",
@@ -67108,7 +67072,7 @@
       "modelSlug": "rolls-royce-spectre-black-badge-series-ii",
       "bodyType": "coupe",
       "segment": "other",
-      "zone": "midsize_sed",
+      "zone": "gt_coupe",
       "heroImageUrl": "https://www.netcarshow.com/Rolls-Royce-Spectre_Black_Badge_Series_II-2027-wallpaper.jpg",
       "thumbnailUrl": "https://www.netcarshow.com/R/Rolls-Royce-Spectre_Black_Badge_Series_II-2027-thb.jpg",
       "description": "For Black Badge Spectre Series II, a suite of new design enhancements further dramatise the marque's alter ego, amplifying its intense and uncompromising character.",
@@ -67117,7 +67081,7 @@
       "scrapedAt": "2026-11-16T07:18:53.510Z",
       "hp": 670,
       "engineType": "ev",
-      "note": "Spectre Black Badge Series II (2027) — тёмная версия обновлённого Spectre Series II, дизайнерские доработки; дублирует узел ncs-rolls-royce-2027-rolls-royce-spectre-black-badge-series- (670 л.с.). Источник: NetCarShow, проверено 09.12.2026."
+      "note": "Подтверждено веб-поиском (autoevolution.com, carbuzz.com, bmwblog.com) — реальный среднециклевой рестайлинг Series II (2027): батарея 102→112 кВтч, запас хода WLTP +18% (627км/390 миль), заряд быстрее на 14%, новые 23\" диски, отделка Duality Twill. Black Badge Series II в режиме Infinity Mode выдаёт до 680 PS/670 л.с. — самый мощный серийный Rolls-Royce в истории (было ошибочно указано 650 л.с.)."
     },
     {
       "id": "lexus-tx-au10",
@@ -68486,17 +68450,18 @@
       "brandName": "Subaru",
       "codeName": "2027",
       "modelSlug": "subaru-forester-wilderness-hybrid",
-      "bodyType": "coupe",
-      "segment": "other",
-      "zone": "midsize_sed",
-      "engineType": "i4h",
+      "bodyType": "suv",
+      "segment": "compact_suv",
+      "zone": "suv_mid",
+      "engineType": "hybrid",
       "heroImageUrl": "https://www.netcarshow.com/Subaru-Forester_Wilderness_Hybrid-2027-wallpaper.jpg",
       "thumbnailUrl": "https://www.netcarshow.com/R/Subaru-Forester_Wilderness_Hybrid-2027-thb.jpg",
       "description": "Subaru Forester Wilderness Hybrid utilizes longer coil springs and shock absorbers to increase ground clearance from 8.7 inches in the Forester Hybrid to 9.3 inches...",
       "sourceUrl": "https://www.netcarshow.com/subaru/2027-forester_wilderness_hybrid/",
       "isLatest": true,
       "scrapedAt": "2026-12-02T01:18:53.346Z",
-      "note": "Forester Wilderness Hybrid 2027 — внедорожная версия Forester Hybrid: клиренс 9,3 дюйма вместо 8,7 (236 мм), более длинные пружины и амортизаторы. Источник: NetCarShow, проверено 09.12.2026."
+      "note": "Forester Wilderness Hybrid 2027 — внедорожная версия Forester Hybrid: клиренс 9,3 дюйма вместо 8,7 (236 мм), более длинные пружины и амортизаторы. Источник: NetCarShow, проверено 09.12.2026.",
+      "hp": 194
     },
     {
       "id": "ncs-toyota-2027-toyota-mirai",
@@ -68507,9 +68472,9 @@
       "brandName": "Toyota",
       "codeName": "2027",
       "modelSlug": "toyota-toyota-mirai",
-      "bodyType": "hatchback",
+      "bodyType": "sedan",
       "segment": "other",
-      "zone": "electric",
+      "zone": "exec_sed",
       "engineType": "ev",
       "heroImageUrl": "https://www.torquenews.com/sites/default/files/images/27-mirai-from-toyota.jpg",
       "thumbnailUrl": "https://www.torquenews.com/sites/default/files/images/27-mirai-from-toyota.jpg",
@@ -68529,9 +68494,9 @@
       "brandName": "Mercedes-Benz",
       "codeName": "2027",
       "modelSlug": "mercedes-c53-amg-4matic-ev",
-      "bodyType": "hatchback",
+      "bodyType": "sedan",
       "segment": "other",
-      "zone": "electric",
+      "zone": "exec_sed",
       "hp": 680,
       "engineType": "ev",
       "heroImageUrl": "https://www.netcarshow.com/Mercedes-Benz-C53_AMG_4Matic_EV-2027-wallpaper.jpg",
@@ -68540,7 +68505,7 @@
       "sourceUrl": "https://www.netcarshow.com/mercedes-benz/2027-c53_amg_4matic_ev/",
       "isLatest": true,
       "scrapedAt": "2026-12-09T02:04:01.009Z",
-      "note": "AMG C53 4Matic EV: два синхронных мотора, до 500 кВт (680 л.с.), 1080 Н·м; AMG-версия электрического C-Class W206. Источник: NetCarShow, проверено 09.12.2026."
+      "note": "AMG C53 4Matic EV: два синхронных мотора, до 500 кВт (680 л.с.), 1080 Н·м; AMG-версия электрического C-Class W206 (для США заявлено 671 л.с.). Источник: NetCarShow, Jalopnik."
     },
     {
       "id": "lucid-cosmos",
@@ -68557,6 +68522,216 @@
       "zone": "suv_mid",
       "engineType": "ev",
       "note": "Первый серийный Lucid на новой среднеразмерной платформе (800 В, LFP/NMC), представлен март 2026, цена до $50 000, начало производства конец 2026 (C&D указывает 2028 модельный год), заявлено 300 миль на ~69 кВт·ч, 0–100 км/ч ≈3,5 с; мощность не раскрыта. С Earth делит ~95% деталей. Источники: Car and Driver, Electrek, InsideEVs (проверено 09.12.2026)."
+    },
+    {
+      "id": "renault-espace-v-2015",
+      "label": "Espace V (2015)",
+      "type": "generation",
+      "year": 2015,
+      "brandId": "renault",
+      "brandName": "Renault",
+      "modelSlug": "renault-espace",
+      "bodyType": "van",
+      "segment": "mainstream",
+      "zone": "suv_mid",
+      "hp": 130,
+      "engineType": "i4",
+      "note": "Пятое поколение (2015, платформа CMF-CD): базовый 1.6 dCi 130 л.с., топ 1.6 TCe 200."
+    },
+    {
+      "id": "renault-4-1",
+      "label": "Renault 4 (1961)",
+      "type": "generation",
+      "year": 1961,
+      "brandId": "renault",
+      "brandName": "Renault",
+      "modelSlug": "renault-4",
+      "bodyType": "hatchback",
+      "segment": "mainstream",
+      "zone": "hatchback",
+      "hp": 23,
+      "engineType": "i4",
+      "note": "Первый переднеприводный хэтчбек Renault (747 см³, 23 л.с.), 8 млн экз. до 1992."
+    },
+    {
+      "id": "renault-4-etech",
+      "label": "Renault 4 E-Tech (2025)",
+      "type": "generation",
+      "year": 2025,
+      "brandId": "renault",
+      "brandName": "Renault",
+      "modelSlug": "renault-4",
+      "bodyType": "hatchback",
+      "segment": "mainstream",
+      "zone": "electric",
+      "hp": 120,
+      "engineType": "ev",
+      "note": "Ретро-возрождение R4 на платформе AmpR Small, 120/150 л.с."
+    },
+    {
+      "id": "renault-19",
+      "label": "Renault 19 (1988)",
+      "type": "generation",
+      "year": 1988,
+      "brandId": "renault",
+      "brandName": "Renault",
+      "modelSlug": "renault-19",
+      "bodyType": "hatchback",
+      "segment": "mainstream",
+      "zone": "hatchback",
+      "hp": 80,
+      "engineType": "i4",
+      "note": "Преемник R9/R11, предшественник Megane I; база 1.4 80 л.с."
+    },
+    {
+      "id": "renault-twingo-2",
+      "label": "Twingo II (2007)",
+      "type": "generation",
+      "year": 2007,
+      "brandId": "renault",
+      "brandName": "Renault",
+      "modelSlug": "renault-twingo",
+      "bodyType": "hatchback",
+      "segment": "mainstream",
+      "zone": "hatchback",
+      "hp": 75,
+      "engineType": "i4",
+      "note": "Второе поколение, 1.2 16V 75 л.с."
+    },
+    {
+      "id": "renault-twingo-3",
+      "label": "Twingo III (2014)",
+      "type": "generation",
+      "year": 2014,
+      "brandId": "renault",
+      "brandName": "Renault",
+      "modelSlug": "renault-twingo",
+      "bodyType": "hatchback",
+      "segment": "mainstream",
+      "zone": "hatchback",
+      "hp": 70,
+      "engineType": "i3",
+      "note": "Заднемоторная платформа общая со Smart ForFour; база SCe 70 л.с."
+    },
+    {
+      "id": "ren-megane-etech",
+      "label": "Megane E-Tech (2022)",
+      "type": "generation",
+      "year": 2022,
+      "brandId": "renault",
+      "brandName": "Renault",
+      "modelSlug": "renault-megane",
+      "bodyType": "hatchback",
+      "segment": "mainstream",
+      "zone": "electric",
+      "hp": 130,
+      "engineType": "ev",
+      "note": "Электрический Megane на CMF-EV, база 130 л.с. (96 кВт)."
+    },
+    {
+      "id": "volvo-480",
+      "label": "Volvo 480 (1986)",
+      "type": "generation",
+      "year": 1986,
+      "brandId": "volvo",
+      "brandName": "Volvo",
+      "modelSlug": "volvo-480",
+      "bodyType": "coupe",
+      "segment": "compact",
+      "zone": "sports",
+      "hp": 109,
+      "engineType": "i4",
+      "note": "Первый переднеприводный Volvo, купе-шутингбрейк с убирающимися фарами, 1.7 109 л.с."
+    },
+    {
+      "id": "volvo-440-460",
+      "label": "Volvo 440/460 (1988)",
+      "type": "generation",
+      "year": 1988,
+      "brandId": "volvo",
+      "brandName": "Volvo",
+      "modelSlug": "volvo-440",
+      "bodyType": "hatchback",
+      "segment": "mainstream",
+      "zone": "hatchback",
+      "hp": 90,
+      "engineType": "i4",
+      "note": "Переднеприводный хэтчбек/седан, 1.7 i4 90 л.с."
+    },
+    {
+      "id": "volvo-s90-1996",
+      "label": "Volvo S90/V90 (1996)",
+      "type": "generation",
+      "year": 1996,
+      "brandId": "volvo",
+      "brandName": "Volvo",
+      "modelSlug": "volvo-s90",
+      "bodyType": "sedan",
+      "segment": "exec",
+      "zone": "exec_sed",
+      "hp": 170,
+      "engineType": "i6",
+      "note": "Преемник 960 (96-98), 2.5 i6 170 л.с. (2.9 204 — топ)."
+    },
+    {
+      "id": "volvo-v40-1",
+      "label": "Volvo V40 I (1995)",
+      "type": "generation",
+      "year": 1995,
+      "brandId": "volvo",
+      "brandName": "Volvo",
+      "modelSlug": "volvo-v40",
+      "bodyType": "estate",
+      "segment": "compact",
+      "zone": "estate",
+      "hp": 115,
+      "engineType": "i4",
+      "note": "Универсал-близнец S40 I."
+    },
+    {
+      "id": "volvo-c30",
+      "label": "Volvo C30 (2006)",
+      "type": "generation",
+      "year": 2006,
+      "brandId": "volvo",
+      "brandName": "Volvo",
+      "modelSlug": "volvo-c30",
+      "bodyType": "hatchback",
+      "segment": "compact",
+      "zone": "hatchback",
+      "hp": 170,
+      "engineType": "i5",
+      "note": "Трёхдверный хэтчбек на платформе P1, база 2.4i 170 л.с. (T5 230 — топ)."
+    },
+    {
+      "id": "volvo-v70-3",
+      "label": "Volvo V70 III (2007)",
+      "type": "generation",
+      "year": 2007,
+      "brandId": "volvo",
+      "brandName": "Volvo",
+      "modelSlug": "volvo-v70",
+      "bodyType": "estate",
+      "segment": "exec",
+      "zone": "estate",
+      "hp": 170,
+      "engineType": "i5",
+      "note": "Третье поколение V70 на платформе P3 (общая с S80 II), 2.4 i5 170 л.с."
+    },
+    {
+      "id": "volvo-xc70-2",
+      "label": "Volvo XC70 II (2007)",
+      "type": "generation",
+      "year": 2007,
+      "brandId": "volvo",
+      "brandName": "Volvo",
+      "modelSlug": "volvo-xc70",
+      "bodyType": "estate",
+      "segment": "exec",
+      "zone": "estate",
+      "hp": 238,
+      "engineType": "i6",
+      "note": "Внедорожный вариант V70 III, 3.2 i6 238 л.с."
     }
   ],
   "edges": [
@@ -79376,7 +79551,7 @@
       "id": "e-vol-s70-s60-1",
       "source": "volvo-s70-v70",
       "target": "volvo-s60-1",
-      "type": "inspired_by",
+      "type": "evolves_into",
       "strength": 0.55
     },
     {
@@ -84765,13 +84940,6 @@
       "id": "e-espace3-4",
       "source": "renault-espace-3",
       "target": "renault-espace-4",
-      "type": "evolves_into",
-      "strength": 0.85
-    },
-    {
-      "id": "e-espace4-5",
-      "source": "renault-espace-4",
-      "target": "renault-espace-5",
       "type": "evolves_into",
       "strength": 0.85
     },
@@ -90755,13 +90923,6 @@
       "strength": 0.9
     },
     {
-      "id": "rr-spectre-bb-fl",
-      "source": "rr-spectre-blackbadge",
-      "target": "ncs-rolls-royce-2027-rolls-royce-spectre-black-badge-series-",
-      "type": "facelifted_to",
-      "strength": 0.9
-    },
-    {
       "id": "rr-p8ewb-fl",
       "source": "rr-phantom8-fl",
       "target": "rr-phantom8ewb-fl",
@@ -94328,15 +94489,8 @@
       "id": "vol-s60-1-v70-2",
       "source": "volvo-s60-1",
       "target": "volvo-v70-2",
-      "type": "variant_of",
+      "type": "shares_platform",
       "strength": 0.85
-    },
-    {
-      "id": "vol-s70v70-v70-2",
-      "source": "volvo-v70-1",
-      "target": "volvo-v70-2",
-      "type": "inspired_by",
-      "strength": 0.55
     },
     {
       "id": "vol-v70-2-v70r",
@@ -98475,6 +98629,202 @@
       "target": "ncs-mercedes-2027-c53-amg-4matic-ev",
       "type": "variant_of",
       "strength": 0.7
+    },
+    {
+      "id": "e-ren-esp4-esp5",
+      "source": "renault-espace-4",
+      "target": "renault-espace-v-2015",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-ren-esp5-esp6",
+      "source": "renault-espace-v-2015",
+      "target": "renault-espace-5",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-ren-r4-r5",
+      "source": "renault-4-1",
+      "target": "renault-r5-1",
+      "type": "evolves_into",
+      "strength": 0.6
+    },
+    {
+      "id": "e-ren-r4-r4e",
+      "source": "renault-4-1",
+      "target": "renault-4-etech",
+      "type": "inspired_by",
+      "strength": 0.7
+    },
+    {
+      "id": "e-ren-r4e-r5e",
+      "source": "renault-4-etech",
+      "target": "renault-r5-3-etech",
+      "type": "shares_platform",
+      "strength": 0.9
+    },
+    {
+      "id": "e-ren-r5s-clio1",
+      "source": "renault-r5-2-supercinq",
+      "target": "ren-clio-1",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-ren-r19-meg1",
+      "source": "renault-19",
+      "target": "ren-megane-1",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-ren-tw1-tw2",
+      "source": "renault-twingo-1",
+      "target": "renault-twingo-2",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-ren-tw2-tw3",
+      "source": "renault-twingo-2",
+      "target": "renault-twingo-3",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-ren-tw3-tw4",
+      "source": "renault-twingo-3",
+      "target": "renault-twingo-4-etech",
+      "type": "evolves_into",
+      "strength": 0.8
+    },
+    {
+      "id": "e-ren-meg4-meget",
+      "source": "ren-megane-4",
+      "target": "ren-megane-etech",
+      "type": "evolves_into",
+      "strength": 0.8
+    },
+    {
+      "id": "e-vol-v701-v702",
+      "source": "volvo-v70-1",
+      "target": "volvo-v70-2",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-vol-960-s90",
+      "source": "volvo-940-960",
+      "target": "volvo-s90-1996",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-vol-s90-s80",
+      "source": "volvo-s90-1996",
+      "target": "volvo-s80-1",
+      "type": "evolves_into",
+      "strength": 0.8
+    },
+    {
+      "id": "e-vol-440-s40",
+      "source": "volvo-440-460",
+      "target": "volvo-s40-1",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-vol-s40-v40",
+      "source": "volvo-s40-1",
+      "target": "volvo-v40-1",
+      "type": "variant_of",
+      "strength": 0.9
+    },
+    {
+      "id": "e-vol-s40-v50",
+      "source": "volvo-s40-1",
+      "target": "volvo-s40-v50",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-vol-v50-v40",
+      "source": "volvo-s40-v50",
+      "target": "volvo-v40-3",
+      "type": "evolves_into",
+      "strength": 0.7
+    },
+    {
+      "id": "e-vol-c30-v40",
+      "source": "volvo-c30",
+      "target": "volvo-v40-3",
+      "type": "evolves_into",
+      "strength": 0.6
+    },
+    {
+      "id": "e-vol-c30-p1",
+      "source": "volvo-c30",
+      "target": "volvo-s40-v50",
+      "type": "shares_platform",
+      "strength": 0.9
+    },
+    {
+      "id": "e-vol-480-c30",
+      "source": "volvo-480",
+      "target": "volvo-c30",
+      "type": "inspired_by",
+      "strength": 0.5
+    },
+    {
+      "id": "e-vol-v702-v703",
+      "source": "volvo-v70-2",
+      "target": "volvo-v70-3",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-vol-v703-v90",
+      "source": "volvo-v70-3",
+      "target": "volvo-v90-1",
+      "type": "evolves_into",
+      "strength": 0.8
+    },
+    {
+      "id": "e-vol-v703-xc70",
+      "source": "volvo-v70-3",
+      "target": "volvo-xc70-2",
+      "type": "variant_of",
+      "strength": 0.9
+    },
+    {
+      "id": "e-vol-xc701-xc702",
+      "source": "volvo-xc70-1",
+      "target": "volvo-xc70-2",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-vol-s802-v703",
+      "source": "volvo-s80-2",
+      "target": "volvo-v70-3",
+      "type": "shares_platform",
+      "strength": 0.9
+    },
+    {
+      "id": "e-vol-v601-v602",
+      "source": "volvo-v60-1",
+      "target": "volvo-v60-2",
+      "type": "evolves_into",
+      "strength": 0.9
+    },
+    {
+      "id": "e-rr-bb-fl-ii",
+      "source": "rr-spectre-blackbadge",
+      "target": "ncs-rolls-royce-2027-spectre-black-badge-series-ii",
+      "type": "facelifted_to",
+      "strength": 0.9
     }
   ]
 }
