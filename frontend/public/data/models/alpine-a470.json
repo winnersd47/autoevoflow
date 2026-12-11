@@ -1,0 +1,20 @@
+{
+  "id": "sync-alpine-a470",
+  "slug": "alpine-a470",
+  "name": "Alpine A470",
+  "fullName": "Alpine A470",
+  "brandId": "alpine",
+  "bodyType": "coupe",
+  "segment": "racing",
+  "primaryMarket": "global",
+  "startYear": 2017,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T10:35:54.497Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Alpine_A470_-_Gibson_-_Signatech_Alpine_Matmut_-_6_Hours_of_Silverstone_2017.jpg/1280px-Alpine_A470_-_Gibson_-_Signatech_Alpine_Matmut_-_6_Hours_of_Silverstone_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Alpine_A470_-_Gibson_-_Signatech_Alpine_Matmut_-_6_Hours_of_Silverstone_2017.jpg/500px-Alpine_A470_-_Gibson_-_Signatech_Alpine_Matmut_-_6_Hours_of_Silverstone_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T10:35:54.497Z"
+}

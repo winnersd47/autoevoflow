@@ -1,0 +1,20 @@
+{
+  "id": "sync-moskvich-8",
+  "slug": "moskvich-8",
+  "name": "Москвич 8",
+  "fullName": "Москвич 8",
+  "brandId": "moskvich",
+  "bodyType": "suv",
+  "segment": "mid_suv",
+  "primaryMarket": "global",
+  "startYear": 2024,
+  "isActive": true,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T10:35:54.497Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Moscow_car_show_2025-08-03_Moskvich-8_%28Sehol_X8%29_04.jpg/1280px-Moscow_car_show_2025-08-03_Moskvich-8_%28Sehol_X8%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Moscow_car_show_2025-08-03_Moskvich-8_%28Sehol_X8%29_04.jpg/500px-Moscow_car_show_2025-08-03_Moskvich-8_%28Sehol_X8%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T10:35:54.497Z"
+}

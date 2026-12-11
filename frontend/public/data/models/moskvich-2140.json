@@ -1,0 +1,20 @@
+{
+  "id": "sync-moskvich-2140",
+  "slug": "moskvich-2140",
+  "name": "Москвич-2140",
+  "fullName": "Москвич-2140",
+  "brandId": "moskvich",
+  "bodyType": "sedan",
+  "segment": "mainstream",
+  "primaryMarket": "global",
+  "startYear": 1976,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T10:35:54.497Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Moscow_car_show_2025-08-03_AZLK_row_17.jpg/1280px-Moscow_car_show_2025-08-03_AZLK_row_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Moscow_car_show_2025-08-03_AZLK_row_17.jpg/500px-Moscow_car_show_2025-08-03_AZLK_row_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T10:35:54.497Z"
+}

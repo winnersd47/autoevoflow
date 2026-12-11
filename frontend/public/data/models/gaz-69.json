@@ -1,0 +1,20 @@
+{
+  "id": "sync-gaz-69",
+  "slug": "gaz-69",
+  "name": "ГАЗ-69",
+  "fullName": "ГАЗ-69",
+  "brandId": "gaz",
+  "bodyType": "suv",
+  "segment": "offroad",
+  "primaryMarket": "global",
+  "startYear": 1953,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T10:35:54.497Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/20150506_Sochi_automobile_museum_33.jpg/1280px-20150506_Sochi_automobile_museum_33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/20150506_Sochi_automobile_museum_33.jpg/500px-20150506_Sochi_automobile_museum_33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T10:35:54.497Z"
+}
