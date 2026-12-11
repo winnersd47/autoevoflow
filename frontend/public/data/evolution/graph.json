@@ -68753,7 +68753,41 @@
       "isLatest": true,
       "scrapedAt": "2026-11-22T02:04:01.314Z",
       "engineType": "v6t",
-      "note": "Представлена официально в ноябре 2026 на Finali Mondiali в Барселоне вместе с трековой 296 Challenge Evo: серийная дорожная 296 без гибридной установки — 3.0 V6 twin-turbo, 670 л.с., 740 Н·м, сухая масса 1330 кг (примерно на 140 кг легче 296 GTB), 0–100 км/ч за 2,8 с, более 300 км/ч, круг Фьорано 1:18.5. Поставки — с 2027 года (отсюда год 2027). Источники: motor1.com, autoevolution.com, netcarshow.com (ноябрь 2026)."
+      "note": "Представлена официально в ноябре 2026 на Finali Mondiali в Барселоне вместе с трековой 296 Challenge Evo: серийная дорожная 296 без гибридной установки — 3.0 V6 twin-turbo, 670 л.с., 740 Н·м, сухая масса 1330 кг (примерно на 140 кг легче 296 GTB), 0–100 км/ч за 2,8 с, более 300 км/ч, круг Фьорано 1:18.5. Поставки — с 2027 года (отсюда год 2027). Источники: motor1.com, autoevolution.com, netcarshow.com (ноябрь 2026).",
+      "familyKey": "fe-296"
+    },
+    {
+      "id": "toyota-camry-v90",
+      "label": "Camry V90",
+      "type": "generation",
+      "year": 2024,
+      "brandId": "toyota",
+      "brandName": "Toyota",
+      "codeName": "V90",
+      "modelSlug": "toyota-camry",
+      "bodyType": "sedan",
+      "segment": "midsize",
+      "zone": "exec_sed",
+      "hp": 225,
+      "engineType": "i4h",
+      "note": "Девятое поколение Camry (заводской индекс XV80): Toyota представила его 15 ноября 2023 года, в США продажи начались весной 2024 (модельный год 2025), отсюда год 2024. Модель стала только гибридной: 2.5-литровый четырёхцилиндровый двигатель с гибридной системой пятого поколения даёт 225 л.с. суммарно у переднеприводной версии и 232 л.с. у полноприводной (электропривод задней оси; полный привод доступен в каждой комплектации). Модельный год 2027 вышел без изменений поколения. Источники: Toyota USA Newsroom (ноябрь 2023), Edmunds, Autoevolution."
+    },
+    {
+      "id": "ferrari-296-challenge-evo",
+      "label": "296 Challenge Evo",
+      "type": "generation",
+      "year": 2027,
+      "brandId": "ferrari",
+      "brandName": "Ferrari",
+      "modelSlug": "ferrari-296-challenge-evo",
+      "bodyType": "coupe",
+      "segment": "racing",
+      "zone": "racing",
+      "hp": 700,
+      "engineType": "v6t",
+      "isRacing": true,
+      "familyKey": "fe-296",
+      "note": "Трековая 296 Challenge Evo — обновлённая машина для моно-кубка Ferrari Challenge. Представлена в ноябре 2026 на Finali Mondiali в Барселоне вместе с дорожной 296 Challenge Stradale. 3.0 V6 twin-turbo (120°) без гибридной установки выдаёт 700 л.с. при 7500 об/мин, коробка — семиступенчатая с двойным сцеплением. Максимальная прижимная сила выше на 12% (около 100 кг при 250 км/ч) по сравнению с 296 Challenge, добавлен режим сниженного сопротивления (минимальное сопротивление меньше на 4%), круг Муджелло на 0,8 с быстрее. Соревновательный дебют — в сезоне Ferrari Challenge 2027 (европейская и североамериканская серии), отсюда год 2027. На дороги общего пользования не рассчитана. Источники: autoevolution.com, smartworld.it, interestingengineering.com (ноябрь 2026)."
     }
   ],
   "edges": [
@@ -98924,6 +98958,20 @@
       "target": "ncs-ferrari-2027-296-challenge-stradale",
       "type": "variant_of",
       "strength": 0.9
+    },
+    {
+      "id": "to-cam-6",
+      "source": "toyota-camry-v80",
+      "target": "toyota-camry-v90",
+      "type": "evolves_into",
+      "strength": 0.95
+    },
+    {
+      "id": "e-fer-296-challenge-evo",
+      "source": "ferrari-296",
+      "target": "ferrari-296-challenge-evo",
+      "type": "derived_from",
+      "strength": 0.85
     }
   ]
 }
