@@ -4,8 +4,13 @@ import React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Network, ArrowRight } from 'lucide-react'
+import { usePlatformStats } from '@/lib/use-platform-stats'
+
+/** Число с разделителями или прочерк, пока данные не пришли (выдуманных запасных значений нет). */
+const fmt = (n?: number) => (typeof n === 'number' ? n.toLocaleString('en-US') : '—')
 
 export default function DashboardEvolutionPage() {
+  const { data: stats } = usePlatformStats()
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-6 max-w-xl mx-auto">
       <motion.div
@@ -19,15 +24,15 @@ export default function DashboardEvolutionPage() {
         <span className="section-label mb-3 block">Evolution Graph</span>
         <h2 className="font-display text-3xl font-bold text-text-primary mb-3">Interactive Evolution Graph</h2>
         <p className="text-text-secondary leading-relaxed">
-          Explore 322 nodes and 383 edges connecting automotive lineages across 11 brands. Navigate the full history of automotive design in one interactive canvas.
+          Explore every generation, variant and facelift in the graph and the connections between them, across all brands. Navigate the full history of automotive design in one interactive canvas.
         </p>
         <div className="glass rounded-2xl border border-primary/20 p-5 mt-6 text-left">
           <div className="flex items-center gap-3 text-sm text-text-secondary">
-            <span className="text-primary font-mono font-bold text-lg">322</span> nodes
+            <span className="text-primary font-mono font-bold text-lg">{fmt(stats?.totalGenerations)}</span> nodes
             <span className="text-border">·</span>
-            <span className="text-primary font-mono font-bold text-lg">383</span> edges
+            <span className="text-primary font-mono font-bold text-lg">{fmt(stats?.evolutionConnections)}</span> edges
             <span className="text-border">·</span>
-            <span className="text-primary font-mono font-bold text-lg">11</span> brands
+            <span className="text-primary font-mono font-bold text-lg">{fmt(stats?.totalBrands)}</span> brands
           </div>
         </div>
         <div className="mt-8">

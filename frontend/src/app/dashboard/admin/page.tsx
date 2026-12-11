@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Users, Car, Globe, Network, Play, Clock, CheckCircle, Circle, AlertCircle } from 'lucide-react'
+import { usePlatformStats } from '@/lib/use-platform-stats'
 
 const CRAWLER_SOURCES = [
   { name: 'caricos.com', lastCrawled: '2026-05-29 14:23', itemsFound: 1204, status: 'Idle' },
@@ -30,17 +31,19 @@ const STATUS_COLORS: Record<string, string> = {
 
 export default function AdminPage() {
   const [crawlToast, setCrawlToast] = useState(false)
+  const { data: stats } = usePlatformStats()
 
   const handleCrawl = () => {
     setCrawlToast(true)
     setTimeout(() => setCrawlToast(false), 3000)
   }
 
-  const globalStats = [
+  // Модели, бренды и узлы графа — по данным графа (GET /api/stats/platform), пока данных нет — прочерк. Пользователи — демо-значение (бэкенда нет).
+  const globalStats: { label: string; value: number | null; icon: React.ElementType; color: string }[] = [
     { label: 'Total Users', value: 47, icon: Users, color: 'text-primary' },
-    { label: 'Total Models', value: 3007, icon: Car, color: 'text-gold' },
-    { label: 'Total Brands', value: 37, icon: Globe, color: 'text-green-400' },
-    { label: 'Graph Nodes', value: 322, icon: Network, color: 'text-purple-400' },
+    { label: 'Total Models', value: stats?.totalModels ?? null, icon: Car, color: 'text-gold' },
+    { label: 'Total Brands', value: stats?.totalBrands ?? null, icon: Globe, color: 'text-green-400' },
+    { label: 'Graph Nodes', value: stats?.totalGenerations ?? null, icon: Network, color: 'text-purple-400' },
   ]
 
   return (
@@ -64,7 +67,7 @@ export default function AdminPage() {
             className="glass rounded-xl border border-border p-4"
           >
             <Icon className={`w-5 h-5 ${color} mb-3`} />
-            <p className="font-display text-3xl font-bold text-text-primary">{value.toLocaleString()}</p>
+            <p className="font-display text-3xl font-bold text-text-primary">{value === null ? '—' : value.toLocaleString()}</p>
             <p className="text-xs text-text-muted mt-1">{label}</p>
           </motion.div>
         ))}

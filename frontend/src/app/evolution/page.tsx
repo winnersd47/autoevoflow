@@ -195,6 +195,8 @@ function EvolutionPageInner() {
       .then(d => { setGraphData(d); setGraphLoading(false); })
       .catch(() => setGraphLoading(false));
   }, []);
+  // Число брендов в графе — по данным, а не зашитое «11» (в заголовке окна выбора расположения)
+  const brandCount = useMemo(() => new Set(graphData.nodes.map(n => n.brandId)).size, [graphData.nodes]);
 
   // ── Sync URL params whenever filters change ───────────────────────────
   const syncUrl = useCallback((
@@ -775,7 +777,7 @@ function EvolutionPageInner() {
                     {isRu ? 'Граф эволюции' : 'Evolution Graph'}
                   </h2>
                   <p className="text-xs text-text-muted">
-                    {isRu ? `${graphData.nodes.length} узлов · ${graphData.edges.length} связей · 11 брендов` : `${graphData.nodes.length} nodes · ${graphData.edges.length} edges · 11 brands`}
+                    {isRu ? `${graphData.nodes.length} узлов · ${graphData.edges.length} связей · ${brandCount} брендов` : `${graphData.nodes.length} nodes · ${graphData.edges.length} edges · ${brandCount} brands`}
                   </p>
                 </div>
               </div>
