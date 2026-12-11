@@ -25,22 +25,49 @@
  * "Automotive" в лейбле ноды не входит ни в бренд, ни в основное имя модели,
  * и эвристика приняла его за "核"-токен вместо "s1".
  *
- * Usage: node scripts/find-graph-gaps.js [--out=path.json]
+ * Отклонённые новинки: public/data/graph-dismissed-ids.json — id узлов ncs-…, которые при ревью признаны дублем,
+ * мусором или не отдельным поколением (модельный год, комплектация). Тот же файл читает sync-latest-to-project.js
+ * и не заводит такие узлы заново. Здесь они тоже не должны быть кандидатами: иначе каждую неделю веб-поиск
+ * тратился бы на уже отвергнутую машину. Такие новинки считаются отдельно (dismissedSkipped в выводе).
+ *
+ * Usage: node scripts/find-graph-gaps.js [--out=path.json] [--dismissed=path.json]
  */
 'use strict'
 const fs = require('fs')
 const path = require('path')
+const { withCleanName } = require('./lib/clean-model-name')
 
 const ROOT = path.join(__dirname, '..')
 const LATEST_JSON = path.join(ROOT, 'public/data/latest-cars.json')
 const GRAPH_JSON  = path.join(ROOT, 'public/data/evolution/graph.json')
 const outArg = process.argv.find(a => a.startsWith('--out='))
 const OUT_JSON = outArg ? outArg.slice(6) : path.join(ROOT, 'public/data/graph-gap-candidates.json')
+const dismissedArg = process.argv.find(a => a.startsWith('--dismissed='))
+const DISMISSED_JSON = dismissedArg ? dismissedArg.slice(12) : path.join(ROOT, 'public/data/graph-dismissed-ids.json')
 
 const latest = JSON.parse(fs.readFileSync(LATEST_JSON, 'utf8'))
 const cars = latest.cars || []
 const g = JSON.parse(fs.readFileSync(GRAPH_JSON, 'utf8'))
 const graphBrandIds = new Set(g.nodes.map(n => n.brandId))
+
+let dismissed = {}
+try { dismissed = JSON.parse(fs.readFileSync(DISMISSED_JSON, 'utf8')) } catch { /* файла нет или он не читается — пропускать нечего */ }
+
+// Id узла, который завёл бы скрайпер для этой новинки. Должен совпадать с makeGraphNode() в
+// sync-latest-to-project.js: ncs-<бренд>-<год>-<модель>, не длиннее 60 знаков (бренд в regex экранируется).
+function ncsIdOf(car) {
+  const brandRe = new RegExp(`^${String(car.brand || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+`, 'i')
+  const model = String(car.name || '').replace(brandRe, '').toLowerCase()
+    .replace(/^\d{4}\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+  return `ncs-${car.brandSlug}-${car.year || 'x'}-${model}`.substring(0, 60)
+}
+// Как в синхронизации: id считается и от очищенного названия, и (если оно изменилось) от «сырого» заголовка —
+// узел мог быть создан до очистки названия.
+function isDismissed(car) {
+  const clean = withCleanName(car)
+  if (dismissed[ncsIdOf(clean)]) return true
+  return !!(clean._rawName && clean._rawName !== clean.name && dismissed[ncsIdOf({ ...clean, name: clean._rawName })])
+}
 
 function tokenize(s) {
   return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -146,6 +173,7 @@ const missingKnownBrand = new Map()
 const unknownBrand = new Map()
 const alreadyCovered = []
 const routineSkipped = []
+const dismissedSkipped = []
 
 for (const c of cars) {
   if (!c.year || !c.name) continue
@@ -165,6 +193,9 @@ for (const c of cars) {
     continue
   }
 
+  // Последним: считаются только те, что иначе стали бы кандидатами (прежние счётчики не меняются).
+  if (isDismissed(c)) { dismissedSkipped.push({ brand: c.brand, name: c.name, year: c.year }); continue }
+
   const target = graphBrandIds.has(brandId) ? missingKnownBrand : unknownBrand
   if (!target.has(dedupKey)) target.set(dedupKey, { brand: c.brand, brandSlug: c.brandSlug, name: c.name, year: c.year, sources: [] })
   target.get(dedupKey).sources.push(c.source)
@@ -174,12 +205,15 @@ const result = {
   generatedAt: new Date().toISOString(),
   alreadyCoveredCount: alreadyCovered.length,
   routineSkippedCount: routineSkipped.length,
+  dismissedSkippedCount: dismissedSkipped.length,
+  dismissedSkipped,
   missingKnownBrand: [...missingKnownBrand.values()],
   unknownBrand: [...unknownBrand.values()],
 }
 
 console.log(`Уже покрыто (fuzzy match): ${alreadyCovered.length}`)
 console.log(`Пропущено как рутинный трим/пакет: ${routineSkipped.length}`)
+console.log(`Пропущено как отклонённые (graph-dismissed-ids): ${dismissedSkipped.length}`)
 console.log(`Бренд есть, модели нет: ${result.missingKnownBrand.length}`)
 console.log(`Бренда вообще нет: ${result.unknownBrand.length}`)
 
