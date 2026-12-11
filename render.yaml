@@ -5,9 +5,10 @@ services:
     region: frankfurt
     plan: free
     rootDir: backend
-    buildCommand: pip install -r requirements.render.txt
+    # preDeployCommand на тарифе free не поддерживается, поэтому миграции выполняются в конце сборки.
+    # DATABASE_URL должен быть доступен во время сборки (для базы на Render — её внешний адрес).
+    buildCommand: pip install -r requirements.render.txt && alembic upgrade head
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
-    preDeployCommand: alembic upgrade head
     envVars:
       - key: DATABASE_URL
         sync: false          # заполнить вручную (Neon или Render PostgreSQL)
