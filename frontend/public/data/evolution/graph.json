@@ -76938,7 +76938,8 @@
       "id": "gaz-24-derived-3102",
       "source": "gaz-volga-m24",
       "target": "gaz-volga-3102",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "lada-2101-evolves-2103",
@@ -77028,7 +77029,8 @@
       "id": "aurus-senat-derived-komendant",
       "source": "aurus-senat",
       "target": "aurus-komendant",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "lada-niva-inspired-uaz-patriot",
@@ -77069,19 +77071,22 @@
       "id": "changan-raeton-derived-volga-c40",
       "source": "changan-raeton-plus",
       "target": "gaz-volga-c40",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "changan-oshan-derived-volga-k30",
       "source": "changan-oshan-x5-plus",
       "target": "gaz-volga-k30",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "changan-uniz-derived-volga-k40",
       "source": "changan-uni-z",
       "target": "gaz-volga-k40",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "changan-cs35plus-evolves-cs55plus",
@@ -81231,7 +81236,8 @@
       "id": "merc-w210-derived-chr300",
       "source": "merc-w210",
       "target": "chrysler-300-lx",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "e-chr-c300-pt",
@@ -81902,55 +81908,64 @@
       "id": "p911-996--variant_of--p911-turbo-996t",
       "source": "p911-996",
       "target": "p911-turbo-996t",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "p911-gt3-992--variant_of--ncs-porsche-2026-porsche-911-gt3-touring-tree-of-life",
       "source": "p911-gt3-992",
       "target": "ncs-porsche-2026-porsche-911-gt3-touring-tree-of-life",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "p911-gt3-992--variant_of--ncs-porsche-2026-911-gt3-earls-court-51-edition",
       "source": "p911-gt3-992",
       "target": "ncs-porsche-2026-911-gt3-earls-court-51-edition",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "p911-gt3-992--variant_of--ncs-porsche-2027-911-gt4-r",
       "source": "p911-gt3-992",
       "target": "ncs-porsche-2027-911-gt4-r",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "p911-992-fl--variant_of--ncs-porsche-2026-911-targa-4-gts-jessie",
       "source": "p911-992-fl",
       "target": "ncs-porsche-2026-911-targa-4-gts-jessie",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "porsche-mac-j1--variant_of--porsche-mac-j1-gts",
       "source": "porsche-mac-j1",
       "target": "porsche-mac-j1-gts",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "bmw-m3-g80--variant_of--ncs-bmw-2027-bmw-m3-cs-handschalter",
       "source": "bmw-m3-g80",
       "target": "ncs-bmw-2027-bmw-m3-cs-handschalter",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "honda-civic-fc--variant_of--honda-civic-fk8",
       "source": "honda-civic-fc",
       "target": "honda-civic-fk8",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "honda-civic-fl--variant_of--honda-civic-fl5",
       "source": "honda-civic-fl",
       "target": "honda-civic-fl5",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "ferrari-512m--evolves-ferrari-550",
@@ -81963,61 +81978,71 @@
       "id": "ferrari-456gt--fl--ferrari-456m",
       "source": "ferrari-456gt",
       "target": "ferrari-456m",
-      "type": "facelifted_to"
+      "type": "facelifted_to",
+      "strength": 0.9
     },
     {
       "id": "ferrari-456m--ev--ferrari-612",
       "source": "ferrari-456m",
       "target": "ferrari-612",
-      "type": "evolves_into"
+      "type": "evolves_into",
+      "strength": 0.9
     },
     {
       "id": "box987--plat--cay987",
       "source": "porsche-box-987",
       "target": "porsche-cay-987",
-      "type": "shares_platform"
+      "type": "shares_platform",
+      "strength": 0.85
     },
     {
       "id": "box981--plat--cay981",
       "source": "porsche-box-981",
       "target": "porsche-cay-981",
-      "type": "shares_platform"
+      "type": "shares_platform",
+      "strength": 0.85
     },
     {
       "id": "box718--plat--cay718",
       "source": "porsche-box-718",
       "target": "porsche-cay-718",
-      "type": "shares_platform"
+      "type": "shares_platform",
+      "strength": 0.85
     },
     {
       "id": "jgc-zj-wj",
       "source": "jeep-grand-cherokee-zj",
       "target": "jeep-grand-cherokee-wj",
-      "type": "evolves_into"
+      "type": "evolves_into",
+      "strength": 0.9
     },
     {
       "id": "jgc-wj-wk",
       "source": "jeep-grand-cherokee-wj",
       "target": "jeep-grand-cherokee-wk",
-      "type": "evolves_into"
+      "type": "evolves_into",
+      "strength": 0.9
     },
     {
       "id": "jgc-wk-wk2",
       "source": "jeep-grand-cherokee-wk",
       "target": "jeep-grand-cherokee-wk2",
-      "type": "evolves_into"
+      "type": "evolves_into",
+      "strength": 0.9
     },
     {
       "id": "jcmd-wk-xk",
       "source": "jeep-grand-cherokee-wk",
       "target": "jeep-commander-xk",
-      "type": "shares_platform"
+      "type": "shares_platform",
+      "strength": 0.85
     },
     {
       "id": "jchr-xj-kj",
       "source": "jeep-cherokee-xj",
       "target": "jeep-cherokee-kj",
-      "type": "evolves_into"
+      "type": "evolves_into",
+      "strength": 0.9
     },
     {
       "id": "jchr-kj-kk",
@@ -82030,13 +82055,15 @@
       "id": "jchr-kk-kl",
       "source": "jeep-cherokee-kk",
       "target": "jeep-cherokee-kl",
-      "type": "evolves_into"
+      "type": "evolves_into",
+      "strength": 0.9
     },
     {
       "id": "jcomp-mk-mp",
       "source": "jeep-compass-mk1-fl",
       "target": "jeep-compass-mp",
-      "type": "evolves_into"
+      "type": "evolves_into",
+      "strength": 0.9
     },
     {
       "id": "jwag-sj-ws",
@@ -82049,7 +82076,8 @@
       "id": "jwag-ws-gws",
       "source": "jeep-wagoneer-ws",
       "target": "jeep-grand-wagoneer-ws",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "jwag-jl-ws",
@@ -82062,91 +82090,106 @@
       "id": "lb-sian-roadster",
       "source": "lambo-sian",
       "target": "lambo-sian-roadster",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "bmw-x5-g65-m60e-var",
       "source": "bmw-x5-g65",
       "target": "ncs-bmw-2027-x5-m60e",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "bmw-x5-g65-ix5-var",
       "source": "bmw-x5-g65",
       "target": "ncs-bmw-2027-ix5",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "mclaren-788hs-spider-var",
       "source": "ncs-mclaren-2027-788hs",
       "target": "ncs-mclaren-2027-788hs-spider",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "nio-et5-touring-var",
       "source": "nio-et5",
       "target": "nio-et5t",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "audi-rs5-b10-avant-var",
       "source": "ncs-audi-2027-audi-rs5-sedan",
       "target": "ncs-audi-2027-rs5-avant-uk",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "ferrari-12cil-manuale-var",
       "source": "ferrari-12cil",
       "target": "ncs-ferrari-2027-12cilindri-manuale",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "bentley-conti-ss-var",
       "source": "bentley-conti-gt4",
       "target": "ncs-bentley-2027-continental-gt-supersports-design-theme-by-",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "henn-vf5m-var",
       "source": "hennessey-venom-f5",
       "target": "ncs-hennessey-2027-venom-f5-m",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "pagani-hua-derecho-var",
       "source": "pagani-huayra",
       "target": "ncs-pagani-2026-huayra-70-derecho",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "rr-ghost-savile-var",
       "source": "rr-ghost-ewb",
       "target": "ncs-rolls-royce-2026-ghost-extended-savile-row",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "rr-phantom-regatta-var",
       "source": "rr-phantom8-ewb",
       "target": "ncs-rolls-royce-2026-phantom-extended-regatta",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "merc-gls63-amg-var",
       "source": "merc-amg-gls63s-x167",
       "target": "ncs-mercedes-2027-gls63-amg",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "merc-gle63-amg-coupe-var",
       "source": "merc-amg-gle63s-w167",
       "target": "ncs-mercedes-2027-gle63-s-amg-coupe",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "merc-cla45-sb-var",
       "source": "ncs-mercedes-2027-cla45-amg-4matic",
       "target": "ncs-mercedes-2027-cla45-amg-4matic-shooting-brake",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "vw-beetle-t1-newbeetle",
@@ -82159,55 +82202,64 @@
       "id": "lr-velar-fpace-plat",
       "source": "lr-velar",
       "target": "jag-fpace",
-      "type": "shares_platform"
+      "type": "shares_platform",
+      "strength": 0.85
     },
     {
       "id": "jag-epace-evoque-plat",
       "source": "jag-epace",
       "target": "lr-evoque-l551",
-      "type": "shares_platform"
+      "type": "shares_platform",
+      "strength": 0.85
     },
     {
       "id": "polestar-3-insp",
       "source": "polestar-2",
       "target": "polestar-3",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "polestar-4-deriv",
       "source": "polestar-3",
       "target": "polestar-4",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "polestar-6-insp",
       "source": "polestar-1",
       "target": "polestar-6",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "toyota-hilux-n210-2026",
       "source": "toyota-hilux-n210",
       "target": "ncs-toyota-2026-hilux",
-      "type": "evolves_into"
+      "type": "evolves_into",
+      "strength": 0.9
     },
     {
       "id": "toyota-hilux-bev-var",
       "source": "ncs-toyota-2026-hilux",
       "target": "ncs-toyota-2026-hilux-bev",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "lambo-sesto-gallardo-var",
       "source": "lambo-gallardo-fl",
       "target": "lambo-sesto",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "lr-def-vertex-var",
       "source": "lr-def-l663-110",
       "target": "ncs-land-rover-2027-rover-defender-vertex",
-      "type": "variant_of"
+      "type": "variant_of",
+      "strength": 0.9
     },
     {
       "id": "audi-a6-allroad-2027-var",
@@ -82220,31 +82272,36 @@
       "id": "ferrari-mondial-308-der",
       "source": "ferrari-308",
       "target": "ferrari-mondial",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "jag-xj220-xjs-insp",
       "source": "jag-xjs",
       "target": "jag-xj220",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "jag-cx75-ftype-insp",
       "source": "jag-cx75",
       "target": "jag-ftype",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "merc-tclass-vclass-der",
       "source": "mb-vclass-w447",
       "target": "mb-tclass",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "uaz-452-469-plat",
       "source": "uaz-452",
       "target": "uaz-469",
-      "type": "shares_platform"
+      "type": "shares_platform",
+      "strength": 0.85
     },
     {
       "id": "skoda-peaq-enyaq-der",
@@ -82257,79 +82314,92 @@
       "id": "bentley-exp10-conti4-ip",
       "source": "bentley-exp10-speed6",
       "target": "bentley-conti-gt3",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "ford-puma-fiesta7-der",
       "source": "ford-fiesta-7",
       "target": "ford-puma",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "ford-mav-ranger-insp",
       "source": "ford-ranger-t5",
       "target": "ford-maverick",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "changan-univ-unik-der",
       "source": "changan-uni-k",
       "target": "changan-uni-v",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "jag-ipace-fpace-insp",
       "source": "jag-fpace",
       "target": "jag-ipace",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "lancia-yps1-dedra-insp",
       "source": "lancia-dedra",
       "target": "lancia-ypsilon-1",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "buick-enc-riv-insp",
       "source": "buick-riviera-1",
       "target": "buick-enclave-1",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "lfa-lc500-insp",
       "source": "lexus-lfa-xf10",
       "target": "lexus-lc-z100",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "bmw-skytop-z4-insp",
       "source": "bmw-z4-g29",
       "target": "ncs-bmw-2024-skytop-concept",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "bmw-mnk-m3-insp",
       "source": "bmw-m3-g80",
       "target": "ncs-bmw-2026-m-neue-klasse-concept",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "bentley-exp15-gt4-ip",
       "source": "bentley-conti-gt4",
       "target": "ncs-bentley-2025-exp-15-concept",
-      "type": "inspired_by"
+      "type": "inspired_by",
+      "strength": 0.6
     },
     {
       "id": "kgsegg-ccr-ccx",
       "source": "kgsegg-ccr",
       "target": "kgsegg-ccx",
-      "type": "evolves_into"
+      "type": "evolves_into",
+      "strength": 0.9
     },
     {
       "id": "kgsegg-jesko-cc850-der",
       "source": "kgsegg-jesko",
       "target": "kgsegg-cc850",
-      "type": "derived_from"
+      "type": "derived_from",
+      "strength": 0.85
     },
     {
       "id": "ferrari-849-tr-insp-512m",
