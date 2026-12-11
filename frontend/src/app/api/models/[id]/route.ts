@@ -22,6 +22,7 @@ import { CDN_CACHE_DATA } from '@/lib/cdn-cache'
 import fs from 'fs'
 import path from 'path'
 import { getBrandMeta } from '@/lib/brand-meta'
+import { modelStatus } from '@/lib/model-status'
 
 export const dynamic = 'force-dynamic'
 
@@ -36,6 +37,7 @@ interface GraphNode {
   codeName?: string
   bodyType?: string
   segment?: string
+  zone?: string
   hp?: number
   engineType?: string
   note?: string
@@ -43,6 +45,9 @@ interface GraphNode {
   heroImageUrl?: string
   thumbnailUrl?: string
   isConcept?: boolean
+  isLimited?: boolean
+  isRacing?: boolean
+  isTuning?: boolean
 }
 
 function loadNodes(): GraphNode[] {
@@ -82,9 +87,9 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
   const meta = getBrandMeta(brandId)
   const years = sorted.map(n => n.year ?? 0)
   const startYear = Math.min(...years)
-  const endYear = Math.max(...years)
   const latestGraphYear = Math.max(...nodes.map(n => n.year ?? 0))
-  const isActive = endYear >= latestGraphYear - 3 || endYear >= new Date().getFullYear() - 1
+  // Выпускается ли модель — общее правило (src/lib/model-status.ts), то же на страницах брендов и в OG-картинке.
+  const { isActive, endYear } = modelStatus(sorted, { latestGraphYear })
   // Хиро на /model/[slug] сам приписывает model.brand.name перед model.name —
   // если не срезать повтор бренда здесь, получится "Audi Audi Q9".
   const brandNameRe = new RegExp(`^${brandName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+`, 'i')

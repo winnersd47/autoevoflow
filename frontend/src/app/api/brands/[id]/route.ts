@@ -17,6 +17,7 @@ import { CDN_CACHE_DATA } from '@/lib/cdn-cache'
 import fs from 'fs'
 import path from 'path'
 import { getBrandMeta, COUNTRY_CODE } from '@/lib/brand-meta'
+import { modelStatus } from '@/lib/model-status'
 
 export const dynamic = 'force-dynamic'
 
@@ -30,8 +31,12 @@ interface GraphNode {
   modelSlug?: string
   bodyType?: string
   segment?: string
+  zone?: string
   note?: string
   isConcept?: boolean
+  isLimited?: boolean
+  isRacing?: boolean
+  isTuning?: boolean
 }
 
 function loadNodes(): GraphNode[] {
@@ -57,7 +62,8 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
   const meta = getBrandMeta(brandId)
   const years = brandNodes.map(n => n.year).filter((y): y is number => !!y)
   const latestYear = Math.max(...years)
-  const thisYear = new Date().getFullYear()
+  // Самый свежий год среди ВСЕХ узлов графа — от него считается «выпускается ли модель» (так же, как на странице модели).
+  const latestGraphYear = Math.max(...nodes.map(n => n.year ?? 0))
 
   // Группировка поколений в "модели" — по modelSlug (есть у ~97% узлов);
   // без него узел считается отдельной однопоколенческой моделью (fallback на id).
@@ -75,11 +81,9 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
     const last = sorted[sorted.length - 1]
     const modelYears = sorted.map(n => n.year ?? 0)
     const startYear = Math.min(...modelYears)
-    const endYear = Math.max(...modelYears)
-    // "Активна" — если самое новое поколение этой модели вышло не раньше, чем
-    // за 3 года до самого свежего года во всём графе (а не до текущей даты —
-    // в графе уже есть узлы на 2027-2029гг из скрейпера анонсов).
-    const isActive = endYear >= latestYear - 3 || endYear >= thisYear - 1
+    // "Выпускается ли модель" — то же правило, что на странице модели и в OG-картинке (src/lib/model-status.ts):
+    // свежий узел (с поправкой на анонсы 2027–2030) или серийное поколение, не вышедшее за обычный срок жизни.
+    const { isActive, endYear } = modelStatus(sorted, { latestGraphYear })
     return {
       id: slug,
       slug,

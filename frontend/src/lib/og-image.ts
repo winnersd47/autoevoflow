@@ -27,6 +27,7 @@
 import fs from 'fs'
 import path from 'path'
 import { getBrandMeta } from '@/lib/brand-meta'
+import { modelStatus } from '@/lib/model-status'
 
 export interface OgGraphNode {
   id: string
@@ -36,6 +37,12 @@ export interface OgGraphNode {
   brandId: string
   brandName?: string
   modelSlug?: string
+  zone?: string
+  segment?: string
+  isConcept?: boolean
+  isLimited?: boolean
+  isRacing?: boolean
+  isTuning?: boolean
 }
 
 export function loadOgGraphNodes(): OgGraphNode[] {
@@ -89,8 +96,8 @@ export function resolveModelGroup(nodes: OgGraphNode[], key: string): ResolvedMo
   const modelName = rawName.replace(brandNameRe, '')
 
   const latestGraphYear = Math.max(...nodes.map(n => n.year ?? 0))
-  const endYear = last.year ?? 0
-  const isActive = endYear >= latestGraphYear - 3 || endYear >= new Date().getFullYear() - 1
+  // Общее правило «выпускается ли модель» — то же, что в /api/models/[id] и /api/brands/[id].
+  const { isActive } = modelStatus(sorted, { latestGraphYear })
 
   return {
     groupKey,
