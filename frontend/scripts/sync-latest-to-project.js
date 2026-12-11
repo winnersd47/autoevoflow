@@ -256,20 +256,35 @@ function isSameGenerationTrim(carName, parentNode) {
   return extra.length > 1                           // есть содержательное слово ПОСЛЕ имени базовой модели
 }
 
+// ─── Slug модели из названия новинки ──────────────────────────────────────────
+// ОДНО правило и для узла графа (id, modelSlug), и для имени файла карточки public/data/models/<slug>.json.
+// Раньше syncToModels строил имя карточки отдельно и не срезал бренд («ferrari-ferrari-296-…» вместо
+// «ferrari-296-…»): карточка не находилась ни по modelSlug узла, ни со страницы модели, а hover на графе
+// оставался без картинки. Правило НЕ менять без миграции id узлов: id уже записаны в граф и в graph-dismissed-ids.json.
+const escapeRegExp = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+// «Ferrari 296 GTB» + бренд «Ferrari» → «296-gtb»; убираем бренд из начала названия (иначе audi-audi-...)
+function modelSlugBody(name, brand) {
+  const nameWithoutBrand = brand ? String(name).replace(new RegExp(`^${escapeRegExp(brand)}\\s+`, 'i'), '') : String(name)
+  return nameWithoutBrand
+    .toLowerCase()
+    .replace(/^\d{4}\s+/, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+// modelSlug узла графа = имя файла карточки модели; name можно подменить (сырой заголовок до очистки)
+function modelSlugOf(car, name = car.name) {
+  return `${car.brandSlug}-${modelSlugBody(name, car.brand)}`
+}
+
 // ─── Создание ноды для графа ──────────────────────────────────────────────────
 function makeGraphNode(car) {
   const { hp, engineType } = inferFromDescription(car.name, car.description)
   const zone = inferZone(car.name, car.description, car.brandSlug)
 
   // Генерируем стабильный id: ncs-<brandslug>-<year>-<modelslug>
-  // Убираем бренд из начала названия перед созданием slug (иначе audi-audi-...)
-  const nameWithoutBrand = car.name
-    .replace(new RegExp(`^${car.brand}\\s+`, 'i'), '')
-  const modelSlug = nameWithoutBrand
-    .toLowerCase()
-    .replace(/^\d{4}\s+/, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
+  const modelSlug = modelSlugBody(car.name, car.brand)
   const nodeId = `ncs-${car.brandSlug}-${car.year || 'x'}-${modelSlug}`.substring(0, 60)
 
   return {
@@ -280,7 +295,7 @@ function makeGraphNode(car) {
     brandId:    car.brandSlug,
     brandName:  car.brand,
     codeName:   String(car.year || ''),
-    modelSlug:  `${car.brandSlug}-${modelSlug}`,
+    modelSlug:  modelSlugOf(car),
     bodyType:   zone.includes('suv') ? 'suv' : zone === 'electric' ? 'hatchback' : 'coupe',
     segment:    zone === 'hypercar' ? 'hypercar' : zone === 'supercar' ? 'supercar' : 'other',
     zone,
@@ -493,13 +508,14 @@ function syncToModels(latestCars) {
     if (dismissedIds[makeGraphNode(car).id]) continue
     if (car._rawName && car._rawName !== car.name && dismissedIds[makeGraphNode({ ...car, name: car._rawName }).id]) continue
     const { hp, engineType } = inferFromDescription(car.name, car.description)
-    const modelSlug = `${car.brandSlug}-${car.name.toLowerCase().replace(/^\d{4}\s+/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}`
+    // Имя файла карточки = modelSlug узла графа (то же правило, что в makeGraphNode), иначе страница/hover её не найдут.
+    const modelSlug = modelSlugOf(car)
     const modelFile = path.join(MODELS_DIR, `${modelSlug}.json`)
 
     if (fs.existsSync(modelFile)) continue  // уже есть
     // Файл модели мог быть создан ДО очистки названия — под слагом от сырого заголовка; второй не плодим.
     if (car._rawName && car._rawName !== car.name) {
-      const rawSlug = `${car.brandSlug}-${car._rawName.toLowerCase().replace(/^\d{4}\s+/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}`
+      const rawSlug = modelSlugOf(car, car._rawName)
       if (fs.existsSync(path.join(MODELS_DIR, `${rawSlug}.json`))) continue
     }
 
