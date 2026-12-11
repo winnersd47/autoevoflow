@@ -1,0 +1,20 @@
+{
+  "id": "sync-renault-19",
+  "slug": "renault-19",
+  "name": "Renault 19",
+  "fullName": "Renault 19",
+  "brandId": "renault",
+  "bodyType": "hatchback",
+  "segment": "mainstream",
+  "primaryMarket": "global",
+  "startYear": 1988,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T10:52:32.286Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/1991_Renault_19_GTR_%288794838981%29.jpg/1280px-1991_Renault_19_GTR_%288794838981%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/1991_Renault_19_GTR_%288794838981%29.jpg/500px-1991_Renault_19_GTR_%288794838981%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T10:52:32.286Z"
+}

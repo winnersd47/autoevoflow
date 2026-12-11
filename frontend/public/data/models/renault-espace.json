@@ -1,0 +1,20 @@
+{
+  "id": "sync-renault-espace",
+  "slug": "renault-espace",
+  "name": "Renault Espace V",
+  "fullName": "Renault Espace V",
+  "brandId": "renault",
+  "bodyType": "van",
+  "segment": "mainstream",
+  "primaryMarket": "global",
+  "startYear": 2015,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T10:52:27.423Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Renault_Espace_in_Tienen.JPG/1280px-Renault_Espace_in_Tienen.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Renault_Espace_in_Tienen.JPG/500px-Renault_Espace_in_Tienen.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T10:52:27.423Z"
+}
