@@ -1,0 +1,20 @@
+{
+  "id": "sync-gaz-gazelle-next",
+  "slug": "gaz-gazelle-next",
+  "name": "ГАЗель NEXT",
+  "fullName": "ГАЗель NEXT",
+  "brandId": "gaz",
+  "bodyType": "van",
+  "segment": "commercial",
+  "primaryMarket": "global",
+  "startYear": 2013,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.323Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2017_GAZ_Gazelle_Next_2.8D_Long_Cab_Nazad.jpg/1280px-2017_GAZ_Gazelle_Next_2.8D_Long_Cab_Nazad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2017_GAZ_Gazelle_Next_2.8D_Long_Cab_Nazad.jpg/500px-2017_GAZ_Gazelle_Next_2.8D_Long_Cab_Nazad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.323Z"
+}

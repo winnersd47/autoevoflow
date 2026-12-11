@@ -1,0 +1,20 @@
+{
+  "id": "sync-ariel-nomad",
+  "slug": "ariel-nomad",
+  "name": "Ariel Nomad",
+  "fullName": "Ariel Nomad",
+  "brandId": "ariel",
+  "bodyType": "roadster",
+  "segment": "other",
+  "primaryMarket": "global",
+  "startYear": 2015,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.379Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2016_Ariel_Nomad_Tactical%2C_rear_right_%28New_Canaan%29.jpg/1280px-2016_Ariel_Nomad_Tactical%2C_rear_right_%28New_Canaan%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2016_Ariel_Nomad_Tactical%2C_rear_right_%28New_Canaan%29.jpg/500px-2016_Ariel_Nomad_Tactical%2C_rear_right_%28New_Canaan%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.379Z"
+}

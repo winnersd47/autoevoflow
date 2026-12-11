@@ -1,0 +1,20 @@
+{
+  "id": "sync-dacia-sandrider",
+  "slug": "dacia-sandrider",
+  "name": "Dacia Sandrider",
+  "fullName": "Dacia Sandrider",
+  "brandId": "dacia",
+  "bodyType": "roadster",
+  "segment": "racing",
+  "primaryMarket": "global",
+  "startYear": 2024,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.382Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0018-2%29.jpg/1280px-GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0018-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0018-2%29.jpg/500px-GIMS_2024%2C_Le_Grand-Saconnex_%28GIMS0018-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.382Z"
+}

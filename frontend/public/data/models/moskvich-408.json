@@ -1,0 +1,20 @@
+{
+  "id": "sync-moskvich-408",
+  "slug": "moskvich-408",
+  "name": "Москвич-408",
+  "fullName": "Москвич-408",
+  "brandId": "moskvich",
+  "bodyType": "sedan",
+  "segment": "mainstream",
+  "primaryMarket": "global",
+  "startYear": 1964,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.328Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Moskwitsch_408_2023_07_04_JM_%281%29.jpg/1280px-Moskwitsch_408_2023_07_04_JM_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Moskwitsch_408_2023_07_04_JM_%281%29.jpg/500px-Moskwitsch_408_2023_07_04_JM_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.328Z"
+}

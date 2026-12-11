@@ -1,0 +1,20 @@
+{
+  "id": "sync-bac-mono-r",
+  "slug": "bac-mono-r",
+  "name": "BAC Mono R",
+  "fullName": "BAC Mono R",
+  "brandId": "bac",
+  "bodyType": "roadster",
+  "segment": "other",
+  "primaryMarket": "global",
+  "startYear": 2019,
+  "isActive": true,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.380Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/2023_BAC_Mono_R%2C_front_left.jpg/1280px-2023_BAC_Mono_R%2C_front_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/2023_BAC_Mono_R%2C_front_left.jpg/500px-2023_BAC_Mono_R%2C_front_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.380Z"
+}

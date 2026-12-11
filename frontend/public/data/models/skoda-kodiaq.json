@@ -1,0 +1,20 @@
+{
+  "id": "sync-skoda-kodiaq",
+  "slug": "skoda-kodiaq",
+  "name": "Škoda Kodiaq Gen1",
+  "fullName": "Škoda Kodiaq Gen1",
+  "brandId": "skoda",
+  "bodyType": "suv",
+  "segment": "exec",
+  "primaryMarket": "global",
+  "startYear": 2016,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.338Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Skoda%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A1567%29.jpg/1280px-Skoda%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A1567%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Skoda%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A1567%29.jpg/500px-Skoda%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A1567%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.338Z"
+}

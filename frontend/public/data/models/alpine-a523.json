@@ -1,0 +1,20 @@
+{
+  "id": "sync-alpine-a523",
+  "slug": "alpine-a523",
+  "name": "Alpine A523",
+  "fullName": "Alpine A523",
+  "brandId": "alpine",
+  "bodyType": "roadster",
+  "segment": "racing",
+  "primaryMarket": "global",
+  "startYear": 2023,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.385Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/FIA_F1_Austria_2023_Nr._31_%282%29.jpg/1280px-FIA_F1_Austria_2023_Nr._31_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/FIA_F1_Austria_2023_Nr._31_%282%29.jpg/500px-FIA_F1_Austria_2023_Nr._31_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.385Z"
+}

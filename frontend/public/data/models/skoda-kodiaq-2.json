@@ -1,0 +1,20 @@
+{
+  "id": "sync-skoda-kodiaq-2",
+  "slug": "skoda-kodiaq-2",
+  "name": "Škoda Kodiaq Gen2",
+  "fullName": "Škoda Kodiaq Gen2",
+  "brandId": "skoda",
+  "bodyType": "suv",
+  "segment": "exec",
+  "primaryMarket": "global",
+  "startYear": 2024,
+  "isActive": true,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.339Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/%C5%A0koda_Kodiaq_1.5_TSI_mHEV_%282025%29_%2854533281282%29.jpg/1280px-%C5%A0koda_Kodiaq_1.5_TSI_mHEV_%282025%29_%2854533281282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/%C5%A0koda_Kodiaq_1.5_TSI_mHEV_%282025%29_%2854533281282%29.jpg/500px-%C5%A0koda_Kodiaq_1.5_TSI_mHEV_%282025%29_%2854533281282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.339Z"
+}

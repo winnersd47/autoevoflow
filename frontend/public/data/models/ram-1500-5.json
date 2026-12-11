@@ -1,0 +1,20 @@
+{
+  "id": "sync-ram-1500-5",
+  "slug": "ram-1500-5",
+  "name": "Ram 1500 Gen5",
+  "fullName": "Ram 1500 Gen5",
+  "brandId": "ram",
+  "bodyType": "pickup",
+  "segment": "truck",
+  "primaryMarket": "global",
+  "startYear": 2019,
+  "isActive": true,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.333Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/2021_Ram_1500_Hemi_5.7.jpg/1280px-2021_Ram_1500_Hemi_5.7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/2021_Ram_1500_Hemi_5.7.jpg/500px-2021_Ram_1500_Hemi_5.7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.333Z"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "sync-gaz-sobol",
+  "slug": "gaz-sobol",
+  "name": "ГАЗ Соболь",
+  "fullName": "ГАЗ Соболь",
+  "brandId": "gaz",
+  "bodyType": "van",
+  "segment": "commercial",
+  "primaryMarket": "global",
+  "startYear": 1998,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.324Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Moscow%2C_Mosgorsvet_GAZ-Sobol_emergency_crew_truck%2C_Sept_2025_04.jpg/1280px-Moscow%2C_Mosgorsvet_GAZ-Sobol_emergency_crew_truck%2C_Sept_2025_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Moscow%2C_Mosgorsvet_GAZ-Sobol_emergency_crew_truck%2C_Sept_2025_04.jpg/500px-Moscow%2C_Mosgorsvet_GAZ-Sobol_emergency_crew_truck%2C_Sept_2025_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.324Z"
+}

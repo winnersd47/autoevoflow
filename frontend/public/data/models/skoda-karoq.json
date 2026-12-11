@@ -1,0 +1,20 @@
+{
+  "id": "sync-skoda-karoq",
+  "slug": "skoda-karoq",
+  "name": "Škoda Karoq",
+  "fullName": "Škoda Karoq",
+  "brandId": "skoda",
+  "bodyType": "suv",
+  "segment": "compact",
+  "primaryMarket": "global",
+  "startYear": 2017,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.337Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Skoda_Karoq_2017.jpg/1280px-Skoda_Karoq_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Skoda_Karoq_2017.jpg/500px-Skoda_Karoq_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.337Z"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "sync-gaz-volga-31029",
+  "slug": "gaz-volga-31029",
+  "name": "ГАЗ-31029 «Волга»",
+  "fullName": "ГАЗ-31029 «Волга»",
+  "brandId": "gaz",
+  "bodyType": "sedan",
+  "segment": "exec",
+  "primaryMarket": "global",
+  "startYear": 1991,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.318Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/GAZ-31029._Tashkent%2C_Bunyodkor_avenue._01.jpg/1280px-GAZ-31029._Tashkent%2C_Bunyodkor_avenue._01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/GAZ-31029._Tashkent%2C_Bunyodkor_avenue._01.jpg/500px-GAZ-31029._Tashkent%2C_Bunyodkor_avenue._01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.318Z"
+}

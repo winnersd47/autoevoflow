@@ -1,0 +1,20 @@
+{
+  "id": "sync-skoda-fabia-1",
+  "slug": "skoda-fabia-1",
+  "name": "Škoda Fabia Mk1",
+  "fullName": "Škoda Fabia Mk1",
+  "brandId": "skoda",
+  "bodyType": "hatchback",
+  "segment": "city",
+  "primaryMarket": "global",
+  "startYear": 1999,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.335Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/OKOLI_VOJENSKA_NEMOCNICE_BRNO_20190401_66.jpg/1280px-OKOLI_VOJENSKA_NEMOCNICE_BRNO_20190401_66.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/OKOLI_VOJENSKA_NEMOCNICE_BRNO_20190401_66.jpg/500px-OKOLI_VOJENSKA_NEMOCNICE_BRNO_20190401_66.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.335Z"
+}

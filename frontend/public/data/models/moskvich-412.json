@@ -1,0 +1,20 @@
+{
+  "id": "sync-moskvich-412",
+  "slug": "moskvich-412",
+  "name": "Москвич-412",
+  "fullName": "Москвич-412",
+  "brandId": "moskvich",
+  "bodyType": "sedan",
+  "segment": "mainstream",
+  "primaryMarket": "global",
+  "startYear": 1967,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.328Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Moscow_car_meet_2025-07-12_M-411_01.jpg/1280px-Moscow_car_meet_2025-07-12_M-411_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Moscow_car_meet_2025-07-12_M-411_01.jpg/500px-Moscow_car_meet_2025-07-12_M-411_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.328Z"
+}

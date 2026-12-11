@@ -1,0 +1,20 @@
+{
+  "id": "sync-gaz-tigr",
+  "slug": "gaz-tigr",
+  "name": "ГАЗ Тигр",
+  "fullName": "ГАЗ Тигр",
+  "brandId": "gaz",
+  "bodyType": "suv",
+  "segment": "offroad",
+  "primaryMarket": "global",
+  "startYear": 2005,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.325Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Rostov-on-Don_2014_Victory_Day_Parade_Rehearsal%2C_GAZ_Tigr_%28Tiger%29%2C_Russia.jpg/1280px-Rostov-on-Don_2014_Victory_Day_Parade_Rehearsal%2C_GAZ_Tigr_%28Tiger%29%2C_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Rostov-on-Don_2014_Victory_Day_Parade_Rehearsal%2C_GAZ_Tigr_%28Tiger%29%2C_Russia.jpg/500px-Rostov-on-Don_2014_Victory_Day_Parade_Rehearsal%2C_GAZ_Tigr_%28Tiger%29%2C_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.325Z"
+}

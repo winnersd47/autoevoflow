@@ -1,0 +1,20 @@
+{
+  "id": "sync-gaz-volga-31105",
+  "slug": "gaz-volga-31105",
+  "name": "ГАЗ-31105 «Волга»",
+  "fullName": "ГАЗ-31105 «Волга»",
+  "brandId": "gaz",
+  "bodyType": "sedan",
+  "segment": "exec",
+  "primaryMarket": "global",
+  "startYear": 2004,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.320Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Silver_GAZ-31105_in_St._Petersburg%2C_Russia.jpg/1280px-Silver_GAZ-31105_in_St._Petersburg%2C_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Silver_GAZ-31105_in_St._Petersburg%2C_Russia.jpg/500px-Silver_GAZ-31105_in_St._Petersburg%2C_Russia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.320Z"
+}

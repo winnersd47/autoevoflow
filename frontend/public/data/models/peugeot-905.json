@@ -1,0 +1,20 @@
+{
+  "id": "sync-peugeot-905",
+  "slug": "peugeot-905",
+  "name": "Peugeot 905",
+  "fullName": "Peugeot 905",
+  "brandId": "peugeot",
+  "bodyType": "coupe",
+  "segment": "racing",
+  "primaryMarket": "global",
+  "startYear": 1990,
+  "isActive": false,
+  "description": "",
+  "generationCount": 2,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.428Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Spa_Classic_-_Peugeot_905.jpg/1280px-Spa_Classic_-_Peugeot_905.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Spa_Classic_-_Peugeot_905.jpg/500px-Spa_Classic_-_Peugeot_905.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.428Z"
+}

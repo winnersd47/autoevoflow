@@ -1,0 +1,20 @@
+{
+  "id": "sync-moskvich-407",
+  "slug": "moskvich-407",
+  "name": "Москвич-407",
+  "fullName": "Москвич-407",
+  "brandId": "moskvich",
+  "bodyType": "sedan",
+  "segment": "mainstream",
+  "primaryMarket": "global",
+  "startYear": 1958,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.327Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Moskvich-407%2C_Kazan_%282023-07-06%29_03.jpg/1280px-Moskvich-407%2C_Kazan_%282023-07-06%29_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Moskvich-407%2C_Kazan_%282023-07-06%29_03.jpg/500px-Moskvich-407%2C_Kazan_%282023-07-06%29_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.327Z"
+}

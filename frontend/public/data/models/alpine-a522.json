@@ -1,0 +1,20 @@
+{
+  "id": "sync-alpine-a522",
+  "slug": "alpine-a522",
+  "name": "Alpine A522",
+  "fullName": "Alpine A522",
+  "brandId": "alpine",
+  "bodyType": "roadster",
+  "segment": "racing",
+  "primaryMarket": "global",
+  "startYear": 2022,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.384Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/2022_British_Grand_Prix_%2852209976878%29.jpg/1280px-2022_British_Grand_Prix_%2852209976878%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/2022_British_Grand_Prix_%2852209976878%29.jpg/500px-2022_British_Grand_Prix_%2852209976878%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.384Z"
+}

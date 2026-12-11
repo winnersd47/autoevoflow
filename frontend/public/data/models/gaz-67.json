@@ -1,0 +1,20 @@
+{
+  "id": "sync-gaz-67",
+  "slug": "gaz-67",
+  "name": "ГАЗ-67",
+  "fullName": "ГАЗ-67",
+  "brandId": "gaz",
+  "bodyType": "suv",
+  "segment": "offroad",
+  "primaryMarket": "global",
+  "startYear": 1943,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.306Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/GAZ_67_1.jpg/1280px-GAZ_67_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/GAZ_67_1.jpg/500px-GAZ_67_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.306Z"
+}

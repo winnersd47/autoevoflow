@@ -1,0 +1,20 @@
+{
+  "id": "sync-skoda-fabia-4",
+  "slug": "skoda-fabia-4",
+  "name": "Škoda Fabia Mk4",
+  "fullName": "Škoda Fabia Mk4",
+  "brandId": "skoda",
+  "bodyType": "hatchback",
+  "segment": "city",
+  "primaryMarket": "global",
+  "startYear": 2021,
+  "isActive": true,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.336Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Skoda_Fabia_IV_Leonberg_2022_1X7A0453.jpg/1280px-Skoda_Fabia_IV_Leonberg_2022_1X7A0453.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Skoda_Fabia_IV_Leonberg_2022_1X7A0453.jpg/500px-Skoda_Fabia_IV_Leonberg_2022_1X7A0453.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.336Z"
+}

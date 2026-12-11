@@ -1,0 +1,20 @@
+{
+  "id": "sync-hyundai-pony",
+  "slug": "hyundai-pony",
+  "name": "Hyundai Pony",
+  "fullName": "Hyundai Pony",
+  "brandId": "hyundai",
+  "bodyType": "hatchback",
+  "segment": "subcompact",
+  "primaryMarket": "global",
+  "startYear": 1975,
+  "isActive": false,
+  "description": "",
+  "generationCount": 2,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.329Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Hyundai_Pony_2_Red_%281%29.jpg/1280px-Hyundai_Pony_2_Red_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Hyundai_Pony_2_Red_%281%29.jpg/500px-Hyundai_Pony_2_Red_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.329Z"
+}

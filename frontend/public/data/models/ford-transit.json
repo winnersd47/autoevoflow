@@ -1,0 +1,20 @@
+{
+  "id": "sync-ford-transit",
+  "slug": "ford-transit",
+  "name": "Ford Transit",
+  "fullName": "Ford Transit",
+  "brandId": "ford",
+  "bodyType": "van",
+  "segment": "commercial",
+  "primaryMarket": "global",
+  "startYear": 2013,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.427Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Coca_Cola_2026_FIFA_World_Cup.jpg/1280px-Coca_Cola_2026_FIFA_World_Cup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Coca_Cola_2026_FIFA_World_Cup.jpg/500px-Coca_Cola_2026_FIFA_World_Cup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.427Z"
+}

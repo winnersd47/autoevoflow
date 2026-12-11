@@ -1,0 +1,20 @@
+{
+  "id": "sync-gaz-volga-3110",
+  "slug": "gaz-volga-3110",
+  "name": "ГАЗ-3110 «Волга»",
+  "fullName": "ГАЗ-3110 «Волга»",
+  "brandId": "gaz",
+  "bodyType": "sedan",
+  "segment": "exec",
+  "primaryMarket": "global",
+  "startYear": 1997,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.319Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Moscow_-_2026_-_Volga_car_at_Rechnikov_Street.jpg/1280px-Moscow_-_2026_-_Volga_car_at_Rechnikov_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Moscow_-_2026_-_Volga_car_at_Rechnikov_Street.jpg/500px-Moscow_-_2026_-_Volga_car_at_Rechnikov_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.319Z"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "sync-skoda-enyaq",
+  "slug": "skoda-enyaq",
+  "name": "Škoda Enyaq iV",
+  "fullName": "Škoda Enyaq iV",
+  "brandId": "skoda",
+  "bodyType": "suv",
+  "segment": "exec",
+  "primaryMarket": "global",
+  "startYear": 2021,
+  "isActive": true,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T14:44:23.335Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Skoda_Enyaq_iV_%28red%29.jpg/1280px-Skoda_Enyaq_iV_%28red%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Skoda_Enyaq_iV_%28red%29.jpg/500px-Skoda_Enyaq_iV_%28red%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T14:44:23.335Z"
+}
