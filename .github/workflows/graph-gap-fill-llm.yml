@@ -69,11 +69,11 @@ jobs:
           fi
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Зависимости не нужны: скрипты используют только встроенное в Node (fetch и т.п.).
       - name: Node.js 20
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '20'
 
@@ -85,7 +85,7 @@ jobs:
       # Очередь скрайпера живёт в кэше Actions (так же, как у публикатора), а не в git.
       - name: Очередь скрайпера из кэша
         if: ${{ env.MODE == 'propose' }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: frontend/public/data/latest-cars.json
           key: latest-cars-graph-llm-${{ github.run_id }}
@@ -93,7 +93,7 @@ jobs:
 
       - name: Какие кандидаты уже смотрели (кэш)
         if: ${{ env.MODE == 'propose' }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: frontend/public/data/graph-llm-state.json
           key: graph-llm-state-restore-${{ github.run_id }}
@@ -117,7 +117,7 @@ jobs:
 
       - name: Запомнить, каких кандидатов уже смотрели
         if: ${{ always() && env.MODE == 'propose' && hashFiles('frontend/public/data/graph-llm-state.json') != '' }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: frontend/public/data/graph-llm-state.json
           key: graph-llm-state-${{ github.run_id }}
@@ -129,7 +129,7 @@ jobs:
 
       - name: Артефакт прогона
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: graph-llm-${{ github.run_id }}
           path: |
