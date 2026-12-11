@@ -1,0 +1,20 @@
+{
+  "id": "sync-ferrari-296-challenge-stradale",
+  "slug": "ferrari-296-challenge-stradale",
+  "name": "Ferrari 296 Challenge Stradale",
+  "fullName": "Ferrari 296 Challenge Stradale",
+  "brandId": "ferrari",
+  "bodyType": "coupe",
+  "segment": "supercar",
+  "primaryMarket": "global",
+  "startYear": 2027,
+  "isActive": true,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T09:27:57.725Z",
+  "heroImageUrl": "https://www.netcarshow.com/Ferrari-296_Challenge_Stradale-2027-wallpaper.jpg",
+  "thumbnailUrl": "https://www.netcarshow.com/Ferrari-296_Challenge_Stradale-2027-wallpaper.jpg",
+  "updatedAt": "2026-12-11T09:27:57.725Z"
+}

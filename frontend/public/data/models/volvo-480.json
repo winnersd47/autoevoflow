@@ -1,0 +1,20 @@
+{
+  "id": "sync-volvo-480",
+  "slug": "volvo-480",
+  "name": "Volvo 480",
+  "fullName": "Volvo 480",
+  "brandId": "volvo",
+  "bodyType": "coupe",
+  "segment": "compact",
+  "primaryMarket": "global",
+  "startYear": 1986,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T09:27:57.725Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/1993_Volvo_480_ES_Limited_Edition.jpg/1280px-1993_Volvo_480_ES_Limited_Edition.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/1993_Volvo_480_ES_Limited_Edition.jpg/500px-1993_Volvo_480_ES_Limited_Edition.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-11T09:27:57.725Z"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "sync-ferrari-296-challenge-evo",
+  "slug": "ferrari-296-challenge-evo",
+  "name": "Ferrari 296 Challenge Evo",
+  "fullName": "Ferrari 296 Challenge Evo",
+  "brandId": "ferrari",
+  "bodyType": "coupe",
+  "segment": "racing",
+  "primaryMarket": "global",
+  "startYear": 2027,
+  "isActive": true,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-11T09:27:57.725Z",
+  "heroImageUrl": "https://www.netcarshow.com/Ferrari-296_Challenge_Evo-2027-wallpaper.jpg",
+  "thumbnailUrl": "https://www.netcarshow.com/Ferrari-296_Challenge_Evo-2027-wallpaper.jpg",
+  "updatedAt": "2026-12-11T09:27:57.725Z"
+}
