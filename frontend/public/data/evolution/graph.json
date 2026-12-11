@@ -68732,6 +68732,28 @@
       "hp": 238,
       "engineType": "i6",
       "note": "Внедорожный вариант V70 III, 3.2 i6 238 л.с."
+    },
+    {
+      "id": "ncs-ferrari-2027-296-challenge-stradale",
+      "label": "Ferrari 296 Challenge Stradale",
+      "type": "generation",
+      "year": 2027,
+      "brandId": "ferrari",
+      "brandName": "Ferrari",
+      "codeName": "2027",
+      "modelSlug": "ferrari-296-challenge-stradale",
+      "bodyType": "coupe",
+      "segment": "supercar",
+      "zone": "supercar",
+      "hp": 670,
+      "heroImageUrl": "https://www.netcarshow.com/Ferrari-296_Challenge_Stradale-2027-wallpaper.jpg",
+      "thumbnailUrl": "https://www.netcarshow.com/R/Ferrari-296_Challenge_Stradale-2027-thb.jpg",
+      "description": "The volumes and surfaces of the Ferrari 296 Challenge Stradale have been stripped of superfluous elements to reduce the car's visual mass and make its technical functions...",
+      "sourceUrl": "https://www.netcarshow.com/ferrari/2027-296_challenge_stradale/",
+      "isLatest": true,
+      "scrapedAt": "2026-11-22T02:04:01.314Z",
+      "engineType": "v6t",
+      "note": "Представлена официально в ноябре 2026 на Finali Mondiali в Барселоне вместе с трековой 296 Challenge Evo: серийная дорожная 296 без гибридной установки — 3.0 V6 twin-turbo, 670 л.с., 740 Н·м, сухая масса 1330 кг (примерно на 140 кг легче 296 GTB), 0–100 км/ч за 2,8 с, более 300 км/ч, круг Фьорано 1:18.5. Поставки — с 2027 года (отсюда год 2027). Источники: motor1.com, autoevolution.com, netcarshow.com (ноябрь 2026)."
     }
   ],
   "edges": [
@@ -98894,6 +98916,13 @@
       "source": "rr-spectre-blackbadge",
       "target": "ncs-rolls-royce-2027-spectre-black-badge-series-ii",
       "type": "facelifted_to",
+      "strength": 0.9
+    },
+    {
+      "id": "sync-ev-ferrari-296-ncs-ferrari-2027-296-challenge-stradale",
+      "source": "ferrari-296",
+      "target": "ncs-ferrari-2027-296-challenge-stradale",
+      "type": "variant_of",
       "strength": 0.9
     }
   ]
