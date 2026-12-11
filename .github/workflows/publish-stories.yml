@@ -77,10 +77,10 @@ jobs:
           fi
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Node.js 20
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '20'
           cache: 'npm'
@@ -101,7 +101,7 @@ jobs:
       # Накопленная очередь статей (latest-cars.json) живёт в кэше Actions, а не в git:
       # сайту этот файл не нужен, а коммиты каждые 6 часов только плодили бы деплои.
       - name: Restore scraper queue
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: frontend/public/data/latest-cars.json
           key: latest-cars-${{ github.run_id }}
