@@ -581,7 +581,8 @@
     "carscoops-2328198-2028-genesis-g80-hybrid-length",
     "tn-3768-trx-owner-has-ordered-2027-ram-trx-wondering-if-04cd3b",
     "carscoops-2331987-2028-bmw-m3-touring-spied",
-    "ncs-subaru-2027-forester_wilderness_hybrid"
+    "ncs-subaru-2027-forester_wilderness_hybrid",
+    "ncs-nissan-2028-skyline"
   ],
   "keys": [
     "mercedes__amg-gt53:-536-hp__2027",
@@ -939,7 +940,8 @@
     "genesis__g80-hybrid__2028",
     "ram__trx__2027",
     "bmw__m3-touring__2028",
-    "subaru__forester-wilderness-hybrid__2027"
+    "subaru__forester-wilderness-hybrid__2027",
+    "nissan__skyline__2028"
   ],
   "records": {
     "lexus__gs300__1994": {
@@ -3952,8 +3954,17 @@
         "ncs-subaru-2027-forester_wilderness_hybrid"
       ],
       "updatedAt": "2026-12-02T02:05:42.225Z"
+    },
+    "nissan__skyline__2028": {
+      "messageId": 568,
+      "hasPhoto": true,
+      "channelId": "-1004431862248",
+      "ids": [
+        "ncs-nissan-2028-skyline"
+      ],
+      "updatedAt": "2026-12-14T12:36:21.872Z"
     }
   },
-  "updatedAt": "2026-12-02T02:05:42.225Z",
-  "total": 582
+  "updatedAt": "2026-12-14T12:36:21.872Z",
+  "total": 583
 }

@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "modelKey": "nissan__skyline__2028",
+      "id": "ncs-nissan-2028-skyline",
+      "brand": "Nissan",
+      "brandSlug": "nissan",
+      "name": "Nissan Skyline",
+      "fullName": "2028 Nissan Skyline",
+      "year": 2028,
+      "story": "🏛 <b>ИСТОРИЯ</b>\nНовый Nissan Skyline 2028 — очередное поколение модели, начавшейся в 1957 году.\n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nВ 2028 году заменён предшествующий GT‑R R35 (2007) на <i>Skyline</i> с 3.0‑литровым V6 twin‑turbo, задним приводом и доступной шестиступенчатой механической коробкой.\n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\n<b>3.0‑литровый V6 twin‑turbo</b> — основной двигатель; <b>задний привод</b>; <b>шестиступенчатая механика</b> в опции; модель позиционируется как «Heartbeat Model» по словам президента Ивана Эспиносы.\n\n🔮 <b>ПРОГНОЗ</b>\nОжидается объявление дополнительных комплектаций; сроки выпуска остальных версий пока не раскрыты.",
+      "imageUrl": "https://www.netcarshow.com/Nissan-Skyline-2028-wallpaper.jpg",
+      "pageUrl": "https://autoevo.agc-flow.online/model/nissan-skyline-r32",
+      "source": "netcarshow",
+      "sourceLabel": "NetCarShow",
+      "publishedAt": "2026-12-14T12:36:20.200Z",
+      "teaserSentAt": "2026-12-14T12:36:21.871Z"
+    },
+    {
       "modelKey": "subaru__forester-wilderness-hybrid__2027",
       "id": "ncs-subaru-2027-forester_wilderness_hybrid",
       "brand": "Subaru",
@@ -917,22 +933,7 @@
       "sourceLabel": "Autoweek",
       "publishedAt": "2026-10-27T10:49:28.488Z",
       "teaserSentAt": "2026-10-27T10:49:30.271Z"
-    },
-    {
-      "modelKey": "mercedes__c350__2027",
-      "id": "cad-photos-a74247632-2027-mercedes-benz-c350-drive-f917b6",
-      "brand": "Mercedes-Benz",
-      "brandSlug": "mercedes-benz",
-      "name": "2027 Mercedes-Benz C350",
-      "fullName": "2027 Mercedes-Benz C350",
-      "year": 2027,
-      "story": "<b>1954</b> 300 SL W198 — первый в истории Mercedes с <b>140 кВт</b> <i>OM616</i>, а <b>1979</b> W126 S-Class вывел марку на новый уровень с <b>2.6-литровым V8</b>.  \n\nЭта линия эволюции — от <b>140 кВт</b> до <b>200+ кВт</b> в C350 2027 — показывает, как Mercedes превращает каждое поколение в ответ на запросы эпохи: от роскоши <i>W126</i> до устойчивого комфорта.  \n\nC350 обгоняет BMW 330e по <b>30 кВт</b> в <i>mild hybrid</i>, а <i>MB.OS</i> — это цифра <b>2027</b>, когда Mercedes сравнялся с Tesla по уровню интеграции ПО.  \n\nК <b>2030</b> C350 станет платформой для полностью электрического EQE-класса, где <i>mild hybrid</i> уступит место <i>EEA</i>.",
-      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/b006d692-8db9-468e-85c9-fc4b21d7149a.jpg",
-      "pageUrl": "https://autoevo.agc-flow.online/latest/cad-photos-a74247632-2027-mercedes-benz-c350-drive-f917b6",
-      "source": "caranddriver",
-      "sourceLabel": "Car and Driver",
-      "publishedAt": "2026-10-27T05:04:18.734Z"
     }
   ],
-  "updatedAt": "2026-12-02T02:05:40.524Z"
+  "updatedAt": "2026-12-14T12:36:20.201Z"
 }

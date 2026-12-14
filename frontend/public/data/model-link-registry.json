@@ -172,5 +172,11 @@
     "articleId": "ncs-subaru-2027-forester_wilderness_hybrid",
     "articleTitle": "Subaru Forester Wilderness Hybrid",
     "usedAt": "2026-12-02T02:05:40.525Z"
+  },
+  "nissan-skyline-gtr": {
+    "source": "netcarshow",
+    "articleId": "ncs-nissan-2028-skyline",
+    "articleTitle": "Nissan Skyline",
+    "usedAt": "2026-12-14T12:36:20.202Z"
   }
 }
