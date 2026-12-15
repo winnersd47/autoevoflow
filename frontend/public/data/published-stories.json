@@ -1,6 +1,38 @@
 {
   "stories": [
     {
+      "modelKey": "mercedes__mercedes-amg-c53-electric__2028",
+      "id": "jlp-2340241-2028-mercedes-amg-c53-electric-reveal-specs-details",
+      "brand": "Mercedes",
+      "brandSlug": "mercedes",
+      "name": "2028 Mercedes-AMG C53 Electric",
+      "fullName": "2028 Mercedes-AMG C53 Electric",
+      "year": 2028,
+      "story": "🏛 <b>ИСТОРИЯ</b>\n2027 г. Mercedes‑Benz представил <i>GLC53 AMG</i> — suv в линейке AMG.  \n\n🧬 <b>ЭВОЛЮЦИЯ</b>\n2028 г. C53 переходит в электрику: два электромотора, 671 л.с., 94‑kWh батарея, 800‑V архитектура, 330 kW быстрая зарядка.  \n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\n<b>671 л.с.</b> и имитация переключений коробки плюс звуки шести‑цилиндров; <b>414 миль</b> WLTP‑запас хода; <b>22 минуты</b> от 10 % до 80 % заряда; <b>10 минут</b> добавляют <b>177 миль</b> диапазона; DC‑зарядка до <b>330 kW</b>.  \n\n🔮 <b>ПРОГНОЗ</b>\nОжидаем объявление дополнительных вариантов и уточнение EPA‑данных без новых цифр.",
+      "imageUrl": "https://www.jalopnik.com/img/gallery/2028-mercedes-amg-c53-electric-will-hit-60-mph-quicker-than-any-c-class-before-it/intro-1796766734.jpg",
+      "pageUrl": "https://autoevo.agc-flow.online/model/ncs-mercedes-2027-glc53-amg-us",
+      "source": "jalopnik",
+      "sourceLabel": "Jalopnik",
+      "publishedAt": "2026-12-15T10:01:11.146Z",
+      "teaserSentAt": "2026-12-15T10:01:12.831Z"
+    },
+    {
+      "modelKey": "genesis__g90__2028",
+      "id": "carscoops-2342493-2028-genesis-g90-refresh",
+      "brand": "Genesis",
+      "brandSlug": "genesis",
+      "name": "2028 Genesis G90",
+      "fullName": "2028 Genesis G90",
+      "year": 2028,
+      "story": "🏛 <b>ИСТОРИЯ</b>\nGenesis G90 появился в 2018 г., затем получил facelift в 2021 г.\n\n🧬 <b>ЭВОЛЮЦИЯ</b>\n2028 модель заменяет старый щит‑образный фронт на две световые полосы с технологией <i>Micro Lens Array</i>, нижняя имитирует контур прежней решётки.\n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\n<b>375 л.с.</b> базовый V6 и <b>409 л.с.</b> в версии e‑SC остаются доступными; новый передний бампер сохраняет большой воздухозаборник, указывающий на двигатели внутреннего сгорания или гибрид.\n\n🔮 <b>ПРОГНОЗ</b>\nОжидаем, что Genesis уточнит детали гибридных вариантов и сроки поставки в ближайших анонсах.",
+      "imageUrl": "https://www.carscoops.com/img/gallery/2028-genesis-g90-is-all-glamour-and-no-grille/intro-1796928173.jpg",
+      "pageUrl": "https://autoevo.agc-flow.online/model/gen-g90-3",
+      "source": "carscoops",
+      "sourceLabel": "Carscoops",
+      "publishedAt": "2026-12-15T10:01:00.355Z",
+      "teaserSentAt": "2026-12-15T10:01:02.038Z"
+    },
+    {
       "modelKey": "nissan__skyline__2028",
       "id": "ncs-nissan-2028-skyline",
       "brand": "Nissan",
@@ -902,38 +934,7 @@
       "source": "caranddriver",
       "sourceLabel": "Car and Driver",
       "publishedAt": "2026-10-27T17:04:20.999Z"
-    },
-    {
-      "modelKey": "audi__sq9__2027",
-      "id": "cad-photos-a74231657-2027-audi-sq9-drive-interior-gallery",
-      "brand": "Audi",
-      "brandSlug": "audi",
-      "name": "2027 Audi SQ9",
-      "fullName": "2027 Audi SQ9",
-      "year": 2027,
-      "story": "<b>1980 Quattro Ur</b> впервые соединил турбонаддув с полным приводом — но через <b>47 лет</b> этот принцип столкнулся с новой стеной: как упаковать <b>591 л.с.</b> и тяговую батарею в трехрядный SUV без потери динамики.  \n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nОт <b>1972 80 B1</b> к <i>Codec</i> Q9: каждое поколение прибавляло <b>~40 л.с.</b>, но в <b>2027</b> порог преодолел традиционный V8, перейдя на гибридный силовой агрегат <i>EA835</i> + электромоторы.  \n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\n<b>591 л.с.</b> против <b>523 л.с.</b> у BMW X7 M50i — но SQ9 достигает <b>3,8 с</b> на <b>0–100 км/ч</b> благодаря <i>Quattro</i> с электроприводом на все оси.  \n\n🔮 <b>ПРОГНОЗ</b>\nК <b>2030</b> пары <i>EA835</i> + <b>150 км</b> электродальности станут стандартом для американского сегмента.",
-      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/63729314-0837-4d55-952b-e428dee93227.jpg",
-      "pageUrl": "https://autoevo.agc-flow.online/latest/cad-photos-a74231657-2027-audi-sq9-drive-interior-gallery",
-      "source": "caranddriver",
-      "sourceLabel": "Car and Driver",
-      "publishedAt": "2026-10-27T14:06:51.119Z"
-    },
-    {
-      "modelKey": "mercedes__c-class-refresh__2027",
-      "id": "aw-news-a74254779-2027-mercedes-benz-c-class-reveal",
-      "brand": "Mercedes-Benz",
-      "brandSlug": "mercedes-benz",
-      "name": "2027 Mercedes-Benz C-Class Refresh",
-      "fullName": "2027 Mercedes-Benz C-Class Refresh",
-      "year": 2027,
-      "story": "<b>1982</b> года, когда на рынок вышла первая <i>W201</i>, ни один автопроизводитель не предлагал серийный спорткар с турбонаддувом — даже BMW ещё не готовила M3 E30. Эта 122-сильная «детица» стала первой массовой турбомобилетой в истории немецкого австорынка, опередив концептуально даже <i>Mercedes-Benz 190 E 2.3-16</i>, чей двигатель не появился до <b>1984</b>.\n\n🧬 <b>1993</b> — на смену <i>W201</i> пришла <i>W202</i> C-Class с 193 силами, первой моделью, где «бюджетный» люкс стал доступен шиире, чем у BMW 3er E36. Через <b>2000</b>, <b>2007</b>, <b>2014</b>, <b>2021</b> сила двигателя оставалась на уровне <b>204</b> л.с., но платформа шла в тяжёлую гибель: <i>W206</i> в <b>2021</b> стала первой C-Class с гибридом — и последней, построенной на стальном кузове.\n\n⚡ <b>2027</b> Refresh выводит <i>MHEV</i>-систему на <b>48</b> вольт и ИИ-ассистент, но главное — это Coupe-профиль, которого нет даже у BMW G20 3er: конкурент с <b>290</b> силами M340i теряет <b>5</b> секунд на разгон до <b>100</b>, тогда как обновлённый C350 с <b>292</b> силами проходит этот путь быстрее, неся на борту тот же <i> EQ Boost </i>, что и AMG C43.\n\n🔮 <b>2029</b> ждёт полноценный переход на <i>BEV</i>-платформу <i>MB.EA</i>, где ИИ-ассистент станет центральным элементом, а не дополнением — ответ на Tesla Model 3 Highland и BMW i3, ушедшие в архив.",
-      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/04c07dd6-7993-47d7-94ab-f7bb4b8d59fa.jpg",
-      "pageUrl": "https://autoevo.agc-flow.online/latest/aw-news-a74254779-2027-mercedes-benz-c-class-reveal",
-      "source": "autoweek",
-      "sourceLabel": "Autoweek",
-      "publishedAt": "2026-10-27T10:49:28.488Z",
-      "teaserSentAt": "2026-10-27T10:49:30.271Z"
     }
   ],
-  "updatedAt": "2026-12-14T12:36:20.201Z"
+  "updatedAt": "2026-12-15T10:01:11.146Z"
 }

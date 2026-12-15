@@ -178,5 +178,17 @@
     "articleId": "ncs-nissan-2028-skyline",
     "articleTitle": "Nissan Skyline",
     "usedAt": "2026-12-14T12:36:20.202Z"
+  },
+  "genesis-g90": {
+    "source": "carscoops",
+    "articleId": "carscoops-2342493-2028-genesis-g90-refresh",
+    "articleTitle": "2028 Genesis G90",
+    "usedAt": "2026-12-15T10:01:00.357Z"
+  },
+  "mercedes-glc53-amg-us": {
+    "source": "jalopnik",
+    "articleId": "jlp-2340241-2028-mercedes-amg-c53-electric-reveal-specs-details",
+    "articleTitle": "2028 Mercedes-AMG C53 Electric",
+    "usedAt": "2026-12-15T10:01:11.147Z"
   }
 }

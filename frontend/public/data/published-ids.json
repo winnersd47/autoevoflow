@@ -582,7 +582,9 @@
     "tn-3768-trx-owner-has-ordered-2027-ram-trx-wondering-if-04cd3b",
     "carscoops-2331987-2028-bmw-m3-touring-spied",
     "ncs-subaru-2027-forester_wilderness_hybrid",
-    "ncs-nissan-2028-skyline"
+    "ncs-nissan-2028-skyline",
+    "carscoops-2342493-2028-genesis-g90-refresh",
+    "jlp-2340241-2028-mercedes-amg-c53-electric-reveal-specs-details"
   ],
   "keys": [
     "mercedes__amg-gt53:-536-hp__2027",
@@ -941,7 +943,9 @@
     "ram__trx__2027",
     "bmw__m3-touring__2028",
     "subaru__forester-wilderness-hybrid__2027",
-    "nissan__skyline__2028"
+    "nissan__skyline__2028",
+    "genesis__g90__2028",
+    "mercedes__mercedes-amg-c53-electric__2028"
   ],
   "records": {
     "lexus__gs300__1994": {
@@ -3963,8 +3967,26 @@
         "ncs-nissan-2028-skyline"
       ],
       "updatedAt": "2026-12-14T12:36:21.872Z"
+    },
+    "genesis__g90__2028": {
+      "messageId": 569,
+      "hasPhoto": true,
+      "channelId": "-1004431862248",
+      "ids": [
+        "carscoops-2342493-2028-genesis-g90-refresh"
+      ],
+      "updatedAt": "2026-12-15T10:01:02.040Z"
+    },
+    "mercedes__mercedes-amg-c53-electric__2028": {
+      "messageId": 570,
+      "hasPhoto": true,
+      "channelId": "-1004431862248",
+      "ids": [
+        "jlp-2340241-2028-mercedes-amg-c53-electric-reveal-specs-details"
+      ],
+      "updatedAt": "2026-12-15T10:01:12.833Z"
     }
   },
-  "updatedAt": "2026-12-14T12:36:21.872Z",
-  "total": 583
+  "updatedAt": "2026-12-15T10:01:12.833Z",
+  "total": 585
 }
