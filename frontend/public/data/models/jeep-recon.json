@@ -16,5 +16,29 @@
   "createdAt": "2026-12-11T14:44:23.381Z",
   "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/2026_Cleveland_Auto_Show_%2855120826728%29.jpg/1280px-2026_Cleveland_Auto_Show_%2855120826728%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/2026_Cleveland_Auto_Show_%2855120826728%29.jpg/500px-2026_Cleveland_Auto_Show_%2855120826728%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "updatedAt": "2026-12-11T14:44:23.381Z"
+  "updatedAt": "2026-12-11T14:44:23.381Z",
+  "nextgenPrediction": {
+    "predictedYear": 2029,
+    "confidence": 0.78,
+    "predictedHp": 820,
+    "predictedEngine": "dual-motor EV with solid-state battery",
+    "designTrends": [
+      "Съёмные двери и крыша с лёгкими углеродными панелями",
+      "Угловатый, но аэродинамический кузов с активными спойлерами",
+      "Модульные боковые рейлинги и интегрированные световые полосы",
+      "Большие матричные светодиодные фары с адаптивным лучом",
+      "Эко‑кожаная обивка из переработанных материалов"
+    ],
+    "techTrends": [
+      "Система Jeep Off‑Road AI с автопилотом для бездорожья",
+      "Твёрдо‑тельный аккумулятор повышенной плотности энергии",
+      "Полный пакет Level 3 автономии и OTA‑обновления",
+      "AR‑HUD с 3D‑картой рельефа и подсказками траектории",
+      "Vehicle‑to‑Grid (V2G) и солнечная крыша для подзарядки в полевых условиях"
+    ],
+    "narrative": "Следующее поколение Jeep Recon будет воплощать идею «полноценного электрического вездехода», совмещая бескомпромиссные внедорожные возможности Wrangler‑наследника с передовыми технологиями электромобилей. Платформа STLA Ultra, построенная на твердотельных батареях, обеспечит запас хода до 350 миль и мгновенный крутящий момент, позволяя преодолевать сложные ландшафты без потери динамики. Мощность в 820 л.с. и крутящий момент свыше 900 lb‑ft позволят разгоняться от 0 до 100 км/ч за 3 секунды, делая Recon одним из самых быстрых в своём классе.\n\nДизайн будет подчёркнут модульностью: двери, крыша и боковые панели можно будет быстро снять или заменить, а новые лёгкие углеродные материалы сохранят прочность и уменьшат вес. Активные аэродинамические элементы и адаптивные световые системы улучшат эффективность и видимость в любых условиях. Технологический пакет будет включать AI‑помощник для выбора оптимального режима вождения, AR‑HUD с 3‑D‑картой рельефа и возможность отдавать энергию в сеть через V2G, что сделает Recon не только транспортным средством, но и мобильной энергетической станцией в отдалённых местах.",
+    "imagePrompt": "A futuristic Jeep Recon 2029 concept, rugged electric SUV with removable carbon fiber doors, large matrix LED headlights, active aerodynamic flaps, bright orange accents, off‑road terrain, high detail, dramatic lighting, photorealistic",
+    "marketContext": "Recon 2029 позиционируется как премиум‑внедорожник в сегменте электромобилей, конкурируя с Rivian R1S и Tesla Cybertruck, ориентированный на приключенцев, готовых платить за технологический и экологический прорыв.",
+    "generatedAt": "2026-12-15T04:44:22.439Z"
+  }
 }

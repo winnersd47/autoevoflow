@@ -16,5 +16,29 @@
   "createdAt": "2026-12-11T09:27:57.725Z",
   "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/1984_Renault_4_GTL%2C_front_left_%28Germany%29.jpg/1280px-1984_Renault_4_GTL%2C_front_left_%28Germany%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/1984_Renault_4_GTL%2C_front_left_%28Germany%29.jpg/500px-1984_Renault_4_GTL%2C_front_left_%28Germany%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "updatedAt": "2026-12-11T09:27:57.725Z"
+  "updatedAt": "2026-12-11T09:27:57.725Z",
+  "nextgenPrediction": {
+    "predictedYear": 2028,
+    "confidence": 0.86,
+    "predictedHp": 150,
+    "predictedEngine": "dual-motor ev",
+    "designTrends": [
+      "Retro‑futuristic silhouette with rounded headlights reminiscent of the 1960‑70‑х era",
+      "Compact crossover stance with higher ride height for urban versatility",
+      "Interior made from recycled bio‑plastic and natural fibers, minimalistic dashboard",
+      "Pixel‑style color palette (mint, coral, pastel teal) as a nod to vintage advertising",
+      "Aerodynamic roofline with hidden door handles and flush glass panels"
+    ],
+    "techTrends": [
+      "800 V solid‑state battery pack enabling 0‑80 km/h in under 3 seconds and 350 km range",
+      "Bidirectional V2G charging for home energy storage",
+      "Level‑3 autonomous driving with predictive traffic navigation",
+      "Integrated AR heads‑up display with 3D navigation cues",
+      "Over‑the‑air updates and modular software platform for new features"
+    ],
+    "narrative": "Следующее поколение Renault 4 E‑Tech будет представлять собой синтез ностальгии и прогрессивных технологий. Автомобиль сохранит узнаваемый «ретро‑фронт» с округлыми фарами, но получит более высокий клиренс и компактный кроссовый профиль, позволяющий легко маневрировать в городских условиях и одновременно выглядеть современно. Внутри будет использоваться полностью экологически чистый материал – биопластик, переработанный текстиль и натуральные волокна, а цифровая панель будет сведена к минимуму, подчёркивая простоту и функциональность.\n\nТехнически модель получит двойной электродвигатель с суммарной мощностью около 150 л.с. и аккумулятор на основе твердотельных ячеек, поддерживающий зарядку 800 V, что сократит время зарядки до 15 минут для 80 % ёмкости. Автономность достигнет 350 км, а система V2G позволит владельцу использовать автомобиль как резервный источник энергии. Платформа будет поддерживать уровень автономии Level‑3, а в салоне появится проекционный AR‑HUD, создающий интерактивный опыт вождения.",
+    "imagePrompt": "Renault 4 E-Tech 2028, retro-futuristic compact crossover, rounded headlights, pastel mint body, high ride height, sleek roofline, hidden door handles, interior of recycled bio-plastic and natural fibers, AR HUD, solid-state battery pack, night city background, photorealistic",
+    "marketContext": "Позиционируется как доступный городской электромобиль премиум‑класса, объединяющий ностальгию и передовые технологии для молодых профессионалов и семей.",
+    "generatedAt": "2026-12-15T04:46:18.158Z"
+  }
 }
