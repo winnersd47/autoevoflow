@@ -585,7 +585,8 @@
     "ncs-nissan-2028-skyline",
     "carscoops-2342493-2028-genesis-g90-refresh",
     "jlp-2340241-2028-mercedes-amg-c53-electric-reveal-specs-details",
-    "cad-news-a74632781-2028-lucid-cosmos-and-earth-confirmed"
+    "cad-news-a74632781-2028-lucid-cosmos-and-earth-confirmed",
+    "ncs-toyota-2027-tundra"
   ],
   "keys": [
     "mercedes__amg-gt53:-536-hp__2027",
@@ -1581,9 +1582,10 @@
       "hasPhoto": true,
       "channelId": "-1004431862248",
       "ids": [
-        "jlp-2238607-2027-toyota-tundra-sequoia-trailhunter-trd-pro-off-r"
+        "jlp-2238607-2027-toyota-tundra-sequoia-trailhunter-trd-pro-off-r",
+        "ncs-toyota-2027-tundra"
       ],
-      "updatedAt": "2026-08-18T14:04:18.126Z"
+      "updatedAt": "2026-12-16T17:05:13.331Z"
     },
     "mercedes__benz-c-class__2027": {
       "messageId": 65,
@@ -3998,6 +4000,6 @@
       "updatedAt": "2026-12-16T05:53:29.467Z"
     }
   },
-  "updatedAt": "2026-12-16T05:53:29.467Z",
-  "total": 586
+  "updatedAt": "2026-12-16T17:05:13.331Z",
+  "total": 587
 }
