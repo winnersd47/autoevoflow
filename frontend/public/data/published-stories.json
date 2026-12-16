@@ -1,6 +1,21 @@
 {
   "stories": [
     {
+      "modelKey": "lucid__cosmos__2028",
+      "id": "cad-news-a74632781-2028-lucid-cosmos-and-earth-confirmed",
+      "brand": "Lucid",
+      "brandSlug": "lucid",
+      "name": "2028 Lucid Cosmos",
+      "fullName": "2028 Lucid Cosmos",
+      "year": 2028,
+      "story": "🏛 <b>ИСТОРИЯ</b>\nКроссовер <i>Cosmos</i> появился в <b>2026</b> году.\n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nДля версии <b>2028</b> года заявлены улучшения в зарядке, запасе хода и силовой установке.\n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\nМодель <i>Lucid Cosmos</i> получила новую силовую установку. Разгон от <b>0 до 60 mph</b> занимает <b>3.5</b> секунды.\n\n🔮 <b>ПРОГНОЗ</b>\nПолные технические характеристики производитель пока не раскрыл. Вероятно, точные спецификации объявят позже.",
+      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/98a2750a-295f-4973-a4cd-a2903ab4aeef.jpg",
+      "pageUrl": "https://autoevo.agc-flow.online/model/lucid-cosmos",
+      "source": "caranddriver",
+      "sourceLabel": "Car and Driver",
+      "publishedAt": "2026-12-16T05:53:29.466Z"
+    },
+    {
       "modelKey": "mercedes__mercedes-amg-c53-electric__2028",
       "id": "jlp-2340241-2028-mercedes-amg-c53-electric-reveal-specs-details",
       "brand": "Mercedes",
@@ -919,22 +934,7 @@
       "source": "caranddriver",
       "sourceLabel": "Car and Driver",
       "publishedAt": "2026-10-27T17:05:03.928Z"
-    },
-    {
-      "modelKey": "audi__q9__2027",
-      "id": "cad-photos-a74231347-2027-audi-q9-drive-interior-gallery",
-      "brand": "Audi",
-      "brandSlug": "audi",
-      "name": "2027 Audi Q9",
-      "fullName": "2027 Audi Q9",
-      "year": 2027,
-      "story": "<b>1980</b> Audi выпустила Quattro Ur — первую серийную всехдельную модель с постоянным полным приводом, что стало культурным символом эпохи железного духа эмансипации автомобильного комфорта.  \nЭтот дух эмансипации эволюционировал через <b>1982</b> Quattro Group B, где мощность достигла <b>500</b> <i>л.с.</i>, а к <b>2027</b> Q9 комфорт превратился в технологический трон: <i>Digital Matrix LED</i>, V8 SQ9 с <b>600</b> <i>л.с.</i>, цены от <b>$85</b>000.  \nТот же вызов решали иначе — BMW X7 с <b>530</b> <i>л.с.</i> vs <b>600</b> <i>л.с.</i> Audi, где световая матрица освещает дорогу точнее, чем конкурентный <i>Intellium</i>-системы.  \nРезультат этого скачка — <b>2030</b> Audi заменит все светодиодные блоки на <i>нейросетевые оптические решётки</i>, а цены на Q9 вырастут до <b>$120</b>000.",
-      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/148b908e-3dc4-46b5-908e-45c99861a265.jpg",
-      "pageUrl": "https://autoevo.agc-flow.online/latest/cad-photos-a74231347-2027-audi-q9-drive-interior-gallery",
-      "source": "caranddriver",
-      "sourceLabel": "Car and Driver",
-      "publishedAt": "2026-10-27T17:04:20.999Z"
     }
   ],
-  "updatedAt": "2026-12-15T10:01:11.146Z"
+  "updatedAt": "2026-12-16T05:53:29.466Z"
 }
