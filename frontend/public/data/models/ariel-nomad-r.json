@@ -1,0 +1,20 @@
+{
+  "id": "ariel-nomad-r",
+  "slug": "ariel-nomad-r",
+  "name": "Ariel Nomad R",
+  "fullName": "Ariel Nomad R",
+  "brandId": "ariel",
+  "bodyType": "roadster",
+  "segment": "other",
+  "primaryMarket": "global",
+  "startYear": 2020,
+  "isActive": false,
+  "description": "",
+  "generationCount": 1,
+  "tags": [],
+  "aiAnalysisAvailable": false,
+  "createdAt": "2026-12-16T09:35:00.000Z",
+  "heroImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/2019_Ariel_Nomad_2.4_Front.jpg/1280px-2019_Ariel_Nomad_2.4_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/2019_Ariel_Nomad_2.4_Front.jpg/500px-2019_Ariel_Nomad_2.4_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "updatedAt": "2026-12-16T09:35:00.000Z"
+}
