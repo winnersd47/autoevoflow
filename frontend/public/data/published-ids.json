@@ -586,7 +586,8 @@
     "carscoops-2342493-2028-genesis-g90-refresh",
     "jlp-2340241-2028-mercedes-amg-c53-electric-reveal-specs-details",
     "cad-news-a74632781-2028-lucid-cosmos-and-earth-confirmed",
-    "ncs-toyota-2027-tundra"
+    "ncs-toyota-2027-tundra",
+    "cad-nissan-xterra-2030"
   ],
   "keys": [
     "mercedes__amg-gt53:-536-hp__2027",
@@ -948,7 +949,8 @@
     "nissan__skyline__2028",
     "genesis__g90__2028",
     "mercedes__mercedes-amg-c53-electric__2028",
-    "lucid__cosmos__2028"
+    "lucid__cosmos__2028",
+    "nissan__xterra__2030"
   ],
   "records": {
     "lexus__gs300__1994": {
@@ -3998,8 +4000,17 @@
         "cad-news-a74632781-2028-lucid-cosmos-and-earth-confirmed"
       ],
       "updatedAt": "2026-12-16T05:53:29.467Z"
+    },
+    "nissan__xterra__2030": {
+      "messageId": 372,
+      "hasPhoto": true,
+      "channelId": "-1004476377905",
+      "ids": [
+        "cad-nissan-xterra-2030"
+      ],
+      "updatedAt": "2026-12-16T23:59:08.148Z"
     }
   },
-  "updatedAt": "2026-12-16T17:05:13.331Z",
-  "total": 587
+  "updatedAt": "2026-12-16T23:59:08.148Z",
+  "total": 588
 }

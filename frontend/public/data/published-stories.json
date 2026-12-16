@@ -1,6 +1,21 @@
 {
   "stories": [
     {
+      "modelKey": "nissan__xterra__2030",
+      "id": "cad-nissan-xterra-2030",
+      "brand": "Nissan",
+      "brandSlug": "nissan",
+      "name": "2030 Nissan Xterra",
+      "fullName": "2030 Nissan Xterra",
+      "year": 2030,
+      "story": "Nissan подтвердил разработку рамного внедорожника <b>Xterra</b> третьего поколения.\n\n🏛 <b>ИСТОРИЯ</b>\nВыпуск модели прекратили после <b>2015</b> модельного года.\n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nВ отличие от недавних кроссоверов марки с несущим кузовом, новинка получит рамную конструкцию.\n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\nВнедорожник выйдет к <b>2030</b> модельному году с гибридной силовой установкой <i>V-6</i>.\n\n🔮 <b>ПРОГНОЗ</b>\nРелиз ожидают в конце <b>2029</b> года или около <b>2028</b> года. Комплектации и точные цены производитель пока не объявил.",
+      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/57ce95d6-ce46-4ba7-88a6-3ed3085f04fb.png",
+      "pageUrl": "https://autoevo.agc-flow.online/latest/cad-nissan-xterra-2030",
+      "source": "caranddriver",
+      "sourceLabel": "Car and Driver",
+      "publishedAt": "2026-12-16T23:59:08.147Z"
+    },
+    {
       "modelKey": "toyota__tundra__2027",
       "id": "ncs-toyota-2027-tundra",
       "brand": "Toyota",
@@ -918,23 +933,7 @@
       "sourceLabel": "Road & Track",
       "publishedAt": "2026-10-27T20:05:11.359Z",
       "teaserSentAt": "2026-10-27T20:05:13.084Z"
-    },
-    {
-      "modelKey": "audi__sq9-delivers-american-size__2027",
-      "id": "rat-reviews-a74218482-the-2027-audi-sq9-delivers-862af1",
-      "brand": "Audi",
-      "brandSlug": "audi",
-      "name": "2027 Audi SQ9",
-      "fullName": "2027 Audi SQ9",
-      "year": 2027,
-      "story": "🚗 <b>1972</b> — Audi выпускает <i>80 B1</i>, но именно <b>1980</b> Quattro Ur становится первым внедорожником массового сегмента с полным приводом. С тех пор бренд шёл к <b>2027</b> Audi SQ9, где <b>830</b> Нм крутящего момента V-8 двигателя и <b>три ряда</b> сидений — это ответ на запрос американских потребителей к простору и мощности.\n\n🧬 От <b>1986</b> Audi 80 B3, где турбонаддув был роскошью, до <b>2027</b> SQ9 с <b>4,0</b>-литровым турбированным V-8 и <b>610</b> л.с. — эволюция шла через <i>Quattro</i>, где с <b>1980</b> по <b>1991</b> выпущено <b>214</b> экземпляров Group B. Результат этого скачка — <b>2027</b> SQ9, где <b>830</b> Нм доступны с <b>1500</b> об/мин.\n\n⚡ <b>830</b> Нм против <b>700</b> Нм у BMW X7 M70i — вот почему SQ9 не просто спортивный кроссовер, а <b>семейный танк</b>. <b>5,0</b>-секундный разгон до <b>100</b> км/ч. и <b>2027</b> год выпуска означают: это не концепт, а серийный ответ на <b>2026</b> Audi Q7 e-tron, который остался без V-8.\n\n🔮 К <b>2030</b> Audi заменит V-8 на гибридный агрегат мощностью <b>700</b> л.с., а к <b>2032</b> SQ9 станет электрическим, сохранив три ряда и <b>830</b> Нм через два электромотора.",
-      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/3140d2ac-d25b-4613-b21c-ace0b4c67d9f.jpg",
-      "pageUrl": "https://autoevo.agc-flow.online/latest/rat-reviews-a74218482-the-2027-audi-sq9-delivers-862af1",
-      "source": "roadandtrack",
-      "sourceLabel": "Road & Track",
-      "publishedAt": "2026-10-27T20:04:42.299Z",
-      "teaserSentAt": "2026-10-27T20:04:44.040Z"
     }
   ],
-  "updatedAt": "2026-12-16T17:05:13.330Z"
+  "updatedAt": "2026-12-16T23:59:08.147Z"
 }
