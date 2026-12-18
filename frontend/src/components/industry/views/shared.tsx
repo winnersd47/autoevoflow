@@ -3,7 +3,7 @@
 import React, { useMemo } from 'react'
 import type { IndustryDef } from '@/lib/industries/registry'
 import type {
-  PackCompany, PackEdge, PackEdgeType, PackFamily, PackNode, PackPayload,
+  PackCompany, PackEdge, PackFamily, PackNode, PackPayload,
 } from '@/lib/industries/pack-types'
 import { industryIcon } from '../icons'
 
@@ -39,14 +39,7 @@ export function usePackIndex(pack: PackPayload | null): PackIndex | null {
   return useMemo(() => (pack ? indexPack(pack) : null), [pack])
 }
 
-/** Как называется источник связи для её цели («предшественник» и т.п.). */
-export const RELATION_FROM: Record<PackEdgeType, string> = {
-  evolves_into: 'Предшественник', variant_of: 'Базовая версия', derived_from: 'Донор', shares_platform: 'Общая платформа',
-}
-/** Как называется цель связи для её источника. */
-export const RELATION_TO: Record<PackEdgeType, string> = {
-  evolves_into: 'Следующее поколение', variant_of: 'Вариант', derived_from: 'Производная', shares_platform: 'Общая платформа',
-}
+// Названия связей («Предшественник», «Донор», «Дала начало» …) и прочие слова справочника — в registry.ts (termsOf).
 
 export function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   return (

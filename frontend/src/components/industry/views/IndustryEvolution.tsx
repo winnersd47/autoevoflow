@@ -4,13 +4,13 @@ import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { Check, ChevronRight, ExternalLink, HelpCircle, Lock, MessageSquare, X } from 'lucide-react'
-import type { IndustryDef } from '@/lib/industries/registry'
+import { termsOf, type IndustryDef, type IndustryTerms } from '@/lib/industries/registry'
 import type { PackEdgeType, PackFamily, PackNode } from '@/lib/industries/pack-types'
 import { Notice, Spinner, plural } from '@/components/community/ui'
 import { useIndustry } from '../IndustryContext'
 import { usePack } from '../usePack'
 import { Paywall } from '../Paywall'
-import { RELATION_FROM, RELATION_TO, Stat, ViewHeader, usePackIndex, verifiedShare, type PackIndex } from './shared'
+import { Stat, ViewHeader, usePackIndex, verifiedShare, type PackIndex } from './shared'
 
 function Connector({ type }: { type: PackEdgeType | null }) {
   return (
@@ -40,6 +40,7 @@ function NodeCard({ node, prev, idx, selected, onSelect }: {
         ${selected ? 'border-primary bg-primary/10' : 'border-border bg-white/5 hover:bg-white/10'}`}
     >
       <span className="text-xs text-text-muted">{node.year}</span>
+      {node.yearLabel && <span className="text-2xs text-text-muted leading-tight">{node.yearLabel}</span>}
       <span className="font-semibold text-sm text-text-primary leading-snug">{node.label}</span>
       {node.platform && <span className="mt-1 text-2xs text-text-secondary">{node.platform}</span>}
       <span className="mt-auto pt-2 flex items-center gap-1.5 flex-wrap text-2xs">
@@ -53,9 +54,10 @@ function NodeCard({ node, prev, idx, selected, onSelect }: {
   )
 }
 
-function FamilyRow({ family, idx, selectedId, onSelect }: {
+function FamilyRow({ family, idx, terms, selectedId, onSelect }: {
   family: PackFamily
   idx: PackIndex
+  terms: IndustryTerms
   selectedId: string | null
   onSelect: (id: string) => void
 }) {
@@ -67,15 +69,17 @@ function FamilyRow({ family, idx, selectedId, onSelect }: {
     <section className="glass rounded-2xl border border-border p-4" aria-label={`${company?.name ?? ''} ${family.title}`}>
       <div className="flex items-center gap-2 mb-3 flex-wrap">
         <span className="w-2.5 h-2.5 rounded-full" style={{ background: company?.color ?? '#888' }} />
-        <h2 className="font-display text-sm font-bold text-text-primary">{company?.name} {family.title}</h2>
+        <h2 className="font-display text-sm font-bold text-text-primary">
+          {terms.companyInFamilyTitle ? `${company?.name ?? ''} ${family.title}` : family.title}
+        </h2>
         <span className="text-xs text-text-muted">
-          · {family.nodeCount} {plural(family.nodeCount, ['поколение', 'поколения', 'поколений'])}
+          {!terms.companyInFamilyTitle && company ? `· ${company.name} ` : ''}· {family.nodeCount} {plural(family.nodeCount, terms.node)}
           {first && last ? ` · ${first.year}–${last.year}` : ''}
         </span>
       </div>
       {nodes.length === 0 ? (
         <div className="flex items-center gap-2 text-sm text-text-muted py-3">
-          <Lock className="w-4 h-4" /> {family.nodeCount} {plural(family.nodeCount, ['поколение', 'поколения', 'поколений'])} — по подписке
+          <Lock className="w-4 h-4" /> {family.nodeCount} {plural(family.nodeCount, terms.node)} — по подписке
         </div>
       ) : (
         <div className="flex items-stretch gap-1 overflow-x-auto pb-2">
@@ -95,9 +99,10 @@ function FamilyRow({ family, idx, selectedId, onSelect }: {
   )
 }
 
-function Detail({ node, idx, onSelect, onClose }: {
+function Detail({ node, idx, terms, onSelect, onClose }: {
   node: PackNode
   idx: PackIndex
+  terms: IndustryTerms
   onSelect: (id: string) => void
   onClose: () => void
 }) {
@@ -117,25 +122,25 @@ function Detail({ node, idx, onSelect, onClose }: {
     )
   }
   return (
-    <aside className="glass rounded-2xl border border-primary/25 p-5" aria-label="Подробности поколения">
+    <aside className="glass rounded-2xl border border-primary/25 p-5" aria-label={terms.nodeDetails}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="font-display text-lg font-black text-text-primary">{node.label}</h3>
-          <p className="text-xs text-text-muted mt-0.5">{company?.name} · {family?.title} · {node.year}</p>
+          <p className="text-xs text-text-muted mt-0.5">{company?.name} · {family?.title} · {node.year}{node.yearLabel ? ` (${node.yearLabel})` : ''}</p>
         </div>
         <button onClick={onClose} className="text-text-muted hover:text-text-primary" aria-label="Закрыть"><X className="w-4 h-4" /></button>
       </div>
-      {node.platform && <p className="text-sm text-text-secondary mt-3">Платформа: <span className="text-text-primary">{node.platform}</span></p>}
+      {node.platform && <p className="text-sm text-text-secondary mt-3">{terms.platform}: <span className="text-text-primary">{node.platform}</span></p>}
       {node.note && <p className="text-sm text-text-secondary mt-2">{node.note}</p>}
       {(incoming.length > 0 || outgoing.length > 0) && (
         <ul className="mt-3 space-y-1">
-          {incoming.map(e => rel(e.source, RELATION_FROM[e.type], e.type, 'in'))}
-          {outgoing.map(e => rel(e.target, RELATION_TO[e.type], e.type, 'out'))}
+          {incoming.map(e => rel(e.source, terms.relationFrom[e.type], e.type, 'in'))}
+          {outgoing.map(e => rel(e.target, terms.relationTo[e.type], e.type, 'out'))}
         </ul>
       )}
       <div className="mt-4 pt-4 border-t border-border space-y-2 text-sm">
         {node.verified
-          ? <p className="text-success inline-flex items-center gap-1.5"><Check className="w-4 h-4" /> Год выхода найден в статье-источнике</p>
+          ? <p className="text-success inline-flex items-center gap-1.5"><Check className="w-4 h-4" /> {terms.yearVerified}</p>
           : <p className="text-warning inline-flex items-center gap-1.5"><HelpCircle className="w-4 h-4" /> Не проверено автоматически: {node.verifyNote}</p>}
         <div className="flex flex-wrap gap-3">
           {node.wiki && (
@@ -156,6 +161,7 @@ function Detail({ node, idx, onSelect, onClose }: {
 export default function IndustryEvolution({ industry }: { industry: IndustryDef }) {
   const { pack, error, loading } = usePack(industry.id)
   const { access } = useIndustry()
+  const terms = termsOf(industry)
   const idx = usePackIndex(pack)
   const sp = useSearchParams()
   const company = sp.get('company')
@@ -184,9 +190,9 @@ export default function IndustryEvolution({ industry }: { industry: IndustryDef 
           {pack.locked && <Paywall industry={industry} access={access} hidden={pack.meta.totalCount - pack.nodes.length} />}
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-            <Stat label="поколений в родословной" value={pack.meta.totalCount} />
-            <Stat label="семейств линеек" value={pack.families.length} />
-            <Stat label="компаний" value={pack.companies.length} />
+            <Stat label={terms.nodesStat} value={pack.meta.totalCount} />
+            <Stat label={terms.familiesStat} value={pack.families.length} />
+            <Stat label={terms.companiesStat} value={pack.companies.length} />
             <Stat label="сверено с источником" value={`${verifiedShare(pack)}%`} />
           </div>
 
@@ -213,13 +219,13 @@ export default function IndustryEvolution({ industry }: { industry: IndustryDef 
           <div className="space-y-4">
             {families.length === 0 && <Notice kind="info">В этой категории пока ничего нет.</Notice>}
             {families.map(f => (
-              <FamilyRow key={f.id} family={f} idx={idx!} selectedId={selectedId} onSelect={setSelectedId} />
+              <FamilyRow key={f.id} family={f} idx={idx!} terms={terms} selectedId={selectedId} onSelect={setSelectedId} />
             ))}
           </div>
 
           {selected && idx && (
             <div className="mt-6 sticky bottom-4 z-10">
-              <Detail node={selected} idx={idx} onSelect={setSelectedId} onClose={() => setSelectedId(null)} />
+              <Detail node={selected} idx={idx} terms={terms} onSelect={setSelectedId} onClose={() => setSelectedId(null)} />
             </div>
           )}
 

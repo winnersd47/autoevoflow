@@ -3,7 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import type { IndustryDef } from '@/lib/industries/registry'
+import { termsOf, type IndustryDef } from '@/lib/industries/registry'
 import { Notice, Spinner, plural } from '@/components/community/ui'
 import { useIndustry } from '../IndustryContext'
 import { usePack } from '../usePack'
@@ -14,14 +14,15 @@ import { ViewHeader } from './shared'
 export default function IndustryBrands({ industry }: { industry: IndustryDef }) {
   const { pack, error, loading } = usePack(industry.id)
   const { access } = useIndustry()
+  const terms = termsOf(industry)
 
   return (
     <div className="max-w-6xl mx-auto px-4 md:px-6 py-8">
       <ViewHeader
         industry={industry}
-        kicker={`ПРОИЗВОДИТЕЛИ · ${industry.short.toUpperCase()}`}
-        title="Кто выпускает и какие у них линейки"
-        text="Компании этого справочника, их семейства изделий и число поколений. Откройте родословную компании, чтобы увидеть, что от чего произошло."
+        kicker={`${terms.brandsKicker} · ${industry.short.toUpperCase()}`}
+        title={terms.brandsTitle}
+        text={terms.brandsText}
       />
       {error && <Notice kind="error" className="mb-4">{error}</Notice>}
       {loading && !pack && <div className="flex justify-center py-16"><Spinner /></div>}
@@ -49,7 +50,7 @@ export default function IndustryBrands({ industry }: { industry: IndustryDef }) 
                   </div>
                   <p className="text-sm text-text-secondary mt-3">{fams.map(f => f.title).join(' · ')}</p>
                   <p className="text-xs text-text-muted mt-2">
-                    {total} {plural(total, ['поколение', 'поколения', 'поколений'])} · {range}
+                    {total} {plural(total, terms.node)} · {range}
                   </p>
                   <span className="inline-flex items-center gap-1.5 text-sm text-primary mt-3">
                     Родословная <ArrowRight className="w-4 h-4" />

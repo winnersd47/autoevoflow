@@ -3,16 +3,16 @@
 import React from 'react'
 import Link from 'next/link'
 import { ArrowRight, ExternalLink } from 'lucide-react'
-import type { IndustryDef } from '@/lib/industries/registry'
+import { termsOf, type IndustryDef } from '@/lib/industries/registry'
 import { Notice, Spinner } from '@/components/community/ui'
 import { useIndustry } from '../IndustryContext'
 import { usePack } from '../usePack'
 import { Paywall } from '../Paywall'
 import { Stat, ViewHeader, verifiedShare } from './shared'
 
-const STEPS = [
-  ['Источники', 'открытые данные и пресс-релизы'],
-  ['Поколения и связи', 'что от чего произошло'],
+const stepsFor = (sources: string, nodes: string) => [
+  ['Источники', sources],
+  [nodes, 'что от чего произошло'],
   ['Проверка фактов', 'год и источник у каждого узла'],
   ['Новости и разборы', 'только подтверждённое'],
   ['Сообщество', 'читатели поправляют граф'],
@@ -22,13 +22,14 @@ const STEPS = [
 export default function IndustryHome({ industry }: { industry: IndustryDef }) {
   const { pack, error, loading } = usePack(industry.id)
   const { access } = useIndustry()
+  const terms = termsOf(industry)
 
   return (
     <div className="max-w-6xl mx-auto px-4 md:px-6 py-10">
       <ViewHeader industry={industry} kicker={`СПРАВОЧНИК · ${industry.short.toUpperCase()}`} title={industry.title} text={industry.tagline}>
         <div className="flex flex-wrap gap-3 mt-5">
           <Link href="/evolution" className="btn-primary">Родословная <ArrowRight className="w-4 h-4" /></Link>
-          <Link href="/brands" className="btn-secondary">Производители</Link>
+          <Link href="/brands" className="btn-secondary">{terms.brandsNav}</Link>
           <Link href="/community" className="btn-ghost">Сообщество</Link>
           <Link href="/directories" className="btn-ghost">Все справочники</Link>
         </div>
@@ -41,9 +42,9 @@ export default function IndustryHome({ industry }: { industry: IndustryDef }) {
         <>
           {pack.locked && <Paywall industry={industry} access={access} hidden={pack.meta.totalCount - pack.nodes.length} />}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-            <Stat label="поколений в родословной" value={pack.meta.totalCount} />
-            <Stat label="семейств линеек" value={pack.families.length} />
-            <Stat label="компаний" value={pack.companies.length} />
+            <Stat label={terms.nodesStat} value={pack.meta.totalCount} />
+            <Stat label={terms.familiesStat} value={pack.families.length} />
+            <Stat label={terms.companiesStat} value={pack.companies.length} />
             <Stat label="сверено с источником" value={`${verifiedShare(pack)}%`} />
           </div>
         </>
@@ -71,7 +72,7 @@ export default function IndustryHome({ industry }: { industry: IndustryDef }) {
       <section aria-label="Как это работает">
         <h2 className="font-display text-sm font-bold text-text-primary mb-3">Как это работает: справочник обновляется автоматически</h2>
         <ol className="grid sm:grid-cols-5 gap-3">
-          {STEPS.map(([title, text], i) => (
+          {stepsFor(terms.stepSources, terms.stepNodes).map(([title, text], i) => (
             <li key={title} className="glass rounded-xl border border-border p-4">
               <span className="text-2xs font-semibold text-primary">ШАГ {i + 1}</span>
               <div className="font-semibold text-sm text-text-primary mt-1">{title}</div>

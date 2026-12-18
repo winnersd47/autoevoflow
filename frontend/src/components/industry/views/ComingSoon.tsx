@@ -3,7 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { DEFAULT_INDUSTRY, SECTION_TITLES, type IndustryDef, type SectionKey } from '@/lib/industries/registry'
+import { DEFAULT_INDUSTRY, sectionTitle, type IndustryDef, type SectionKey } from '@/lib/industries/registry'
 import { useIndustry } from '../IndustryContext'
 import { industryIcon } from '../icons'
 
@@ -24,15 +24,15 @@ export default function ComingSoon({ section, industry }: { section: SectionKey;
       </div>
       <span className="section-label block mb-3">ПОДКЛЮЧАЕТСЯ</span>
       <h1 className="font-display text-2xl font-black text-text-primary mb-3">
-        Раздел «{SECTION_TITLES[section]}» для справочника «{industry.short}» пока недоступен
+        Раздел «{sectionTitle(industry, section)}» для справочника «{industry.short}» пока недоступен
       </h1>
       <p className="text-sm text-text-secondary mb-6">
-        Сейчас для этого справочника работают: {industry.sections.map(s => SECTION_TITLES[s]).join(', ') || 'ничего'}.
+        Сейчас для этого справочника работают: {industry.sections.map(s => sectionTitle(industry, s)).join(', ') || 'ничего'}.
         Остальные разделы подключаются по мере того, как появляются данные и проверенные источники.
       </p>
       <div className="flex flex-wrap justify-center gap-3 mb-8">
         {industry.sections.filter(s => s !== section && s !== 'home').map(s => (
-          <Link key={s} href={SECTION_HREF[s]} className="btn-secondary">{SECTION_TITLES[s]}</Link>
+          <Link key={s} href={SECTION_HREF[s]} className="btn-secondary">{sectionTitle(industry, s)}</Link>
         ))}
       </div>
       <button className="btn-ghost" onClick={() => setActive(DEFAULT_INDUSTRY)}>

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Search } from 'lucide-react'
-import type { IndustryDef } from '@/lib/industries/registry'
+import { termsOf, type IndustryDef } from '@/lib/industries/registry'
 import { Notice, Spinner } from '@/components/community/ui'
 import { useIndustry } from '../IndustryContext'
 import { usePack } from '../usePack'
@@ -14,6 +14,7 @@ import { ViewHeader, usePackIndex } from './shared'
 export default function IndustrySearch({ industry }: { industry: IndustryDef }) {
   const { pack, error, loading } = usePack(industry.id)
   const { access } = useIndustry()
+  const terms = termsOf(industry)
   const idx = usePackIndex(pack)
   const [q, setQ] = useState('')
 
@@ -34,8 +35,8 @@ export default function IndustrySearch({ industry }: { industry: IndustryDef }) 
       <ViewHeader
         industry={industry}
         kicker={`ПОИСК · ${industry.short.toUpperCase()}`}
-        title="Найти поколение"
-        text="Название, компания, платформа или год: например «RTX 40», «Apple M3», «2019»."
+        title={terms.searchTitle}
+        text={terms.searchText}
       />
       {error && <Notice kind="error" className="mb-4">{error}</Notice>}
       {loading && !pack && <div className="flex justify-center py-16"><Spinner /></div>}

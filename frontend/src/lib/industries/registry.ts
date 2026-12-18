@@ -11,6 +11,8 @@
 //
 // Имена: в интерфейсе это «справочники»; в коде, API и хранилище остались прежние имена industry / INDUSTRIES.
 
+import type { PackEdgeType } from './pack-types'
+
 export type IndustryStatus = 'live' | 'pilot' | 'planned'
 export type IndustryAccess = 'public' | 'paid'
 export type SectionKey = 'home' | 'brands' | 'evolution' | 'latest' | 'search' | 'compare' | 'reels' | 'ask' | 'community'
@@ -38,6 +40,45 @@ export interface IndustryDef {
   trend: { text: string; sources: TrendSource[] } | null
   /** Разделы сайта, которые для справочника уже работают. Остальные честно показывают «подключается». */
   sections: SectionKey[]
+  /** Слова справочника, если они отличаются от языка изделий (поколение, линейка, компания): у пород — порода, линия, ветвь. */
+  terms?: IndustryTermsOverride
+}
+
+/** Слова, которыми справочник называет свои объекты в разделах «Эволюция», «Производители», «Поиск» и на главной. */
+export interface IndustryTerms {
+  /** Объект родословной в трёх формах для plural(): поколение / поколения / поколений. */
+  node: [string, string, string]
+  /** Подписи статистики: «N поколений в родословной», «N семейств линеек», «N компаний». */
+  nodesStat: string
+  familiesStat: string
+  companiesStat: string
+  /** Раздел «Производители»: название на кнопке и в списках разделов, надпись над заголовком, заголовок и пояснение. */
+  brandsNav: string
+  brandsKicker: string
+  brandsTitle: string
+  brandsText: string
+  /** Что хранит поле platform узла: «Платформа» у изделий, «Статус» у пород. */
+  platform: string
+  /** Подпись окна с подробностями узла. */
+  nodeDetails: string
+  /** Строка о том, что год подтверждён статьёй-источником. */
+  yearVerified: string
+  /** Раздел «Поиск». */
+  searchTitle: string
+  searchText: string
+  /** Как называется связь: для цели (откуда она произошла) и для источника (что от неё произошло). */
+  relationFrom: Record<PackEdgeType, string>
+  relationTo: Record<PackEdgeType, string>
+  /** Писать ли компанию перед названием линии («NVIDIA GeForce»); если нет — компания идёт в подписи рядом. */
+  companyInFamilyTitle: boolean
+  /** Главная справочника, блок «Как это работает»: первая ступень (источники) и вторая (объекты и связи). */
+  stepSources: string
+  stepNodes: string
+}
+
+export type IndustryTermsOverride = Partial<Omit<IndustryTerms, 'relationFrom' | 'relationTo'>> & {
+  relationFrom?: Partial<Record<PackEdgeType, string>>
+  relationTo?: Partial<Record<PackEdgeType, string>>
 }
 
 const MCKINSEY: TrendSource = {
@@ -124,12 +165,13 @@ export const INDUSTRIES: IndustryDef[] = [
     short: 'Питомцы',
     icon: 'PawPrint',
     accent: '#A3E635',
-    status: 'planned',
-    access: 'paid',
+    status: 'pilot',
+    // На время тестирования открыт всем; чтобы сделать платным — access: 'paid'.
+    access: 'public',
     wave: 1,
     tagline: 'Родословная пород: от каких предков произошла каждая порода собак и кошек, с кем она в родстве и как менялась.',
-    lineage: 'Породы, их разновидности, предковые породы и общие клады (генетическое родство).',
-    why: 'У многих пород есть документированная история, а родство изучено генетикой: в работе Parker и др. (2017) 150 из 161 изученной породы собак разделены на 23 клады. Фото и тексты — из открытых источников.',
+    lineage: 'Породы, предковые породы, скрещивания и разновидности.',
+    why: 'У многих пород есть документированная история, а родство изучено генетикой: в работе Parker и др. (2017) 150 из 161 изученной породы собак разделены на 23 клады. В пилоте — несколько линий пород собак и кошек: у каждой породы год вехи и ссылка на статью-источник.',
     trend: {
       text: 'Американская индустрия товаров и услуг для питомцев в 2025 году достигла $158 млрд, и APPA ждёт продолжения роста в 2026-м.',
       sources: [{
@@ -137,7 +179,27 @@ export const INDUSTRIES: IndustryDef[] = [
         url: 'https://americanpetproducts.org/news/u.s.-pet-industry-reaches-158-billion-in-2025-poised-for-continued-growth-in-2026',
       }],
     },
-    sections: [],
+    sections: ['home', 'brands', 'evolution', 'search', 'community'],
+    terms: {
+      node: ['порода', 'породы', 'пород'],
+      nodesStat: 'пород в родословной',
+      familiesStat: 'линий родства',
+      companiesStat: 'ветвей',
+      brandsNav: 'Ветви',
+      brandsKicker: 'ВЕТВИ',
+      brandsTitle: 'Ветви родства: от каких предков пошли породы',
+      brandsText: 'Группы пород с общими предками, их линии родства и число пород. Откройте родословную ветви, чтобы увидеть, что от чего произошло.',
+      platform: 'Статус',
+      nodeDetails: 'Подробности о породе',
+      yearVerified: 'Год вехи найден в статье-источнике',
+      searchTitle: 'Найти породу',
+      searchText: 'Название, ветвь или год вехи: например «бульдог», «сиамская», «1957».',
+      relationFrom: { evolves_into: 'Предшественник', variant_of: 'Основная порода', derived_from: 'Порода-предок', shares_platform: 'Общая линия' },
+      relationTo: { evolves_into: 'Современная форма', variant_of: 'Разновидность', derived_from: 'Дала начало', shares_platform: 'Общая линия' },
+      companyInFamilyTitle: false,
+      stepSources: 'открытые статьи (Wikipedia)',
+      stepNodes: 'Породы и связи',
+    },
   },
   {
     id: 'robotics',
@@ -225,3 +287,36 @@ export const STATUS_LABELS: Record<IndustryStatus, string> = {
   pilot: 'Пилот',
   planned: 'Скоро',
 }
+
+/** Язык «изделий» — по умолчанию; справочник с другим языком (породы) переопределяет часть слов в terms. */
+export const DEFAULT_TERMS: IndustryTerms = {
+  node: ['поколение', 'поколения', 'поколений'],
+  nodesStat: 'поколений в родословной',
+  familiesStat: 'семейств линеек',
+  companiesStat: 'компаний',
+  brandsNav: 'Производители',
+  brandsKicker: 'ПРОИЗВОДИТЕЛИ',
+  brandsTitle: 'Кто выпускает и какие у них линейки',
+  brandsText: 'Компании этого справочника, их семейства изделий и число поколений. Откройте родословную компании, чтобы увидеть, что от чего произошло.',
+  platform: 'Платформа',
+  nodeDetails: 'Подробности поколения',
+  yearVerified: 'Год выхода найден в статье-источнике',
+  searchTitle: 'Найти поколение',
+  searchText: 'Название, компания, платформа или год: например «RTX 40», «Apple M3», «2019».',
+  relationFrom: { evolves_into: 'Предшественник', variant_of: 'Базовая версия', derived_from: 'Донор', shares_platform: 'Общая платформа' },
+  relationTo: { evolves_into: 'Следующее поколение', variant_of: 'Вариант', derived_from: 'Производная', shares_platform: 'Общая платформа' },
+  companyInFamilyTitle: true,
+  stepSources: 'открытые данные и пресс-релизы',
+  stepNodes: 'Поколения и связи',
+}
+
+export const termsOf = (i: IndustryDef): IndustryTerms => ({
+  ...DEFAULT_TERMS,
+  ...i.terms,
+  relationFrom: { ...DEFAULT_TERMS.relationFrom, ...i.terms?.relationFrom },
+  relationTo: { ...DEFAULT_TERMS.relationTo, ...i.terms?.relationTo },
+})
+
+/** Название раздела для конкретного справочника: «Производители» у изделий, «Ветви» у пород. */
+export const sectionTitle = (i: IndustryDef, s: SectionKey): string =>
+  s === 'brands' ? termsOf(i).brandsNav : SECTION_TITLES[s]

@@ -138,6 +138,12 @@ const SEED_CHANNELS: { slug: string; title: string; icon: string; kind: ChannelK
     description: 'iPhone, Galaxy, Pixel и другие: поколения, обновления, чипы.' },
   { slug: 'el-laptops', title: 'Ноутбуки', icon: 'Laptop', kind: 'forum', industry: 'electronics',
     description: 'MacBook и другие линейки: переход на новые платформы, обзоры, вопросы.' },
+  { slug: 'pets-evolution', title: 'Родословная пород', icon: 'GitBranch', kind: 'forum', industry: 'pets',
+    description: 'Какая порода от какой произошла: скрещивания, предки и спорные места в родословной. Вопросы о здоровье и лечении — к ветеринару.' },
+  { slug: 'pets-dogs', title: 'Собаки', icon: 'Dog', kind: 'forum', industry: 'pets',
+    description: 'Бульдоги, ретриверы, овчарки и другие породы: история, происхождение, признание реестрами.' },
+  { slug: 'pets-cats', title: 'Кошки', icon: 'Cat', kind: 'forum', industry: 'pets',
+    description: 'Сиамские, персидские, безволосые и другие породы: история и происхождение.' },
 ]
 
 export function makeStream(db: Db, ch: ChannelRec): number {

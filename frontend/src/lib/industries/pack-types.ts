@@ -11,13 +11,15 @@ export interface PackNode {
   family: string
   company: string
   category: string
-  /** Архитектура/чип — курируемое поле, автоматически не сверяется. */
+  /** Архитектура/чип у изделий, статус («вымершая порода») у пород — курируемое поле, автоматически не сверяется. */
   platform: string | null
   note: string | null
   wiki: { title: string; url: string; qid: string | null } | null
   /** Год выхода найден в статье-источнике. */
   verified: boolean
   verifyNote: string
+  /** Что за год: короткая подпись вехи («признание Kennel Club»). У изделий не задаётся. */
+  yearLabel?: string | null
 }
 
 export type PackEdgeType = 'evolves_into' | 'variant_of' | 'derived_from' | 'shares_platform'

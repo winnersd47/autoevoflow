@@ -4,7 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, ExternalLink, Lock } from 'lucide-react'
-import { SECTION_TITLES, STATUS_LABELS } from '@/lib/industries/registry'
+import { sectionTitle, STATUS_LABELS } from '@/lib/industries/registry'
 import { useIndustry } from '@/components/industry/IndustryContext'
 import { chipFor } from '@/components/industry/IndustrySwitcher'
 import { industryIcon } from '@/components/industry/icons'
@@ -101,7 +101,7 @@ export default function IndustriesClient() {
                         </div>
                       )}
                       {def.sections.length > 0 && (
-                        <p className="text-xs text-text-muted mt-3">Работают разделы: {def.sections.map(s => SECTION_TITLES[s]).join(', ')}.</p>
+                        <p className="text-xs text-text-muted mt-3">Работают разделы: {def.sections.map(s => sectionTitle(def, s)).join(', ')}.</p>
                       )}
                       <div className="flex items-center gap-3 mt-4 flex-wrap">
                         {canOpen ? (

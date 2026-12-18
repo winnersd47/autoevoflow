@@ -3,14 +3,14 @@
 import React from 'react'
 import {
   MessagesSquare, Sparkles, GitBranch, Clock, Zap, Globe, Wrench, Lightbulb, Radio, MessageCircle,
-  Cpu, Smartphone, Laptop, CircuitBoard, Rocket, Bot, Plane, BatteryCharging, Car,
+  Cpu, Smartphone, Laptop, CircuitBoard, Rocket, Bot, Plane, BatteryCharging, Car, Dog, Cat, PawPrint,
   ChevronLeft, ChevronRight, AlertCircle, CheckCircle2, Info, Loader2, type LucideIcon,
 } from 'lucide-react'
 import type { Role } from '@/lib/community/types'
 
 export const CHANNEL_ICONS: Record<string, LucideIcon> = {
   MessagesSquare, Sparkles, GitBranch, Clock, Zap, Globe, Wrench, Lightbulb, Radio, MessageCircle,
-  Cpu, Smartphone, Laptop, CircuitBoard, Rocket, Bot, Plane, BatteryCharging, Car,
+  Cpu, Smartphone, Laptop, CircuitBoard, Rocket, Bot, Plane, BatteryCharging, Car, Dog, Cat, PawPrint,
 }
 
 const PALETTE = ['#F97316', '#22C55E', '#38BDF8', '#A78BFA', '#F472B6', '#FBBF24', '#2DD4BF', '#FB7185']

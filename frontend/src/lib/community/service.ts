@@ -551,7 +551,7 @@ export function reportSvc(viewer: Viewer | null, input: Record<string, unknown>)
 
 const ICONS = new Set([
   'MessagesSquare', 'Sparkles', 'GitBranch', 'Clock', 'Zap', 'Globe', 'Wrench', 'Lightbulb', 'Radio', 'MessageCircle',
-  'Cpu', 'Smartphone', 'Laptop', 'CircuitBoard', 'Rocket', 'Bot', 'Plane', 'BatteryCharging', 'Car',
+  'Cpu', 'Smartphone', 'Laptop', 'CircuitBoard', 'Rocket', 'Bot', 'Plane', 'BatteryCharging', 'Car', 'Dog', 'Cat', 'PawPrint',
 ])
 const RESERVED_SLUGS = new Set(['all', 't', 'moderation', 'rules', 'new', 'u', 'api', 'admin', 'community'])
 

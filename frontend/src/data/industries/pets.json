@@ -1,0 +1,723 @@
+{
+ "schema": 1,
+ "industry": "pets",
+ "title": "Породы собак и кошек",
+ "generatedAt": "2026-12-18T15:20:08.813Z",
+ "previewFamily": "bulldog-line",
+ "categories": [
+  {
+   "id": "dogs",
+   "title": "Собаки"
+  },
+  {
+   "id": "cats",
+   "title": "Кошки"
+  }
+ ],
+ "companies": [
+  {
+   "id": "g-bulldogs",
+   "name": "Бульдоги и мастифы",
+   "country": "Собаки",
+   "color": "#F59E0B"
+  },
+  {
+   "id": "g-retrievers",
+   "name": "Ретриверы и пудели",
+   "country": "Собаки",
+   "color": "#FACC15"
+  },
+  {
+   "id": "g-shepherds",
+   "name": "Овчарки и волкособы",
+   "country": "Собаки",
+   "color": "#84CC16"
+  },
+  {
+   "id": "g-siamese",
+   "name": "Сиамские и восточные кошки",
+   "country": "Кошки",
+   "color": "#38BDF8"
+  },
+  {
+   "id": "g-persian",
+   "name": "Персидские кошки",
+   "country": "Кошки",
+   "color": "#F472B6"
+  },
+  {
+   "id": "g-hairless",
+   "name": "Безволосые кошки",
+   "country": "Кошки",
+   "color": "#C084FC"
+  }
+ ],
+ "families": [
+  {
+   "id": "bulldog-line",
+   "company": "g-bulldogs",
+   "category": "dogs",
+   "title": "Старый английский бульдог и его потомки"
+  },
+  {
+   "id": "retriever-line",
+   "company": "g-retrievers",
+   "category": "dogs",
+   "title": "Ретриверы, пудель и лабрадудль"
+  },
+  {
+   "id": "shepherd-line",
+   "company": "g-shepherds",
+   "category": "dogs",
+   "title": "Немецкая овчарка и волкособы"
+  },
+  {
+   "id": "siamese-line",
+   "company": "g-siamese",
+   "category": "cats",
+   "title": "Сиамская кошка и родственные породы"
+  },
+  {
+   "id": "persian-line",
+   "company": "g-persian",
+   "category": "cats",
+   "title": "Персидская кошка и породы от скрещивания с ней"
+  },
+  {
+   "id": "hairless-line",
+   "company": "g-hairless",
+   "category": "cats",
+   "title": "Донской сфинкс и петерболд"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "old-english-bulldog",
+   "label": "Старый английский бульдог",
+   "year": 1631,
+   "yearLabel": "первое упоминание названия",
+   "family": "bulldog-line",
+   "company": "g-bulldogs",
+   "category": "dogs",
+   "platform": "вымершая порода",
+   "note": "Вымершая порода, которую использовали в травле быков; в Англии травлю запретили законом 1835 года. Год — первое письменное упоминание слова «bulldog» (1631 или 1632, по статье «Bulldog»), а не точная дата появления породы. По Wikipedia, от неё произошли современные бульдог, бультерьер, стаффордширский бультерьер, боксёр и бульмастиф.",
+   "wiki": {
+    "title": "Old English Bulldog",
+    "url": "https://en.wikipedia.org/wiki/Old_English_Bulldog",
+    "qid": "Q2594288"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «first reference» (статья «Bulldog»)"
+  },
+  {
+   "id": "bull-terrier",
+   "label": "Бультерьер",
+   "year": 1862,
+   "yearLabel": "выставка в Лондоне",
+   "family": "bulldog-line",
+   "company": "g-bulldogs",
+   "category": "dogs",
+   "platform": null,
+   "note": "Выведен в Англии в середине XIX века: Джеймс Хинкс скрещивал «буль-энд-терьеров» (собак на основе старого английского бульдога и старых английских терьеров) с английскими белыми терьерами. Год — лондонская выставка в Cremorne Gardens, где Хинкс заявил собаку в класс «Bull Terrier».",
+   "wiki": {
+    "title": "Bull Terrier",
+    "url": "https://en.wikipedia.org/wiki/Bull_Terrier",
+    "qid": "Q38322"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «bull terrier class»"
+  },
+  {
+   "id": "bulldog",
+   "label": "Бульдог",
+   "year": 1874,
+   "yearLabel": "племенная книга Kennel Club",
+   "family": "bulldog-line",
+   "company": "g-bulldogs",
+   "category": "dogs",
+   "platform": null,
+   "note": "Британская порода: современный бульдог выведен как компаньон из старого английского бульдога после запрета травли быков (1835). Год — первый том племенной книги Kennel Club, куда внесли бульдогов (представлен 1 декабря 1874 года на выставке в Бирмингеме).",
+   "wiki": {
+    "title": "Bulldog",
+    "url": "https://en.wikipedia.org/wiki/Bulldog",
+    "qid": "Q38383"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «stud book»"
+  },
+  {
+   "id": "english-mastiff",
+   "label": "Английский мастиф",
+   "year": 1885,
+   "yearLabel": "признание AKC",
+   "family": "bulldog-line",
+   "company": "g-bulldogs",
+   "category": "dogs",
+   "platform": null,
+   "note": "Британская порода очень крупных собак мастиф-типа. Год — признание Американским кеннел-клубом (AKC, 1885), а не дата появления породы.",
+   "wiki": {
+    "title": "English Mastiff",
+    "url": "https://en.wikipedia.org/wiki/English_Mastiff",
+    "qid": "Q38418"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «akc recognition»"
+  },
+  {
+   "id": "boxer",
+   "label": "Боксёр",
+   "year": 1904,
+   "yearLabel": "первый стандарт",
+   "family": "bulldog-line",
+   "company": "g-bulldogs",
+   "category": "dogs",
+   "platform": null,
+   "note": "Немецкая порода: выведена из старого английского бульдога и вымершего булленбайзера (Bullenbeisser). Год — первый стандарт породы, опубликованный клубом боксёров (1904).",
+   "wiki": {
+    "title": "Boxer (dog breed)",
+    "url": "https://en.wikipedia.org/wiki/Boxer_(dog_breed)",
+    "qid": "Q38496"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «breed standard»"
+  },
+  {
+   "id": "french-bulldog",
+   "label": "Французский бульдог",
+   "year": 1905,
+   "yearLabel": "признание Kennel Club",
+   "family": "bulldog-line",
+   "company": "g-bulldogs",
+   "category": "dogs",
+   "platform": null,
+   "note": "Появился в Париже в середине XIX века — по-видимому, как результат скрещивания завезённых из Англии миниатюрных бульдогов с местными парижскими крысоловами; записей о развитии породы не велось. Год — решение британского Kennel Club признать породу отдельно от английского бульдога (1905).",
+   "wiki": {
+    "title": "French Bulldog",
+    "url": "https://en.wikipedia.org/wiki/French_Bulldog",
+    "qid": "Q29149"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «recognized»"
+  },
+  {
+   "id": "bullmastiff",
+   "label": "Бульмастиф",
+   "year": 1924,
+   "yearLabel": "признание Kennel Club",
+   "family": "bulldog-line",
+   "company": "g-bulldogs",
+   "category": "dogs",
+   "platform": null,
+   "note": "Английская порода, выведенная в XIX веке как сторожевая («ночная собака егеря») скрещиванием английского мастифа со старым английским бульдогом. Год — признание породы Kennel Club (1924).",
+   "wiki": {
+    "title": "Bullmastiff",
+    "url": "https://en.wikipedia.org/wiki/Bullmastiff",
+    "qid": "Q38080"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «recognised»"
+  },
+  {
+   "id": "staffordshire-bull-terrier",
+   "label": "Стаффордширский бультерьер",
+   "year": 1935,
+   "yearLabel": "признание Kennel Club",
+   "family": "bulldog-line",
+   "company": "g-bulldogs",
+   "category": "dogs",
+   "platform": null,
+   "note": "Произошёл от «буль-энд-терьеров» XIX века — скрещиваний бульдогов с разными терьерами; общее происхождение с современным бультерьером, но породы развивались отдельно. Год — первое признание британским Kennel Club (1935).",
+   "wiki": {
+    "title": "Staffordshire Bull Terrier",
+    "url": "https://en.wikipedia.org/wiki/Staffordshire_Bull_Terrier",
+    "qid": "Q39285"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «recognised»"
+  },
+  {
+   "id": "tweed-water-spaniel",
+   "label": "Твидский водяной спаниель",
+   "year": 1816,
+   "yearLabel": "описание Р. Лоуренса",
+   "family": "retriever-line",
+   "company": "g-retrievers",
+   "category": "dogs",
+   "platform": "вымершая порода",
+   "note": "Вымершая в XIX веке порода из окрестностей реки Твид у шотландской границы; известна прежде всего участием в создании золотистого ретривера. Год — письменное описание её происхождения Ричардом Лоуренсом (1816).",
+   "wiki": {
+    "title": "Tweed Water Spaniel",
+    "url": "https://en.wikipedia.org/wiki/Tweed_Water_Spaniel",
+    "qid": "Q39188"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «richard lawrence»"
+  },
+  {
+   "id": "flat-coated-retriever",
+   "label": "Плоскошёрстный ретривер",
+   "year": 1860,
+   "yearLabel": "первые собаки породы",
+   "family": "retriever-line",
+   "company": "g-retrievers",
+   "category": "dogs",
+   "platform": null,
+   "note": "Английская порода ретриверов для работы на суше и в воде. Первые экземпляры появились около 1860 года, окончательный тип сложился лет через двадцать. Золотистый ретривер начался с жёлтого щенка этой породы по кличке Nous.",
+   "wiki": {
+    "title": "Flat-coated Retriever",
+    "url": "https://en.wikipedia.org/wiki/Flat-coated_Retriever",
+    "qid": "Q29200"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «introduced»"
+  },
+  {
+   "id": "golden-retriever",
+   "label": "Золотистый ретривер",
+   "year": 1868,
+   "yearLabel": "первое скрещивание",
+   "family": "retriever-line",
+   "company": "g-retrievers",
+   "category": "dogs",
+   "platform": null,
+   "note": "Выведен в Шотландии в XIX веке Дадли Маржорибанксом (позже барон Твидмут) из плоскошёрстных ретриверов, скрещённых с твидскими водяными спаниелями. Год — 1868-й, когда жёлтого Nous вязали с Belle; это записано в племенной книге Маржорибанкса. Kennel Club признал породу в 1913 году.",
+   "wiki": {
+    "title": "Golden Retriever",
+    "url": "https://en.wikipedia.org/wiki/Golden_Retriever",
+    "qid": "Q38686"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «mated»"
+  },
+  {
+   "id": "poodle",
+   "label": "Пудель",
+   "year": 1874,
+   "yearLabel": "признание Kennel Club",
+   "family": "retriever-line",
+   "company": "g-retrievers",
+   "category": "dogs",
+   "platform": null,
+   "note": "Порода водяных собак; по размеру делится на разновидности: стандартный, средний (признан не везде), миниатюрный и той. Год — признание британским Kennel Club (1874); AKC признал пуделя в 1886 году.",
+   "wiki": {
+    "title": "Poodle",
+    "url": "https://en.wikipedia.org/wiki/Poodle",
+    "qid": "Q38904"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «recognised»"
+  },
+  {
+   "id": "labrador-retriever",
+   "label": "Лабрадор-ретривер",
+   "year": 1903,
+   "yearLabel": "признание Kennel Club",
+   "family": "retriever-line",
+   "company": "g-retrievers",
+   "category": "dogs",
+   "platform": null,
+   "note": "Британская порода: выведена в Великобритании от ньюфаундлендских водяных собак Сент-Джонса (St. John's water dog — вымершая популяция) и названа по региону Лабрадор. Год — признание Kennel Club (1903); первый лабрадор в AKC зарегистрирован в 1917 году.",
+   "wiki": {
+    "title": "Labrador Retriever",
+    "url": "https://en.wikipedia.org/wiki/Labrador_Retriever",
+    "qid": "Q38726"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «recognised»"
+  },
+  {
+   "id": "labradoodle",
+   "label": "Лабрадудль",
+   "year": 2000,
+   "yearLabel": "ассоциация породы",
+   "family": "retriever-line",
+   "company": "g-retrievers",
+   "category": "dogs",
+   "platform": "помесь двух пород",
+   "note": "Помесь, а не признанная порода: создана в Австралии скрещиванием лабрадора-ретривера со стандартным или миниатюрным пуделем; идея принадлежит Уолли Конрону (Королевская ассоциация собак-поводырей Австралии). Год — основание Ассоциации лабрадудлей Австралии (LAA), созданной ради стандартизации и признания.",
+   "wiki": {
+    "title": "Labradoodle",
+    "url": "https://en.wikipedia.org/wiki/Labradoodle",
+    "qid": "Q38229"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «founded»"
+  },
+  {
+   "id": "german-shepherd",
+   "label": "Немецкая овчарка",
+   "year": 1899,
+   "yearLabel": "начало выведения",
+   "family": "shepherd-line",
+   "company": "g-shepherds",
+   "category": "dogs",
+   "platform": null,
+   "note": "Немецкая порода рабочих собак: Макс фон Штефаниц начал выводить её в 1899 году из традиционных немецких пастушьих собак. Международное признание пришло после Первой мировой войны.",
+   "wiki": {
+    "title": "German Shepherd",
+    "url": "https://en.wikipedia.org/wiki/German_Shepherd",
+    "qid": "Q38280"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «developed»"
+  },
+  {
+   "id": "saarloos-wolfdog",
+   "label": "Саарлосский волкособ",
+   "year": 1935,
+   "yearLabel": "скрещивание с волчицей",
+   "family": "shepherd-line",
+   "company": "g-shepherds",
+   "category": "dogs",
+   "platform": null,
+   "note": "Нидерландская порода: в 1935 году зоолог Леендерт Саарлос скрестил немецкую овчарку с евразийской серой волчицей из Сибири, потомство затем вязали с овчарками. Голландский кеннел-клуб признал породу в 1975 году, FCI — в 1981-м.",
+   "wiki": {
+    "title": "Saarloos wolfdog",
+    "url": "https://en.wikipedia.org/wiki/Saarloos_wolfdog",
+    "qid": "Q39306"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «crossing»"
+  },
+  {
+   "id": "czechoslovakian-wolfdog",
+   "label": "Чехословацкий влчак",
+   "year": 1955,
+   "yearLabel": "начало эксперимента",
+   "family": "shepherd-line",
+   "company": "g-shepherds",
+   "category": "dogs",
+   "platform": null,
+   "note": "Начался как эксперимент полковника Карела Гартла в Чехословакии: скрещивание карпатского волка с немецкой овчаркой (первые гибриды родились в 1958 году). Национальной породой признан в 1982 году, FCI принял в 1999-м.",
+   "wiki": {
+    "title": "Czechoslovakian Wolfdog",
+    "url": "https://en.wikipedia.org/wiki/Czechoslovakian_Wolfdog",
+    "qid": "Q38651"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «experiment»"
+  },
+  {
+   "id": "siamese-cat",
+   "label": "Сиамская кошка",
+   "year": 1885,
+   "yearLabel": "выставка в Лондоне",
+   "family": "siamese-line",
+   "company": "g-siamese",
+   "category": "cats",
+   "platform": null,
+   "note": "Одна из первых признанных пород домашних кошек; выводится с конца XIX века из тайской породы вичьен-мат (Wichianmat). Год — лондонская выставка в Crystal Palace, где показали котят Пхо и Мии (пары, привезённой в Британию в 1884 году).",
+   "wiki": {
+    "title": "Siamese cat",
+    "url": "https://en.wikipedia.org/wiki/Siamese_cat",
+    "qid": "Q42604"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «pho and mia»"
+  },
+  {
+   "id": "balinese-cat",
+   "label": "Балинезийская кошка",
+   "year": 1928,
+   "yearLabel": "первая регистрация",
+   "family": "siamese-line",
+   "company": "g-siamese",
+   "category": "cats",
+   "platform": null,
+   "note": "Длинношёрстная сиамская кошка: возникла как естественная мутация сиамской породы, поэтому её называют и «длинношёрстной сиамской». Год — первая регистрация «длинношёрстных сиамских» как выставочных кошек в США (1928).",
+   "wiki": {
+    "title": "Balinese cat",
+    "url": "https://en.wikipedia.org/wiki/Balinese_cat",
+    "qid": "Q9665"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «registered»"
+  },
+  {
+   "id": "burmese-cat",
+   "label": "Бурманская кошка",
+   "year": 1936,
+   "yearLabel": "признание CFA",
+   "family": "siamese-line",
+   "company": "g-siamese",
+   "category": "cats",
+   "platform": null,
+   "note": "Происходит из Бирмы; современные бурманские кошки в основном потомки одной кошки Wong Mau, привезённой в Сан-Франциско в 1930 году и скрещённой с американскими сиамскими. Год — формальное признание породы Cat Fanciers' Association (1936).",
+   "wiki": {
+    "title": "Burmese cat",
+    "url": "https://en.wikipedia.org/wiki/Burmese_cat",
+    "qid": "Q42573"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «recognition»"
+  },
+  {
+   "id": "tonkinese-cat",
+   "label": "Тонкинская кошка",
+   "year": 1965,
+   "yearLabel": "признание в Канаде",
+   "family": "siamese-line",
+   "company": "g-siamese",
+   "category": "cats",
+   "platform": null,
+   "note": "Получена скрещиванием сиамской и бурманской кошек. Год — признание в Канаде отдельной породой (1965); британский GCCF признал породу в 1991 году.",
+   "wiki": {
+    "title": "Tonkinese cat",
+    "url": "https://en.wikipedia.org/wiki/Tonkinese_cat",
+    "qid": "Q42726"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «recognised»"
+  },
+  {
+   "id": "oriental-shorthair",
+   "label": "Ориентальная короткошёрстная кошка",
+   "year": 1977,
+   "yearLabel": "допуск CFA к чемпионатам",
+   "family": "siamese-line",
+   "company": "g-siamese",
+   "category": "cats",
+   "platform": null,
+   "note": "Развита из сиамской кошки и близка к ней: тот же тип головы и тела, но в широкой гамме окрасов. Окончательно сформирована в США заводчиками района Нью-Йорка (с 1971–72 годов). Год — допуск CFA к чемпионатам (1977).",
+   "wiki": {
+    "title": "Oriental Shorthair",
+    "url": "https://en.wikipedia.org/wiki/Oriental_Shorthair",
+    "qid": "Q42696"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «championship»"
+  },
+  {
+   "id": "persian-cat",
+   "label": "Персидская кошка",
+   "year": 1871,
+   "yearLabel": "первая выставка кошек",
+   "family": "persian-line",
+   "company": "g-persian",
+   "category": "cats",
+   "platform": null,
+   "note": "Длинношёрстная порода; время появления длинношёрстных кошек точно неизвестно. Год — первая организованная выставка кошек (1871, Crystal Palace в Лондоне), на которой показали персидскую кошку.",
+   "wiki": {
+    "title": "Persian cat",
+    "url": "https://en.wikipedia.org/wiki/Persian_cat",
+    "qid": "Q42610"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «first organised cat show»"
+  },
+  {
+   "id": "american-shorthair",
+   "label": "Американская короткошёрстная кошка",
+   "year": 1906,
+   "yearLabel": "регистрация CFA",
+   "family": "persian-line",
+   "company": "g-persian",
+   "category": "cats",
+   "platform": null,
+   "note": "Считается потомком европейских кошек, которых переселенцы привозили в Северную Америку для защиты запасов от грызунов. Год — одна из первых пяти пород, зарегистрированных Cat Fanciers' Association (1906; тогда она называлась Domestic Shorthair).",
+   "wiki": {
+    "title": "American Shorthair",
+    "url": "https://en.wikipedia.org/wiki/American_Shorthair",
+    "qid": "Q7962"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «registered»"
+  },
+  {
+   "id": "himalayan-cat",
+   "label": "Гималайская кошка",
+   "year": 1957,
+   "yearLabel": "признание CFA",
+   "family": "persian-line",
+   "company": "g-persian",
+   "category": "cats",
+   "platform": null,
+   "note": "Получена скрещиванием персидской и сиамской кошек: от персидской — тип, от сиамской — голубые глаза и окрас колор-пойнт. Работа началась в США в 1930-х годах. Год — признание CFA (конец 1957 года); в Великобритании породу признали в 1955 году как «длинношёрстный колорпойнт». В ряде реестров её теперь считают разновидностью персидской (CFA — с 1984 года).",
+   "wiki": {
+    "title": "Himalayan cat",
+    "url": "https://en.wikipedia.org/wiki/Himalayan_cat",
+    "qid": "Q42959"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «recognition»"
+  },
+  {
+   "id": "exotic-shorthair",
+   "label": "Экзотическая короткошёрстная кошка",
+   "year": 1967,
+   "yearLabel": "допуск CFA к чемпионатам",
+   "family": "persian-line",
+   "company": "g-persian",
+   "category": "cats",
+   "platform": null,
+   "note": "Короткошёрстный вариант персидской кошки: в конце 1950-х американские заводчики тайно использовали персов для улучшения американской короткошёрстной; в 1966 году такую помесь признали новой породой Exotic Shorthair. Год — допуск CFA к чемпионатам (1967).",
+   "wiki": {
+    "title": "Exotic Shorthair",
+    "url": "https://en.wikipedia.org/wiki/Exotic_Shorthair",
+    "qid": "Q42555"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «championship»"
+  },
+  {
+   "id": "donskoy-cat",
+   "label": "Донской сфинкс",
+   "year": 1987,
+   "yearLabel": "найдена первая кошка",
+   "family": "hairless-line",
+   "company": "g-hairless",
+   "category": "cats",
+   "platform": null,
+   "note": "Русская безволосая порода: началась в 1987 году, когда в Ростове-на-Дону нашли безволосую кошку; донские сфинксы восходят к одному котёнку. Безволосость вызвана доминантной мутацией и не связана с канадским сфинксом. В том же 1987 году порода признана WCF.",
+   "wiki": {
+    "title": "Donskoy cat",
+    "url": "https://en.wikipedia.org/wiki/Donskoy_cat",
+    "qid": "Q7303"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «discovery»"
+  },
+  {
+   "id": "peterbald",
+   "label": "Петерболд",
+   "year": 1994,
+   "yearLabel": "выведен в Петербурге",
+   "family": "hairless-line",
+   "company": "g-hairless",
+   "category": "cats",
+   "platform": null,
+   "note": "Русская безволосая порода: создана в Санкт-Петербурге в 1994 году экспериментальным скрещиванием донского сфинкса с ориентальной короткошёрстной кошкой; тип тела ориентальный. В 1996 году принята российской федерацией SFF и получила стандарт; чемпионский статус — с 2009 года.",
+   "wiki": {
+    "title": "Peterbald",
+    "url": "https://en.wikipedia.org/wiki/Peterbald",
+    "qid": "Q42663"
+   },
+   "verified": true,
+   "verifyNote": "год найден в тексте статьи рядом со словом «created»"
+  }
+ ],
+ "edges": [
+  {
+   "source": "old-english-bulldog",
+   "target": "bulldog",
+   "type": "evolves_into"
+  },
+  {
+   "source": "old-english-bulldog",
+   "target": "bull-terrier",
+   "type": "derived_from"
+  },
+  {
+   "source": "old-english-bulldog",
+   "target": "boxer",
+   "type": "derived_from"
+  },
+  {
+   "source": "old-english-bulldog",
+   "target": "bullmastiff",
+   "type": "derived_from"
+  },
+  {
+   "source": "english-mastiff",
+   "target": "bullmastiff",
+   "type": "derived_from"
+  },
+  {
+   "source": "old-english-bulldog",
+   "target": "staffordshire-bull-terrier",
+   "type": "derived_from"
+  },
+  {
+   "source": "bulldog",
+   "target": "french-bulldog",
+   "type": "derived_from"
+  },
+  {
+   "source": "flat-coated-retriever",
+   "target": "golden-retriever",
+   "type": "derived_from"
+  },
+  {
+   "source": "tweed-water-spaniel",
+   "target": "golden-retriever",
+   "type": "derived_from"
+  },
+  {
+   "source": "labrador-retriever",
+   "target": "labradoodle",
+   "type": "derived_from"
+  },
+  {
+   "source": "poodle",
+   "target": "labradoodle",
+   "type": "derived_from"
+  },
+  {
+   "source": "german-shepherd",
+   "target": "saarloos-wolfdog",
+   "type": "derived_from"
+  },
+  {
+   "source": "german-shepherd",
+   "target": "czechoslovakian-wolfdog",
+   "type": "derived_from"
+  },
+  {
+   "source": "siamese-cat",
+   "target": "balinese-cat",
+   "type": "variant_of"
+  },
+  {
+   "source": "siamese-cat",
+   "target": "tonkinese-cat",
+   "type": "derived_from"
+  },
+  {
+   "source": "burmese-cat",
+   "target": "tonkinese-cat",
+   "type": "derived_from"
+  },
+  {
+   "source": "siamese-cat",
+   "target": "oriental-shorthair",
+   "type": "derived_from"
+  },
+  {
+   "source": "persian-cat",
+   "target": "himalayan-cat",
+   "type": "derived_from"
+  },
+  {
+   "source": "siamese-cat",
+   "target": "himalayan-cat",
+   "type": "derived_from"
+  },
+  {
+   "source": "persian-cat",
+   "target": "exotic-shorthair",
+   "type": "derived_from"
+  },
+  {
+   "source": "american-shorthair",
+   "target": "exotic-shorthair",
+   "type": "derived_from"
+  },
+  {
+   "source": "donskoy-cat",
+   "target": "peterbald",
+   "type": "derived_from"
+  },
+  {
+   "source": "oriental-shorthair",
+   "target": "peterbald",
+   "type": "derived_from"
+  }
+ ],
+ "meta": {
+  "source": "Курируемая родословная; годы сверены со статьями Wikipedia",
+  "notes": "Год у каждой породы — одна веха её истории (признание реестром, первый стандарт, начало выведения и т. п.; название вехи — в подписи), а не «дата рождения» породы. verified:true — год найден в тексте статьи Wikipedia рядом со словом о нужном событии; связи родства взяты из текстов статей и автоматически не сверяются. Справочник не даёт ветеринарных, диетических и дрессировочных советов.",
+  "verifiedCount": 28,
+  "totalCount": 28,
+  "offline": false
+ }
+}
