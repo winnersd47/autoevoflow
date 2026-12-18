@@ -587,7 +587,8 @@
     "jlp-2340241-2028-mercedes-amg-c53-electric-reveal-specs-details",
     "cad-news-a74632781-2028-lucid-cosmos-and-earth-confirmed",
     "ncs-toyota-2027-tundra",
-    "cad-nissan-xterra-2030"
+    "cad-nissan-xterra-2030",
+    "ncs-toyota-2027-sequoia"
   ],
   "keys": [
     "mercedes__amg-gt53:-536-hp__2027",
@@ -1604,9 +1605,10 @@
       "channelId": "-1004476377905",
       "ids": [
         "cad-reviews-a73447484-2027-toyota-sequoia-tundra-trailhunter-pro",
-        "rat-news-a74333411-2027-toyota-sequoia-refresh-details"
+        "rat-news-a74333411-2027-toyota-sequoia-refresh-details",
+        "ncs-toyota-2027-sequoia"
       ],
-      "updatedAt": "2026-11-09T08:07:44.675Z"
+      "updatedAt": "2026-12-18T05:06:59.702Z"
     },
     "porsche__carrera-wasn't__2027": {
       "messageId": 67,
@@ -4011,6 +4013,6 @@
       "updatedAt": "2026-12-16T23:59:08.148Z"
     }
   },
-  "updatedAt": "2026-12-16T23:59:08.148Z",
-  "total": 588
+  "updatedAt": "2026-12-18T05:06:59.702Z",
+  "total": 589
 }

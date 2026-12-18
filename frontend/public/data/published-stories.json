@@ -1,6 +1,21 @@
 {
   "stories": [
     {
+      "modelKey": "toyota__sequoia__2027",
+      "id": "ncs-toyota-2027-sequoia",
+      "brand": "Toyota",
+      "brandSlug": "toyota",
+      "name": "Toyota Sequoia",
+      "fullName": "2027 Toyota Sequoia",
+      "year": 2027,
+      "story": "🏛 <b>ИСТОРИЯ</b>\nПолноразмерный внедорожник Toyota Sequoia указан в данных без истории ранних поколений.\n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nМодель <b>2027</b> года получила обновленный дизайн экстерьера и исполнение <i>Trailhunter</i>.\n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\nАвтомобиль оснащен гибридной системой <i>i-FORCE MAX</i> с мотором <i>twin-turbo V6</i> объемом <b>3,4</b> литра мощностью <b>437 л.с.</b> Стартовая цена составляет <b>69 900</b> долларов. Машина способна буксировать до <b>9120</b> фунтов.\n\n🔮 <b>ПРОГНОЗ</b>\nПоявление новинки в дилерских центрах ожидается осенью <b>2026</b> года.",
+      "imageUrl": "https://www.netcarshow.com/Toyota-Sequoia-2027-wallpaper.jpg",
+      "pageUrl": "https://autoevo.agc-flow.online/model/ncs-toyota-2027-sequoia-trailhunter",
+      "source": "netcarshow",
+      "sourceLabel": "NetCarShow",
+      "publishedAt": "2026-12-18T05:06:59.701Z"
+    },
+    {
       "modelKey": "nissan__xterra__2030",
       "id": "cad-nissan-xterra-2030",
       "brand": "Nissan",
@@ -917,23 +932,7 @@
       "source": "caranddriver",
       "sourceLabel": "Car and Driver",
       "publishedAt": "2026-10-27T20:05:31.805Z"
-    },
-    {
-      "modelKey": "jeep__gladiator-35-inch-tire__2027",
-      "id": "rat-news-a74262119-2027-jeep-gladiator-35-inch-tire-2ad74a",
-      "brand": "Jeep",
-      "brandSlug": "jeep",
-      "name": "2027 Jeep Gladiator 35-Inch Tire Launch Edition",
-      "fullName": "2027 Jeep Gladiator 35-Inch Tire Launch Edition",
-      "year": 2027,
-      "story": "🏛 <b>ИСТОРИЯ</b>\nВ <b>2018 году</b>, когда <i>Jeep Wrangler JL</i> уже сжигал дороги в пустынях Невады, рынок пикапов диктовал правила: тяжелый арсенал, высокая цена, почти безнадежная проходимость. Глобальный кризис двигателей и рост цен на топливо в <b>$80 за баррель</b> вынужняли бренды искать баланс. Именно тогда «донор» — <i>Wrangler JL</i> — стал камнем преткновения для революции.\n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nОт <b>285 л.с.</b> в <b>2019 Jeep Gladiator</b> до <b>35-дюймовых</b> шин в <b>2027 Launch Edition</b> — путь пролег через жёсткие рамы и бездушные кроссоверы. Но главное испытание — не техника, а имидж. В <b>2021 году</b> <i>Hercules 6x6</i> от <b>Rezvani</b>, построенный на базе Gladiator, вывел пикап в сферу кибер-фантастики. Цена — <b>$220 000</b> против <b>$35 000</b> базового Gladiator. Тот же вызов решил иначе.\n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\n<b>35-дюймовые</b> шины — не просто громкость. Это ответ на <b>Hennessey VelociRaptor 6x6</b>: <b>500 л.с.</b> против <b>285 л.с.</b>, но в Gladiator ставятся на базе того же шасси, что и у <i>Wrangler JL</i>. Контраст в цене — <b>$55 000</b> против <b>$220 000</b> — показывает: сила не в деньгах, а в доступности.\n\n🔮 <b>ПРОГНОЗ</b>\nК <b>2029 году</b> заводы начнут ставить <b>автономные</b> системы управления на пикапы с <b>37-дюймовыми</b> шинами. Рынок увидит <b>15% рост</b> продаж внедророжников-пикапов, потому что доступная экстремальность станет новой нормой.",
-      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/342bd983-8ef6-46ea-9b62-a3402e65b437.jpg",
-      "pageUrl": "https://autoevo.agc-flow.online/latest/rat-news-a74262119-2027-jeep-gladiator-35-inch-tire-2ad74a",
-      "source": "roadandtrack",
-      "sourceLabel": "Road & Track",
-      "publishedAt": "2026-10-27T20:05:11.359Z",
-      "teaserSentAt": "2026-10-27T20:05:13.084Z"
     }
   ],
-  "updatedAt": "2026-12-16T23:59:08.147Z"
+  "updatedAt": "2026-12-18T05:06:59.701Z"
 }
