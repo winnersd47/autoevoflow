@@ -1,4 +1,4 @@
-// Ответ GET /api/industries — реестр отраслей с учётом того, кто спрашивает (гость / участник / владелец).
+// Ответ GET /api/industries — реестр справочников с учётом того, кто спрашивает (гость / участник / владелец).
 
 import type { Role } from '@/lib/community/types'
 import type { IndustryDef } from './registry'

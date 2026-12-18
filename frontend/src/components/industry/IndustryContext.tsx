@@ -1,7 +1,7 @@
 'use client'
 
-// Выбранная отрасль и доступ к ней — на уровне всего сайта.
-// Источник правды о том, что за отрасли и кому что открыто, — сервер (/api/industries); до его ответа зритель считается гостем.
+// Выбранный справочник и доступ к нему — на уровне всего сайта.
+// Источник правды о том, что за справочники и кому что открыто, — сервер (/api/industries); до его ответа зритель считается гостем.
 // Выбор сохраняется в браузере (localStorage) и может быть задан ссылкой: любой адрес + ?industry=electronics.
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
@@ -14,7 +14,7 @@ const STORAGE_KEY = 'autoevoflow_industry'
 interface IndustryCtx {
   industries: IndustryWithAccess[]
   active: IndustryDef
-  /** Доступ зрителя к выбранной отрасли. */
+  /** Доступ зрителя к выбранному справочнику. */
   access: IndustryAccessInfo
   viewer: IndustriesResponse['viewer']
   grants: IndustriesResponse['grants']
@@ -42,7 +42,7 @@ export function IndustryProvider({ children }: { children: React.ReactNode }) {
         setActiveId(wanted.id)
         if (fromUrl) window.localStorage.setItem(STORAGE_KEY, wanted.id)
       }
-    } catch { /* localStorage недоступен — остаёмся на отрасли по умолчанию */ }
+    } catch { /* localStorage недоступен — остаёмся на справочнике по умолчанию */ }
   }, [])
 
   const refresh = useCallback(async () => {

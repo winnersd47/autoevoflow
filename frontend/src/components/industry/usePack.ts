@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import type { PackPayload } from '@/lib/industries/pack-types'
 import { useIndustry } from './IndustryContext'
 
-/** Пакет данных отрасли с учётом доступа зрителя (сервер сам решает: полный или превью). Перезапрашивается после входа/пробного периода. */
+/** Пакет данных справочника с учётом доступа зрителя (сервер сам решает: полный или превью). Перезапрашивается после входа/пробного периода. */
 export function usePack(industryId: string) {
   const { version } = useIndustry()
   const [pack, setPack] = useState<PackPayload | null>(null)
@@ -17,7 +17,7 @@ export function usePack(industryId: string) {
     fetch(`/api/industries/${industryId}/pack`, { cache: 'no-store', credentials: 'same-origin' })
       .then(async res => {
         const data: unknown = await res.json().catch(() => ({}))
-        if (!res.ok) throw new Error((data as { error?: string })?.error || 'Не удалось загрузить данные отрасли.')
+        if (!res.ok) throw new Error((data as { error?: string })?.error || 'Не удалось загрузить данные справочника.')
         return data as PackPayload
       })
       .then(d => { if (!cancelled) { setPack(d); setError('') } })

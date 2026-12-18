@@ -53,7 +53,7 @@ export default function AccountClient() {
       <span className="section-label block mb-3">АККАУНТ</span>
       <h1 className="font-display text-3xl font-black text-text-primary mb-2">Аккаунт и подписки</h1>
       <p className="text-sm text-text-secondary max-w-2xl mb-8">
-        Один аккаунт для форума и платных отраслей. Почта не нужна — только имя и пароль.
+        Один аккаунт для форума и платных справочников. Почта не нужна — только имя и пароль.
       </p>
 
       <div className="grid lg:grid-cols-[340px_1fr] gap-6 items-start">
@@ -61,16 +61,16 @@ export default function AccountClient() {
           <AuthCard viewer={viewer} registrationOpen={registrationOpen} onChange={afterAuth} />
           {!viewer && (
             <Notice kind="info">
-              Новая отрасль открывается пробным периодом на {TRIAL_DAYS} дней — без оплаты. Для него нужен аккаунт.
+              Новый справочник открывается пробным периодом на {TRIAL_DAYS} дней — без оплаты. Для него нужен аккаунт.
             </Notice>
           )}
           <p className="text-xs text-text-muted">
-            Владелец сайта? Войдите через <Link href="/login" className="text-primary hover:underline">/login</Link> — все отрасли открыты автоматически.
+            Владелец сайта? Войдите через <Link href="/login" className="text-primary hover:underline">/login</Link> — все справочники открыты автоматически.
           </p>
         </div>
 
-        <section aria-label="Доступ к отраслям" className="space-y-3">
-          <h2 className="font-display text-sm font-bold text-text-primary">Доступ к отраслям</h2>
+        <section aria-label="Доступ к справочникам" className="space-y-3">
+          <h2 className="font-display text-sm font-bold text-text-primary">Доступ к справочникам</h2>
           {error && <Notice kind="error">{error}</Notice>}
           {industries.map(item => {
             const { def, access } = item
@@ -115,8 +115,8 @@ export default function AccountClient() {
           <div className="glass rounded-2xl border border-border p-5 mt-6">
             <h3 className="font-display text-sm font-bold text-text-primary mb-2">Как получить платный доступ</h3>
             <ul className="text-sm text-text-secondary space-y-1.5 list-disc pl-5">
-              <li>Пробный период — {TRIAL_DAYS} дней на каждую отрасль, сразу после входа, без оплаты.</li>
-              <li>Подписка на одну отрасль или на все — оплата ещё не подключена. Пока доступ выдаёт владелец проекта: напишите в канале <Link href="/community/site" className="text-primary hover:underline">«Идеи и ошибки сайта»</Link>.</li>
+              <li>Пробный период — {TRIAL_DAYS} дней на каждый справочник, сразу после входа, без оплаты.</li>
+              <li>Подписка на один справочник или на все — оплата ещё не подключена. Пока доступ выдаёт владелец проекта: напишите в канале <Link href="/community/site" className="text-primary hover:underline">«Идеи и ошибки сайта»</Link>.</li>
             </ul>
           </div>
 
@@ -126,7 +126,7 @@ export default function AccountClient() {
               <ul className="text-sm text-text-secondary space-y-1">
                 {grants.map((g, i) => (
                   <li key={`${g.industry}-${g.at}-${i}`}>
-                    {g.industry === '*' ? 'Все отрасли' : industries.find(x => x.def.id === g.industry)?.def.short ?? g.industry}
+                    {g.industry === '*' ? 'Все справочники' : industries.find(x => x.def.id === g.industry)?.def.short ?? g.industry}
                     {' — '}{GRANT_SOURCE[g.source] ?? g.source}
                     {g.until ? `, до ${new Date(g.until).toLocaleDateString('ru-RU')}` : ', бессрочно'}
                     {g.active ? '' : ' (закончился)'}

@@ -75,20 +75,20 @@ function SubscriptionTools({ data, act }: { data: AdminOverview; act: Act }) {
   const [days, setDays] = useState('')
   const n = name.trim()
   const options = [
-    { id: '*', title: 'Все отрасли' },
+    { id: '*', title: 'Все справочники' },
     ...INDUSTRIES.filter(i => i.status !== 'planned' && i.access === 'paid').map(i => ({ id: i.id, title: i.title })),
   ]
   const label = (id: string) => options.find(o => o.id === id)?.title ?? id
   const btn = 'btn-ghost !px-3 !py-1.5 text-xs'
   return (
     <section className="glass rounded-2xl border border-border p-5 space-y-4" aria-label="Подписки">
-      <h2 className="font-display text-sm font-bold text-text-primary">Подписки и доступ к отраслям</h2>
+      <h2 className="font-display text-sm font-bold text-text-primary">Подписки и доступ к справочникам</h2>
       <p className="text-xs text-text-muted">
-        Платёжного провайдера пока нет: платный доступ выдаётся здесь (или участник сам берёт пробный период). Владелец сайта видит все отрасли без выдачи.
+        Платёжного провайдера пока нет: платный доступ выдаётся здесь (или участник сам берёт пробный период). Владелец сайта видит все справочники без выдачи.
       </p>
       <div className="grid sm:grid-cols-3 gap-3">
         <input className="input-base" placeholder="Имя участника" value={name} onChange={e => setName(e.target.value)} aria-label="Имя участника для выдачи доступа" />
-        <select className="input-base" value={industry} onChange={e => setIndustry(e.target.value)} aria-label="Отрасль">
+        <select className="input-base" value={industry} onChange={e => setIndustry(e.target.value)} aria-label="Справочник">
           {options.map(o => <option key={o.id} value={o.id}>{o.title}</option>)}
         </select>
         <input className="input-base" placeholder="Срок, дней (пусто — бессрочно)" inputMode="numeric" value={days}

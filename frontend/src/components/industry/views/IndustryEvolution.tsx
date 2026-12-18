@@ -152,7 +152,7 @@ function Detail({ node, idx, onSelect, onClose }: {
   )
 }
 
-/** Раздел «Эволюция» для не-автомобильной отрасли: цепочки поколений по семействам, связи, источники. */
+/** Раздел «Эволюция» для не-автомобильного справочника: цепочки поколений по семействам, связи, источники. */
 export default function IndustryEvolution({ industry }: { industry: IndustryDef }) {
   const { pack, error, loading } = usePack(industry.id)
   const { access } = useIndustry()

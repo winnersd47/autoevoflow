@@ -178,7 +178,7 @@ function channelInfo(db: Db, ch: ChannelRec): ChannelInfo {
   }
 }
 
-/** Каналы; industry задан — только общие и принадлежащие этой отрасли (переключатель отраслей на сайте). */
+/** Каналы; industry задан — только общие и принадлежащие этому справочнику (переключатель справочников на сайте). */
 export function listChannelsSvc(industry?: string | null): ChannelInfo[] {
   const db = S.db()
   return [...db.channels]
@@ -237,7 +237,7 @@ export function listThreadsSvc(
     if (!channel) throw new HttpError(404, 'Канал не найден.')
   }
   const needle = (q.q ?? '').trim().toLowerCase().slice(0, 80)
-  // отрасль: тема видна, если её канал общий или принадлежит выбранной отрасли
+  // справочник: тема видна, если её канал общий или принадлежит выбранному справочнику
   const inIndustry = (t: ThreadRec): boolean => {
     if (!q.industry) return true
     const ch = db.channels.find(c => c.id === t.channelId)
@@ -645,7 +645,7 @@ export function adminActionSvc(viewer: Viewer | null, input: Record<string, unkn
       const kind = input.kind === 'chat' ? 'chat' : 'forum'
       const icon = ICONS.has(String(input.icon)) ? String(input.icon) : kind === 'chat' ? 'Radio' : 'MessagesSquare'
       const industry = typeof input.industry === 'string' ? input.industry : ''
-      if (industry && !getIndustry(industry)) throw new HttpError(400, 'Неизвестная отрасль.')
+      if (industry && !getIndustry(industry)) throw new HttpError(400, 'Неизвестный справочник.')
       if (S.db().channels.some(c => c.slug === slug)) throw new HttpError(409, 'Канал с таким адресом уже есть.')
       S.mutate(db => {
         const ch: ChannelRec = {
@@ -657,7 +657,7 @@ export function adminActionSvc(viewer: Viewer | null, input: Record<string, unkn
       })
       return { ok: true }
     }
-    // Подписки: выдача и отзыв доступа к отрасли ('*' — ко всем). Пока платёжного провайдера нет — это единственный
+    // Подписки: выдача и отзыв доступа к справочнику ('*' — ко всем). Пока платёжного провайдера нет — это единственный
     // способ дать платный доступ, кроме самообслуживаемого пробного периода.
     case 'grantAccess': {
       assertAdmin(v)

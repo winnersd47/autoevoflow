@@ -29,7 +29,7 @@ export interface UserRec {
   banned: { reason: string; until: string | null; at: string; by: string } | null
   lastBodyHash: string | null
   lastBodyAt: number
-  /** Подписка: гранты на доступ к отраслям (lib/industries/access.ts). У записей, созданных до подписок, поля нет. */
+  /** Подписка: гранты на доступ к справочникам (lib/industries/access.ts). У записей, созданных до подписок, поля нет. */
   access?: AccessGrant[]
 }
 
@@ -44,7 +44,7 @@ export interface ChannelRec {
   order: number
   streamThreadId: number | null
   createdAt: string
-  /** Отрасль канала (id из lib/industries/registry.ts). Нет поля — канал общий для всех отраслей. */
+  /** Справочник канала (id из lib/industries/registry.ts). Нет поля — канал общий для всех справочников. */
   industry?: string
 }
 
@@ -109,7 +109,7 @@ export interface Db {
 const DATA_DIR = process.env.COMMUNITY_DATA_DIR || path.join(process.cwd(), '.data')
 const FILE = path.join(DATA_DIR, 'community.json')
 
-// industry не задан — канал общий для всех отраслей и виден при любом выбранном переключателе.
+// industry не задан — канал общий для всех справочников и виден при любом выбранном переключателе.
 const SEED_CHANNELS: { slug: string; title: string; icon: string; kind: ChannelKind; description: string; industry?: string }[] = [
   { slug: 'general', title: 'Общие разговоры', icon: 'MessagesSquare', kind: 'forum',
     description: 'Всё, что не вошло в другие темы: истории, находки, вопросы к сообществу.' },
@@ -129,7 +129,7 @@ const SEED_CHANNELS: { slug: string; title: string; icon: string; kind: ChannelK
     description: 'Нашли неточность в графе или хотите новую функцию? Пишите сюда.' },
   { slug: 'chat', title: 'Живой чат', icon: 'Radio', kind: 'chat',
     description: 'Быстрый разговор в реальном времени. Хранятся только последние сообщения.' },
-  // Каналы отраслей: видны только когда в переключателе выбрана эта отрасль (industry — id из lib/industries/registry.ts).
+  // Каналы справочников: видны только когда в переключателе выбран этот справочник (industry — id из lib/industries/registry.ts).
   { slug: 'el-evolution', title: 'Родословная электроники', icon: 'GitBranch', kind: 'forum', industry: 'electronics',
     description: 'Поколения iPhone, Galaxy, Pixel, MacBook, GeForce и Radeon — что от чего произошло.' },
   { slug: 'el-gpu', title: 'Видеокарты', icon: 'Cpu', kind: 'forum', industry: 'electronics',
@@ -152,7 +152,7 @@ export function makeStream(db: Db, ch: ChannelRec): number {
   return id
 }
 
-// Идемпотентно: добавляет недостающие стартовые каналы и проставляет отрасль тем, у кого её ещё нет.
+// Идемпотентно: добавляет недостающие стартовые каналы и проставляет справочник тем, у кого его ещё нет.
 // Вызывается и при создании базы, и при загрузке существующей (так новые каналы появляются у уже работающего форума).
 // Возвращает true, если что-то изменилось (тогда файл нужно записать).
 export function ensureSeedChannels(db: Db): boolean {

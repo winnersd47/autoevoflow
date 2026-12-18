@@ -63,7 +63,7 @@ export function Paywall({ industry, access, hidden }: { industry: IndustryDef; a
 
           {viewer && !trial.available && (
             <Notice kind="info" className="mt-4">
-              Пробный период по этой отрасли уже использован{trial.usedAt ? ` (${new Date(trial.usedAt).toLocaleDateString('ru-RU')})` : ''}.
+              Пробный период по этому справочнику уже использован{trial.usedAt ? ` (${new Date(trial.usedAt).toLocaleDateString('ru-RU')})` : ''}.
               Оформление подписки появится позже; пока доступ выдаёт владелец проекта — напишите в канале{' '}
               <Link href="/community/site" className="underline">«Идеи и ошибки сайта»</Link>.
             </Notice>

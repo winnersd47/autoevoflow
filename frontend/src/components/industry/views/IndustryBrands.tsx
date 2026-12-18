@@ -10,7 +10,7 @@ import { usePack } from '../usePack'
 import { Paywall } from '../Paywall'
 import { ViewHeader } from './shared'
 
-/** Раздел «Производители» для не-автомобильной отрасли: компании, их линейки и число поколений. */
+/** Раздел «Производители» для не-автомобильного справочника: компании, их линейки и число поколений. */
 export default function IndustryBrands({ industry }: { industry: IndustryDef }) {
   const { pack, error, loading } = usePack(industry.id)
   const { access } = useIndustry()
@@ -21,7 +21,7 @@ export default function IndustryBrands({ industry }: { industry: IndustryDef }) 
         industry={industry}
         kicker={`ПРОИЗВОДИТЕЛИ · ${industry.short.toUpperCase()}`}
         title="Кто выпускает и какие у них линейки"
-        text="Компании отрасли, их семейства изделий и число поколений. Откройте родословную компании, чтобы увидеть, что от чего произошло."
+        text="Компании этого справочника, их семейства изделий и число поколений. Откройте родословную компании, чтобы увидеть, что от чего произошло."
       />
       {error && <Notice kind="error" className="mb-4">{error}</Notice>}
       {loading && !pack && <div className="flex justify-center py-16"><Spinner /></div>}

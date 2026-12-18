@@ -1,4 +1,4 @@
-// Подписки на отрасли: кто к чему имеет доступ, пробный период, выдача и отзыв доступа администратором.
+// Подписки на справочники: кто к чему имеет доступ, пробный период, выдача и отзыв доступа администратором.
 // Платёжного провайдера пока нет: доступ появляется тремя путями — пробный период (самообслуживание),
 // выдача администратором и (позже) оплата. Все пути сводятся к записи AccessGrant у участника.
 
@@ -25,18 +25,18 @@ export function industriesSvc(v: Viewer | null): IndustriesResponse {
   }
 }
 
-/** Пробный период: один на отрасль, TRIAL_DAYS дней, без оплаты. */
+/** Пробный период: один на справочник, TRIAL_DAYS дней, без оплаты. */
 export function startTrialSvc(viewer: Viewer | null, industryId: string): { until: string } {
   if (!viewer) throw new HttpError(401, 'Войдите или зарегистрируйтесь, чтобы начать пробный период.')
-  if (!viewer.user) throw new HttpError(400, 'Владельцу пробный период не нужен: у него доступ ко всем отраслям.')
+  if (!viewer.user) throw new HttpError(400, 'Владельцу пробный период не нужен: у него доступ ко всем справочникам.')
   const ind = getIndustry(industryId)
-  if (!ind) throw new HttpError(404, 'Отрасль не найдена.')
-  if (ind.status === 'planned') throw new HttpError(400, 'Эта отрасль ещё не подключена.')
-  if (ind.access !== 'paid') throw new HttpError(400, 'Эта отрасль открыта всем — пробный период не нужен.')
+  if (!ind) throw new HttpError(404, 'Справочник не найден.')
+  if (ind.status === 'planned') throw new HttpError(400, 'Этот справочник ещё не подключён.')
+  if (ind.access !== 'paid') throw new HttpError(400, 'Этот справочник открыт всем — пробный период не нужен.')
   if (TRIAL_DAYS <= 0) throw new HttpError(400, 'Пробный период отключён.')
   const info = accessInfo(viewer, ind)
-  if (info.allowed) throw new HttpError(409, 'У вас уже есть доступ к этой отрасли.')
-  if (!info.trial.available) throw new HttpError(409, 'Пробный период для этой отрасли уже использован.')
+  if (info.allowed) throw new HttpError(409, 'У вас уже есть доступ к этому справочнику.')
+  if (!info.trial.available) throw new HttpError(409, 'Пробный период для этого справочника уже использован.')
   limit(`trial:${viewer.id}`, 5, 3_600_000, 'Слишком часто.')
   const userId = viewer.user.id
   const until = new Date(Date.now() + TRIAL_DAYS * 86_400_000).toISOString()
@@ -48,9 +48,9 @@ export function startTrialSvc(viewer: Viewer | null, industryId: string): { unti
   return { until }
 }
 
-/** Выдача доступа администратором: industry — id отрасли или '*' (все); days — срок (null — бессрочно). */
+/** Выдача доступа администратором: industry — id справочника или '*' (все); days — срок (null — бессрочно). */
 export function grantAccess(userId: string, industry: string, days: number | null): void {
-  if (industry !== '*' && !getIndustry(industry)) throw new HttpError(404, 'Отрасль не найдена.')
+  if (industry !== '*' && !getIndustry(industry)) throw new HttpError(404, 'Справочник не найден.')
   const until = days === null ? null : new Date(Date.now() + days * 86_400_000).toISOString()
   S.mutate(db => {
     const u = db.users[userId]
@@ -65,7 +65,7 @@ export function grantAccess(userId: string, industry: string, days: number | nul
   })
 }
 
-/** Отзыв: действующие гранты на отрасль заканчиваются сейчас (записи остаются — по ним видно, что пробный период использован). */
+/** Отзыв: действующие гранты на справочник заканчиваются сейчас (записи остаются — по ним видно, что пробный период использован). */
 export function revokeAccess(userId: string, industry: string): number {
   return S.mutate(db => {
     const u = db.users[userId]
@@ -74,7 +74,7 @@ export function revokeAccess(userId: string, industry: string): number {
     for (const g of u.access ?? []) {
       if (g.industry === industry && grantActive(g)) { g.until = iso(); n += 1 }
     }
-    if (n === 0) throw new HttpError(404, 'Нет действующего доступа к этой отрасли.')
+    if (n === 0) throw new HttpError(404, 'Нет действующего доступа к этому справочнику.')
     return n
   })
 }

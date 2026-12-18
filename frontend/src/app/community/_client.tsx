@@ -16,7 +16,7 @@ export default function CommunityHome() {
   const [error, setError] = useState('')
   const { active } = useIndustry()
 
-  // Каналы и свежие темы — общие плюс принадлежащие выбранной отрасли (переключатель в шапке)
+  // Каналы и свежие темы — общие плюс принадлежащие выбранному справочнику (переключатель в шапке)
   useEffect(() => {
     const q = `industry=${encodeURIComponent(active.id)}`
     setChannels(null)
@@ -35,12 +35,12 @@ export default function CommunityHome() {
       <div className="mb-8">
         <span className="section-label block mb-3">СООБЩЕСТВО</span>
         <h1 className="font-display text-3xl font-black text-text-primary mb-2">
-          Обсуждаем <span className="text-primary">{active.id === 'auto' ? 'автомобили' : `отрасль «${active.short}»`}</span>
+          Обсуждаем <span className="text-primary">{active.id === 'auto' ? 'автомобили' : `справочник «${active.short}»`}</span>
         </h1>
         <p className="text-text-secondary text-sm max-w-2xl">
           {active.id === 'auto'
             ? 'Форумы по темам и живой чат. Поколения и родство моделей, новинки, классика, электромобили, рынок — спрашивайте, спорьте, поправляйте граф эволюции.'
-            : `Форумы по темам и живой чат отрасли «${active.title}». ${active.lineage} Спрашивайте, спорьте, поправляйте родословную — отрасль выбирается переключателем в шапке сайта.`}
+            : `Форумы по темам и живой чат справочника «${active.title}». ${active.lineage} Спрашивайте, спорьте, поправляйте родословную — справочник выбирается переключателем в шапке сайта.`}
         </p>
       </div>
 

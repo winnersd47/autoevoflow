@@ -12,7 +12,7 @@ const SECTION_HREF: Record<SectionKey, string> = {
   compare: '/compare', reels: '/reels', ask: '/ask', community: '/community',
 }
 
-/** Раздел ещё не подключён для выбранной отрасли: честно говорим об этом и показываем, что уже работает. */
+/** Раздел ещё не подключён для выбранного справочника: честно говорим об этом и показываем, что уже работает. */
 export default function ComingSoon({ section, industry }: { section: SectionKey; industry: IndustryDef }) {
   const { setActive } = useIndustry()
   const Icon = industryIcon(industry.icon)
@@ -24,10 +24,10 @@ export default function ComingSoon({ section, industry }: { section: SectionKey;
       </div>
       <span className="section-label block mb-3">ПОДКЛЮЧАЕТСЯ</span>
       <h1 className="font-display text-2xl font-black text-text-primary mb-3">
-        Раздел «{SECTION_TITLES[section]}» для отрасли «{industry.short}» пока недоступен
+        Раздел «{SECTION_TITLES[section]}» для справочника «{industry.short}» пока недоступен
       </h1>
       <p className="text-sm text-text-secondary mb-6">
-        Сейчас для этой отрасли работают: {industry.sections.map(s => SECTION_TITLES[s]).join(', ') || 'ничего'}.
+        Сейчас для этого справочника работают: {industry.sections.map(s => SECTION_TITLES[s]).join(', ') || 'ничего'}.
         Остальные разделы подключаются по мере того, как появляются данные и проверенные источники.
       </p>
       <div className="flex flex-wrap justify-center gap-3 mb-8">

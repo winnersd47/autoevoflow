@@ -5,6 +5,6 @@ import { industriesSvc } from '@/lib/community/entitlements'
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
-// GET — реестр отраслей с учётом того, кто спрашивает: доступна ли отрасль, по какой причине, до какого срока, есть ли пробный период.
+// GET — реестр справочников с учётом того, кто спрашивает: доступен ли справочник, по какой причине, до какого срока, есть ли пробный период.
 // Зависит от пользователя → НЕ кэшируется на CDN.
 export const GET = handle(async () => ok(industriesSvc(await resolveViewer())))

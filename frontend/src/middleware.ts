@@ -16,6 +16,7 @@ const PUBLIC_PATHS = [
   '/model',
   '/community',
   '/industries',
+  '/directories',
   '/account',
   '/auth/google',
   '/auth/github',

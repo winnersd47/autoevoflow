@@ -1,4 +1,4 @@
-// Серверная выдача пакета отрасли с проверкой доступа.
+// Серверная выдача пакета справочника с проверкой доступа.
 // Файлы пакетов лежат в src/data/industries/ (НЕ в public/): иначе платный контент можно было бы скачать прямой ссылкой.
 // Нужен доступ к диску сервера (VPS / next start); на serverless-хостинге файлы вне public могут не попасть в сборку.
 
@@ -43,10 +43,10 @@ function loadPack(id: string): RawPack | null {
 
 export function packSvc(viewer: Viewer | null, industryId: string): PackPayload {
   const def = getIndustry(industryId)
-  if (!def) throw new HttpError(404, 'Отрасль не найдена.')
-  if (def.status === 'planned') throw new HttpError(404, 'Отрасль ещё не подключена.')
+  if (!def) throw new HttpError(404, 'Справочник не найден.')
+  if (def.status === 'planned') throw new HttpError(404, 'Справочник ещё не подключён.')
   const pack = loadPack(def.id)
-  if (!pack) throw new HttpError(404, 'Пакет данных этой отрасли не найден.')
+  if (!pack) throw new HttpError(404, 'Пакет данных этого справочника не найден.')
 
   const families = pack.families.map(f => ({ ...f, nodeCount: pack.nodes.filter(n => n.family === f.id).length }))
   const base = {

@@ -10,7 +10,7 @@ import { usePack } from '../usePack'
 import { Paywall } from '../Paywall'
 import { ViewHeader, usePackIndex } from './shared'
 
-/** Раздел «Новинки»: пока автоматической ленты новостей для отрасли нет — показываем последние поколения из родословной. */
+/** Раздел «Новинки»: пока автоматической ленты новостей для справочника нет — показываем последние поколения из родословной. */
 export default function IndustryLatest({ industry }: { industry: IndustryDef }) {
   const { pack, error, loading } = usePack(industry.id)
   const { access } = useIndustry()
@@ -28,10 +28,10 @@ export default function IndustryLatest({ industry }: { industry: IndustryDef }) 
         industry={industry}
         kicker={`НОВИНКИ · ${industry.short.toUpperCase()}`}
         title="Последние поколения"
-        text="Самые свежие поколения линеек из родословной отрасли."
+        text="Самые свежие поколения линеек из родословной справочника."
       />
       <Notice kind="info" className="mb-6">
-        Автоматическая лента новостей по этой отрасли подключается: источники и проверка фактов настраиваются так же, как для автомобилей.
+        Автоматическая лента новостей по этому справочнику подключается: источники и проверка фактов настраиваются так же, как для автомобилей.
         Пока здесь — последние поколения из родословной с пометкой, сверен ли год выхода с источником.
       </Notice>
 

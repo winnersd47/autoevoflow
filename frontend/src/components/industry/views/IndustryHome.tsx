@@ -18,19 +18,19 @@ const STEPS = [
   ['Сообщество', 'читатели поправляют граф'],
 ] as const
 
-/** Главная страница выбранной не-автомобильной отрасли. */
+/** Главная страница выбранного не-автомобильного справочника. */
 export default function IndustryHome({ industry }: { industry: IndustryDef }) {
   const { pack, error, loading } = usePack(industry.id)
   const { access } = useIndustry()
 
   return (
     <div className="max-w-6xl mx-auto px-4 md:px-6 py-10">
-      <ViewHeader industry={industry} kicker={`ОТРАСЛЬ · ${industry.short.toUpperCase()}`} title={industry.title} text={industry.tagline}>
+      <ViewHeader industry={industry} kicker={`СПРАВОЧНИК · ${industry.short.toUpperCase()}`} title={industry.title} text={industry.tagline}>
         <div className="flex flex-wrap gap-3 mt-5">
           <Link href="/evolution" className="btn-primary">Родословная <ArrowRight className="w-4 h-4" /></Link>
           <Link href="/brands" className="btn-secondary">Производители</Link>
           <Link href="/community" className="btn-ghost">Сообщество</Link>
-          <Link href="/industries" className="btn-ghost">Все отрасли</Link>
+          <Link href="/directories" className="btn-ghost">Все справочники</Link>
         </div>
       </ViewHeader>
 
@@ -49,8 +49,8 @@ export default function IndustryHome({ industry }: { industry: IndustryDef }) {
         </>
       )}
 
-      <section className="glass rounded-2xl border border-border p-5 mb-6" aria-label="Почему эта отрасль">
-        <h2 className="font-display text-sm font-bold text-text-primary mb-2">Почему эта отрасль</h2>
+      <section className="glass rounded-2xl border border-border p-5 mb-6" aria-label="Почему этот справочник">
+        <h2 className="font-display text-sm font-bold text-text-primary mb-2">Почему этот справочник</h2>
         <p className="text-sm text-text-secondary">{industry.why}</p>
         {industry.trend && (
           <>
@@ -69,7 +69,7 @@ export default function IndustryHome({ industry }: { industry: IndustryDef }) {
       </section>
 
       <section aria-label="Как это работает">
-        <h2 className="font-display text-sm font-bold text-text-primary mb-3">Как это работает: автоматическая эволюция отрасли</h2>
+        <h2 className="font-display text-sm font-bold text-text-primary mb-3">Как это работает: справочник обновляется автоматически</h2>
         <ol className="grid sm:grid-cols-5 gap-3">
           {STEPS.map(([title, text], i) => (
             <li key={title} className="glass rounded-xl border border-border p-4">

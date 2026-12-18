@@ -10,7 +10,7 @@ import { industryIcon } from './icons'
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })
 
-/** Подпись состояния отрасли для списка: что с доступом именно у этого зрителя. */
+/** Подпись состояния справочника для списка: что с доступом именно у этого зрителя. */
 export function chipFor({ def, access }: IndustryWithAccess): { text: string; cls: string; lock: boolean } {
   if (access.reason === 'soon') return { text: 'Скоро', cls: 'text-text-muted', lock: false }
   if (!access.allowed) return { text: 'Подписка', cls: 'text-warning', lock: true }
@@ -20,11 +20,11 @@ export function chipFor({ def, access }: IndustryWithAccess): { text: string; cl
   return { text: def.status === 'pilot' ? 'Пилот' : '', cls: 'text-text-muted', lock: false }
 }
 
-/** Список отраслей: выбор переключает весь сайт. Используется и в выпадающем меню, и в мобильном меню. */
+/** Список справочников: выбор переключает весь сайт. Используется и в выпадающем меню, и в мобильном меню. */
 export function IndustryOptions({ onPick }: { onPick?: () => void }) {
   const { industries, active, setActive } = useIndustry()
   return (
-    <ul role="listbox" aria-label="Отрасль" className="py-1">
+    <ul role="listbox" aria-label="Справочник" className="py-1">
       {industries.map(item => {
         const { def, access } = item
         const Icon = industryIcon(def.icon)
@@ -61,7 +61,7 @@ export function IndustryOptions({ onPick }: { onPick?: () => void }) {
   )
 }
 
-/** Переключатель отраслей в шапке сайта. */
+/** Переключатель справочников в шапке сайта. */
 export function IndustrySwitcher() {
   const { active } = useIndustry()
   const [open, setOpen] = useState(false)
@@ -83,8 +83,8 @@ export function IndustrySwitcher() {
         onClick={() => setOpen(o => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`Отрасль: ${active.title}`}
-        title="Выбрать отрасль"
+        aria-label={`Справочник: ${active.title}`}
+        title="Выбрать справочник"
         className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-200"
       >
         <Icon className="w-4 h-4" style={{ color: active.accent }} />
@@ -102,14 +102,14 @@ export function IndustrySwitcher() {
             className="absolute right-0 top-full mt-2 w-[22rem] max-w-[92vw] rounded-2xl overflow-hidden border border-white/10 z-50"
             style={{ background: 'rgba(10,10,20,0.97)', backdropFilter: 'blur(20px)', boxShadow: '0 16px 40px rgba(0,0,0,0.6)' }}
           >
-            <div className="px-3.5 pt-3 pb-1 text-2xs font-semibold uppercase tracking-[0.2em] text-white/35">Отрасль — меняет весь сайт</div>
+            <div className="px-3.5 pt-3 pb-1 text-2xs font-semibold uppercase tracking-[0.2em] text-white/35">Справочник — меняет весь сайт</div>
             <IndustryOptions onPick={() => setOpen(false)} />
             <Link
-              href="/industries"
+              href="/directories"
               onClick={() => setOpen(false)}
               className="block px-3.5 py-3 border-t border-white/8 text-xs text-white/50 hover:text-primary transition-colors"
             >
-              Все отрасли, философия проекта и подписки →
+              Все справочники, философия проекта и подписки →
             </Link>
           </motion.div>
         )}

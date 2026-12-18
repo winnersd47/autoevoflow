@@ -10,7 +10,7 @@ import { usePack } from '../usePack'
 import { Paywall } from '../Paywall'
 import { ViewHeader, usePackIndex } from './shared'
 
-/** Раздел «Поиск» для не-автомобильной отрасли: поиск по названию, компании, платформе и году. */
+/** Раздел «Поиск» для не-автомобильного справочника: поиск по названию, компании, платформе и году. */
 export default function IndustrySearch({ industry }: { industry: IndustryDef }) {
   const { pack, error, loading } = usePack(industry.id)
   const { access } = useIndustry()
@@ -50,7 +50,7 @@ export default function IndustrySearch({ industry }: { industry: IndustryDef }) 
               value={q}
               onChange={e => setQ(e.target.value)}
               placeholder="Что ищем?"
-              aria-label="Поиск по родословной отрасли"
+              aria-label="Поиск по родословной справочника"
               autoFocus
             />
           </div>

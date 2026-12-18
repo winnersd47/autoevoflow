@@ -46,7 +46,7 @@ export interface ChannelInfo {
   lastActivityAt: string | null
   /** Для чата: id скрытой темы-потока, в которой лежат сообщения. */
   streamThreadId: number | null
-  /** Отрасль канала (id из реестра отраслей); null — общий канал, виден при любой выбранной отрасли. */
+  /** Справочник канала (id из реестра справочников); null — общий канал, виден при любом выбранном справочнике. */
   industry: string | null
 }
 
@@ -124,6 +124,6 @@ export interface AdminOverview {
   banned: { name: string; reason: string; until: string | null }[]
   reports: ReportInfo[]
   channels: ChannelInfo[]
-  /** Участники с действующим доступом к платным отраслям. */
+  /** Участники с действующим доступом к платным справочникам. */
   subscribers: { name: string; grants: AccessGrant[] }[]
 }

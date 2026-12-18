@@ -1,16 +1,6 @@
-import type { Metadata } from 'next'
-import { Suspense } from 'react'
-import IndustriesClient from './_client'
+import { redirect } from 'next/navigation'
 
-export const metadata: Metadata = {
-  title: 'Отрасли — AutoEvoFlow',
-  description: 'Автоматическая эволюция отраслей промышленности: родословная изделий, проверенные факты, новости и сообщество.',
-}
-
+// Старый адрес: раздел переименован из «Отрасли» в «Справочники» (теперь /directories).
 export default function Page() {
-  return (
-    <Suspense fallback={null}>
-      <IndustriesClient />
-    </Suspense>
-  )
+  redirect('/directories')
 }

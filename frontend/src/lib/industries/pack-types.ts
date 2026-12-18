@@ -1,4 +1,4 @@
-// Типы «пакета отрасли» (результат scripts/build-industry-pack.js) и его ответа API /api/industries/[id]/pack.
+// Типы «пакета справочника» (результат scripts/build-industry-pack.js) и его ответа API /api/industries/[id]/pack.
 
 export interface PackCategory { id: string; title: string }
 export interface PackCompany { id: string; name: string; country: string; color: string }

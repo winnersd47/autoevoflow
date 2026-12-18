@@ -239,9 +239,9 @@ function MobileDrawer({
               </button>
             </div>
 
-            {/* Отрасль */}
+            {/* Справочник */}
             <div className="px-3 pt-4">
-              <div className="px-1 pb-1.5 text-2xs font-semibold uppercase tracking-[0.2em] text-white/35">Отрасль</div>
+              <div className="px-1 pb-1.5 text-2xs font-semibold uppercase tracking-[0.2em] text-white/35">Справочник</div>
               <div className="rounded-xl border border-white/10 overflow-hidden">
                 <IndustryOptions onPick={onClose} />
               </div>
@@ -371,7 +371,7 @@ export function Navigation() {
               <span className="px-1 py-0.5 rounded bg-white/8 text-white/25 text-[9px] border border-white/10">⌘K</span>
             </Link>
 
-            {/* Отрасль: переключает контент всего сайта */}
+            {/* Справочник: переключает контент всего сайта */}
             <IndustrySwitcher />
 
             {/* Language switcher */}
