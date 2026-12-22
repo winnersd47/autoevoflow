@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "modelKey": "honda__cr-v-hybrid__2027",
+      "id": "tn-3929-man-buys-new-2027-honda-cr-v-hybrid-and-pays-aea567",
+      "brand": "Honda",
+      "brandSlug": "honda",
+      "name": "2027 Honda CR-V Hybrid",
+      "fullName": "2027 Honda CR-V Hybrid",
+      "year": 2027,
+      "story": "🏛 <b>ИСТОРИЯ</b>\n<b>2022</b> — шестое поколение <i>CR‑V RN1</i> вышло перед <b>2027</b> гибридом.  \n\n🧬 <b>ЭВОЛЮЦИЯ</b>\n<b>2027</b> — появился <i>CR‑V Hybrid</i> как <i>coupe</i>, заменив <i>RN1</i>‑suv.  \n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\nПокупатель заплатил <b>$1 250</b> за <b>10‑летний</b> контракт «Platinum» от <i>Safeguard Products International LLC</i>, который не является официальной гарантией Honda; официальная гарантия — <b>3 года/36 000 миль</b>.  \n\n🔮 <b>ПРОГНОЗ</b>\nВероятно, Honda объявит новые условия официальных расширенных гарантий.",
+      "imageUrl": "https://www.torquenews.com/sites/default/files/images/a-glossy-red-honda-cr-v-parked-on-a-sunny-concrete-driveway.-photo-by-torque-news-ai-assistant-and-torque-news-enhancements..jpg",
+      "pageUrl": "https://autoevo.agc-flow.online/model/ncs-honda-2027-honda-cr-v-hybrid",
+      "source": "torquenews",
+      "sourceLabel": "Torque News",
+      "publishedAt": "2026-12-22T00:26:20.800Z",
+      "teaserSentAt": "2026-12-22T00:26:22.623Z"
+    },
+    {
       "modelKey": "toyota__sequoia__2027",
       "id": "ncs-toyota-2027-sequoia",
       "brand": "Toyota",
@@ -917,22 +933,7 @@
       "source": "caranddriver",
       "sourceLabel": "Car and Driver",
       "publishedAt": "2026-10-27T23:04:31.632Z"
-    },
-    {
-      "modelKey": "kia__ev6__2027",
-      "id": "cad-kia-ev6-2027",
-      "brand": "Kia",
-      "brandSlug": "kia",
-      "name": "2027 Kia EV6",
-      "fullName": "2027 Kia EV6",
-      "year": 2027,
-      "story": "🏛 <b>ИСТОРИЯ</b>\nВ <b>1993</b> году Kia выпустила <i>Sportage I</i>, а к <b>2004</b> уже предложила шесть моделей одновременно — от <i>Rio II</i> до <i>Carnival</i>. За <b>31</b> лет бренд прошёл путь от нишевого производителя до глобального игрока электромобилей.\n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nОт <b>120</b> л.с. в <i>Sportage I</i> (1993) до <b>325</b> л.с. в <i>Sportage II</i> (2004) — каждое поколение прибавляло в среднем <b>68</b> лошадиных сил. <i>E6</i> (2022) вывела мощность на <b>520</b> л.с., а к <b>2027</b> Kia обещает достичь <b>600</b> л.с. в новой версии EV6.\n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\nС <b>510</b> л.с. и <b>77,4</b> кВт·ч батареи EV6 обгоняет Tesla Model Y Long Range (<b>394</b> л.с.) на разгрузке, сохранив <b>100</b> км пробега больше при полной зарядке.\n\n🔮 <b>ПРОГНОЗ</b>\nК <b>2028</b> Kia запустит <i>통합차체</i>-платформу с <b>800</b> Вт батареями, а к <b>2030</b> EV6 станет первой моделью с <b>1000</b> л.с. и <b>5</b>-минутной зарядкой.",
-      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/2025-kia-ev6-pr-120-673f77bb93f5f.jpg",
-      "pageUrl": "https://autoevo.agc-flow.online/latest/cad-kia-ev6-2027",
-      "source": "caranddriver",
-      "sourceLabel": "Car and Driver",
-      "publishedAt": "2026-10-27T20:05:31.805Z"
     }
   ],
-  "updatedAt": "2026-12-18T05:06:59.701Z"
+  "updatedAt": "2026-12-22T00:26:20.800Z"
 }
