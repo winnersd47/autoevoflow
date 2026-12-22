@@ -1,6 +1,21 @@
 {
   "stories": [
     {
+      "modelKey": "bmw__x7__2028",
+      "id": "cad-bmw-x7-2028",
+      "brand": "BMW",
+      "brandSlug": "bmw",
+      "name": "2028 BMW X7",
+      "fullName": "2028 BMW X7",
+      "year": 2028,
+      "story": "🏛 <b>ИСТОРИЯ</b>\nКроссовер <i>BMW X7</i> поколения <i>G07</i> появился в <b>2018</b> году для <b>2019</b> модельного года.\n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nГенерация <i>G67</i> построена на обновленной платформе <i>CLAR</i>. Автомобиль получил цельную дверь багажника вместо прежней раздельной.\n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\nДля модели <b>2028</b> года подтверждены раздельные фары, двигатель <i>4.4L V8 M60</i> и электрическая модификация <i>iX7</i>. Архитектура передней панели выполнена в стиле нового <i>X5</i>.\n\n🔮 <b>ПРОГНОЗ</b>\nВыход автомобиля ожидается в конце <b>2027</b> года. Комплектации и цены компания <i>BMW</i> пока не раскрыла.",
+      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/0cb125ec-a259-4878-bbdf-1c9937790645.jpg",
+      "pageUrl": "https://autoevo.agc-flow.online/model/bmw-x7-g07",
+      "source": "caranddriver",
+      "sourceLabel": "Car and Driver",
+      "publishedAt": "2026-12-22T22:58:59.953Z"
+    },
+    {
       "modelKey": "honda__cr-v-hybrid__2027",
       "id": "tn-3929-man-buys-new-2027-honda-cr-v-hybrid-and-pays-aea567",
       "brand": "Honda",
@@ -918,22 +933,7 @@
       "source": "caranddriver",
       "sourceLabel": "Car and Driver",
       "publishedAt": "2026-10-27T23:04:52.612Z"
-    },
-    {
-      "modelKey": "jeep__gladiator__2027",
-      "id": "cad-news-a74260083-2027-jeep-gladiator-updates-pricing",
-      "brand": "Jeep",
-      "brandSlug": "jeep",
-      "name": "2027 Jeep Gladiator",
-      "fullName": "2027 Jeep Gladiator",
-      "year": 2027,
-      "story": "Jeep Gladiator вышел на рынок в <b>2019</b> году с <b>285</b> л.с., когда пикапы уже давно стали символом цифровой эпохи — но именно он вернулся к дикой природе, где <i>Rezvani Hercules 6x6</i> (2021) стал неожиданным кросс-брендовым потомком, доказав, что экстремальный дизайн теперь покупают не только в городе.\n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nОт <b>285</b> л.с. Gladiator шёл путь к новой платформе — он унаследовал шасси от <i>Jeep Wrangler JL</i> (2018), что дало необычную гибкость рамы. Но цены росли: база исчезла, и стоимость стартовала выше на <b>$4000</b>.\n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\nВ то время как <i>Toyota Tacoma TRD Pro</i> держит <b>278</b> л.с. и цену около <b>$38000</b>, Gladiator предлагает <b>285</b> л.с. за <b>$42000</b> — но с полной просторечностью и открытой кабиной.\n\n🔮 <b>ПРОГНОЗ</b>\nК <b>2028</b> году ожидается гибридный вариант на базе той же платформы, а кросс-брендинг с Rezvani может вывести линейку за <b>$50000</b>.",
-      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/1ce9b4db-9904-497c-8408-b9520d7dd00b.jpg",
-      "pageUrl": "https://autoevo.agc-flow.online/latest/cad-news-a74260083-2027-jeep-gladiator-updates-pricing",
-      "source": "caranddriver",
-      "sourceLabel": "Car and Driver",
-      "publishedAt": "2026-10-27T23:04:31.632Z"
     }
   ],
-  "updatedAt": "2026-12-22T00:26:20.800Z"
+  "updatedAt": "2026-12-22T22:58:59.953Z"
 }

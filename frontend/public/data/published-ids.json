@@ -589,7 +589,8 @@
     "ncs-toyota-2027-tundra",
     "cad-nissan-xterra-2030",
     "ncs-toyota-2027-sequoia",
-    "tn-3929-man-buys-new-2027-honda-cr-v-hybrid-and-pays-aea567"
+    "tn-3929-man-buys-new-2027-honda-cr-v-hybrid-and-pays-aea567",
+    "cad-bmw-x7-2028"
   ],
   "keys": [
     "mercedes__amg-gt53:-536-hp__2027",
@@ -953,7 +954,8 @@
     "mercedes__mercedes-amg-c53-electric__2028",
     "lucid__cosmos__2028",
     "nissan__xterra__2030",
-    "honda__cr-v-hybrid__2027"
+    "honda__cr-v-hybrid__2027",
+    "bmw__x7__2028"
   ],
   "records": {
     "lexus__gs300__1994": {
@@ -4022,8 +4024,17 @@
         "tn-3929-man-buys-new-2027-honda-cr-v-hybrid-and-pays-aea567"
       ],
       "updatedAt": "2026-12-22T00:26:22.623Z"
+    },
+    "bmw__x7__2028": {
+      "messageId": 374,
+      "hasPhoto": false,
+      "channelId": "-1004476377905",
+      "ids": [
+        "cad-bmw-x7-2028"
+      ],
+      "updatedAt": "2026-12-22T22:58:59.955Z"
     }
   },
-  "updatedAt": "2026-12-22T00:26:22.624Z",
-  "total": 590
+  "updatedAt": "2026-12-22T22:58:59.955Z",
+  "total": 591
 }
