@@ -590,7 +590,8 @@
     "cad-nissan-xterra-2030",
     "ncs-toyota-2027-sequoia",
     "tn-3929-man-buys-new-2027-honda-cr-v-hybrid-and-pays-aea567",
-    "cad-bmw-x7-2028"
+    "cad-bmw-x7-2028",
+    "jlp-2351835-2027-mercedes-amg-gt55-4-door-coupe-cota-d5c4c0"
   ],
   "keys": [
     "mercedes__amg-gt53:-536-hp__2027",
@@ -955,7 +956,8 @@
     "lucid__cosmos__2028",
     "nissan__xterra__2030",
     "honda__cr-v-hybrid__2027",
-    "bmw__x7__2028"
+    "bmw__x7__2028",
+    "mercedes__mercedes-amg-gt55-4-door__2027"
   ],
   "records": {
     "lexus__gs300__1994": {
@@ -4033,8 +4035,17 @@
         "cad-bmw-x7-2028"
       ],
       "updatedAt": "2026-12-22T22:58:59.955Z"
+    },
+    "mercedes__mercedes-amg-gt55-4-door__2027": {
+      "messageId": 572,
+      "hasPhoto": true,
+      "channelId": "-1004431862248",
+      "ids": [
+        "jlp-2351835-2027-mercedes-amg-gt55-4-door-coupe-cota-d5c4c0"
+      ],
+      "updatedAt": "2026-12-23T22:51:44.401Z"
     }
   },
-  "updatedAt": "2026-12-22T22:58:59.955Z",
-  "total": 591
+  "updatedAt": "2026-12-23T22:51:44.401Z",
+  "total": 592
 }

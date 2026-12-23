@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "modelKey": "mercedes__mercedes-amg-gt55-4-door__2027",
+      "id": "jlp-2351835-2027-mercedes-amg-gt55-4-door-coupe-cota-d5c4c0",
+      "brand": "Mercedes",
+      "brandSlug": "mercedes",
+      "name": "2027 Mercedes-AMG GT55 4-Door Coupe",
+      "fullName": "2027 Mercedes-AMG GT55 4-Door Coupe",
+      "year": 2027,
+      "story": "🏛 <b>ИСТОРИЯ</b>\nВ прошлую линейку входил спорткар <i>AMG GT R</i> с битурбированным двигателем V8 объемом <b>4,0 литра</b>.\n\n🧬 <b>ЭВОЛЮЦИЯ</b>\nХэтчбек <b>2027 года</b> перешел на полностью электрическую тягу.\n\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\nЭлектромобиль <i>Mercedes-AMG GT55 4-Door Coupe</i> протестировали на треке <i>Circuit of the Americas</i>. Машина получила систему <i>AMGFORCE Sport+</i> с имитацией переключения передач и звука двигателя. Для синтеза звука использовали свыше <b>1600 аудиофайлов</b> прежнего мотора V8, которые микшируются в реальном времени. Функцию можно отключить, при этом она не снижает темп разгона.\n\n🔮 <b>ПРОГНОЗ</b>\nВероятно, точные динамические показатели и цены модификации <b>2027 года</b> объявят позже.",
+      "imageUrl": "https://www.jalopnik.com/img/gallery/2027-mercedes-amg-gt55-4-door-coupe-is-a-jekyll-and-hyde-beast-of-your-own-making/intro-1797828115.jpg",
+      "pageUrl": "https://autoevo.agc-flow.online/model/ncs-mercedes-2027-mercedes-amg-gt55-4-door-coupe",
+      "source": "jalopnik",
+      "sourceLabel": "Jalopnik",
+      "publishedAt": "2026-12-23T22:51:42.754Z",
+      "teaserSentAt": "2026-12-23T22:51:44.400Z"
+    },
+    {
       "modelKey": "bmw__x7__2028",
       "id": "cad-bmw-x7-2028",
       "brand": "BMW",
@@ -918,22 +934,7 @@
       "source": "caranddriver",
       "sourceLabel": "Car and Driver",
       "publishedAt": "2026-10-28T02:04:26.015Z"
-    },
-    {
-      "modelKey": "lamborghini__revuelto__2027",
-      "id": "cad-lamborghini-revuelto",
-      "brand": "Lamborghini",
-      "brandSlug": "lamborghini",
-      "name": "2027 Lamborghini Revuelto",
-      "fullName": "2027 Lamborghini Revuelto",
-      "year": 2027,
-      "story": "🏛 ИСТОРИЕЙ Lamborghini Revuelto считается не девиз, а цифра: <b>1015</b> л.с., которые в <b>2023</b> году вывели мощность на уровень, ранее характерный только для фирменного гоночного прототипа <i>Fenomeno</i>. Именно от него Revuelto унаследовал не шасси, а дух автономного суперкара, где двигатель — часть архитектуры, а не просто силовая установка.\n\n🧬 ЭВОЛЮЦИЯ по мощности шла неровно: от <b>270</b> л.с. <b>350 GT</b> в <b>1964</b> до <b>700</b> л.с. Aventador в <b>2011</b>, а потом — скачок до <b>1015</b> л.с. с гибридным оснащением. От <b>580</b> л.с. Murciélago до <b>1015</b> л.с. Revuelto — прирост в <b>435</b> л.с. за одно поколение, что близко к динамике <i>Fenomeno</i>.\n\n⚡ ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ — это не просто PHEV V12, а решение, когда Revuelto обгоняет конкурентов: McLaren 720S на <b>610</b> л.с. и Ferrari SF90 на <b>986</b> л.с. Связь с <i>Fenomeno</i> здесь не метафора — это наследие гоночной платформы, адаптированной для дорогих трасс.\n\n🔮 ПРОГНОЗ: к <b>2027</b> году ожидается версия с <b>1100</b> л.с. и активным аэродинамиком, наследующая логику <i>Fenomeno</i>, где каждая деталь — результат эволюции, а не революции.",
-      "imageUrl": "https://hips.hearstapps.com/hmg-prod/images/28e295fc-5dfe-4760-818c-2dda03d4599b.jpg",
-      "pageUrl": "https://autoevo.agc-flow.online/latest/cad-lamborghini-revuelto",
-      "source": "caranddriver",
-      "sourceLabel": "Car and Driver",
-      "publishedAt": "2026-10-27T23:04:52.612Z"
     }
   ],
-  "updatedAt": "2026-12-22T22:58:59.953Z"
+  "updatedAt": "2026-12-23T22:51:42.754Z"
 }
