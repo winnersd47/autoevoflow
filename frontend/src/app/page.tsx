@@ -796,14 +796,3 @@ function FAQSection({ t }: { t: (key: string) => string }) {
     </section>
   )
 }
-
-// Главная для автомобилей — страница выше как есть; для других справочников — главная выбранного справочника
-// (переключатель справочников в шапке, см. components/industry).
-export default function HomePage() {
-  return (
-    <IndustryGate section="home">
-      <AutoHomePage />
-    </IndustryGate>
-  );
-}
-
