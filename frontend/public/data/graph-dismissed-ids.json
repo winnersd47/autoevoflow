@@ -130,5 +130,9 @@
   "ncs-honda-2027-honda-accord-hybrid": {
     "reason": "новая комплектация LX Hybrid в линейке 2027 того же поколения Accord — не отдельное поколение",
     "dismissedAt": "2026-12-11"
+  },
+  "ncs-honda-2027-honda-cr-v-hybrid": {
+    "reason": "статья про сторонний гарантийный контракт на 2027 Honda CR-V Hybrid (текущее поколение), а не про новую модель; седьмое поколение уже в графе (honda-crv-7)",
+    "dismissedAt": "2026-12-28"
   }
 }
