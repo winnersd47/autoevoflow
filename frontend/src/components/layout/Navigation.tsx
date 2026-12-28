@@ -21,6 +21,9 @@ import {
   Compass,
   Clapperboard,
   MessageCircle,
+  Users,
+  Lock,
+
 } from 'lucide-react'
 import { useLocale } from '@/contexts/LocaleContext'
 import { AppLogo } from '@/components/ui/AppLogo'
@@ -56,15 +59,20 @@ function NavLink({
   label,
   icon: Icon,
   active,
+  locked,
 }: {
   href: string
   label: string
   icon: React.ElementType
   active: boolean
+  locked?: boolean
 }) {
   return (
     <Link
       href={href}
+      title={locked ? (label + ' — требуется аккаунт') : label}
+      aria-label={label}
+
       className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200
         ${active
           ? 'text-[#00d4ff]'
@@ -72,7 +80,10 @@ function NavLink({
         }`}
     >
       <Icon className="w-4 h-4" />
-      {label}
+      {/* Подписи — только на широких экранах: десять пунктов меню иначе не помещаются (на узких остаются иконки с подсказкой) */}
+      <span className="hidden xl:inline">{label}</span>
+      {locked && <Lock className="w-2.5 h-2.5 opacity-40 ml-0.5" />}
+
       {active && (
         <>
           <motion.div
@@ -243,6 +254,15 @@ function MobileDrawer({
               </button>
             </div>
 
+            {/* Справочник */}
+            <div className="px-3 pt-4">
+              <div className="px-1 pb-1.5 text-2xs font-semibold uppercase tracking-[0.2em] text-white/35">Справочник</div>
+              <div className="rounded-xl border border-white/10 overflow-hidden">
+                <IndustryOptions onPick={onClose} />
+              </div>
+            </div>
+
+
             {/* Nav */}
             <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
               {navItems.map((item) => {
@@ -310,7 +330,7 @@ export function Navigation() {
     { label: t('nav.latest'), href: '/latest', icon: Zap },
     { label: t('nav.reels'), href: '/reels', icon: Clapperboard },
     { label: t('nav.search'), href: '/search', icon: Search },
-    { label: t('nav.compare'), href: '/compare', icon: BarChart3 },
+    { label: t('nav.compare'), href: '/compare', icon: BarChart3, locked: true },
     { label: t('nav.ask'), href: '/ask', icon: MessageCircle },
   ]
 
@@ -347,6 +367,7 @@ export function Navigation() {
                   label={item.label}
                   icon={item.icon}
                   active={active}
+                  locked={'locked' in item ? item.locked : undefined}
                 />
               )
             })}
@@ -365,6 +386,10 @@ export function Navigation() {
               <span>{t('nav.search')}</span>
               <span className="px-1 py-0.5 rounded bg-white/8 text-white/25 text-[9px] border border-white/10">⌘K</span>
             </Link>
+
+            {/* Справочник: переключает контент всего сайта */}
+            <IndustrySwitcher />
+
 
             {/* Language switcher */}
             <LanguageSwitcher />

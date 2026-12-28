@@ -37,7 +37,7 @@ function LoginForm() {
       })
       const data = await res.json() as { user?: AuthUser; error?: string }
       if (!res.ok) {
-        setError(data.error || 'Invalid email or password')
+        setError(data.error || 'Неверный email или пароль')
         setLoading(false)
         return
       }
@@ -45,7 +45,7 @@ function LoginForm() {
       router.push(searchParams.get('next') || '/dashboard')
       router.refresh()
     } catch {
-      setError('Network error — is the server running?')
+      setError('Ошибка сети — сервер доступен?')
       setLoading(false)
     }
   }
@@ -63,8 +63,8 @@ function LoginForm() {
           <div className="w-14 h-14 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center mx-auto mb-4">
             <Zap className="w-7 h-7 text-primary" />
           </div>
-          <h1 className="font-display text-3xl font-black text-text-primary mb-1">Welcome back</h1>
-          <p className="text-text-secondary text-sm">Sign in to your AutoEvoFlow account</p>
+          <h1 className="font-display text-3xl font-black text-text-primary mb-1">С возвращением</h1>
+          <p className="text-text-secondary text-sm">Войдите в свой аккаунт AutoEvoFlow</p>
         </div>
 
         {/* Error */}
@@ -81,7 +81,7 @@ function LoginForm() {
             {/* Email */}
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-2">
-                Email
+                Почта
               </label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
@@ -100,7 +100,7 @@ function LoginForm() {
             {/* Password */}
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-2">
-                Password
+                Пароль
               </label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
@@ -132,10 +132,10 @@ function LoginForm() {
                   onChange={e => setRemember(e.target.checked)}
                   className="w-4 h-4 rounded border-border bg-white/5 accent-primary"
                 />
-                <span className="text-sm text-text-secondary">Remember me</span>
+                <span className="text-sm text-text-secondary">Запомнить меня</span>
               </label>
               <Link href="#" className="text-sm text-primary hover:text-primary/80 transition-colors">
-                Forgot password?
+                Забыли пароль?
               </Link>
             </div>
 
@@ -145,14 +145,14 @@ function LoginForm() {
               disabled={loading}
               className="btn-primary w-full justify-center py-3"
             >
-              {loading ? 'Signing in…' : 'Sign In'}
+              {loading ? 'Вхожу…' : 'Войти'}
             </button>
           </form>
 
           <p className="text-center text-sm text-text-muted mt-6">
-            Don&apos;t have an account?{' '}
+            Нет аккаунта?{' '}
             <Link href="/register" className="text-primary hover:text-primary/80 transition-colors font-medium">
-              Register
+              Зарегистрироваться
             </Link>
           </p>
         </div>

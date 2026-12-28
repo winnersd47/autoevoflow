@@ -21,6 +21,26 @@ const EvolutionGraph = dynamic(() => import("@/components/graph/EvolutionGraph")
 
 type TabId = "timeline" | "graph" | "gallery" | "games" | "analysis" | "nextgen";
 
+// ─── Tag humanizer ────────────────────────────────────────────────────────────
+
+const TAG_RU: Record<string, string> = {
+  sedan: 'Седан', suv: 'Кроссовер', coupe: 'Купе', hatchback: 'Хэтчбек',
+  wagon: 'Универсал', convertible: 'Кабриолет', pickup: 'Пикап', van: 'Фургон',
+  minivan: 'Минивэн', roadster: 'Родстер', supercar: 'Суперкар', hypercar: 'Гиперкар',
+  premium_compact: 'Премиум-компакт', sports: 'Спорткар', sports_car: 'Спорткар',
+  luxury: 'Люкс', premium: 'Премиум', mainstream: 'Массовый', compact: 'Компакт',
+  midsize: 'Средний класс', fullsize: 'Представительский', electric: 'Электро',
+  suv_compact: 'Компактный SUV', suv_midsize: 'Средний SUV', suv_fullsize: 'Крупный SUV',
+  sport_coupe: 'Спорт-купе', executive: 'Представительский', city_car: 'Городской',
+};
+
+function humanizeTag(value: string | undefined | null, isRu: boolean): string {
+  if (!value) return '';
+  const key = value.toLowerCase();
+  if (isRu && TAG_RU[key]) return TAG_RU[key];
+  return value.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+}
+
 // ─── Spec Table ───────────────────────────────────────────────────────────────
 
 function SpecRow({ label, value }: { label: string; value: string | number | undefined }) {
@@ -50,7 +70,8 @@ function ModelPageSkeleton() {
 
 export default function ModelPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const isRu = locale === 'ru';
   const [activeTab, setActiveTab] = useState<TabId>("timeline");
 
   const TABS: { id: TabId; label: string; icon: React.ElementType }[] = [
@@ -115,8 +136,8 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
           <div className="flex flex-col md:flex-row md:items-end gap-6">
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-3">
-                <span className="badge-primary">{model.bodyType}</span>
-                <span className="badge-surface">{model.segment}</span>
+                <span className="badge-primary">{humanizeTag(model.bodyType, isRu)}</span>
+                <span className="badge-surface">{humanizeTag(model.segment, isRu)}</span>
                 {!model.isActive && <span className="badge-surface opacity-60">{t("model.discontinued")}</span>}
               </div>
               <h1 className="font-display text-5xl md:text-6xl font-black text-text-primary">

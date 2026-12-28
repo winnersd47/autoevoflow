@@ -537,14 +537,18 @@ export default function HomePage() {
               <div className="flex items-start gap-4 mb-6">
                 <Brain className="w-8 h-8 text-primary shrink-0 mt-1" />
                 <div>
-                  <p className="text-xs text-primary font-semibold uppercase tracking-widest mb-2">Ferrari · Design DNA Analysis</p>
+                  <p className="text-xs text-primary font-semibold uppercase tracking-widest mb-2">
+                    {locale === 'ru' ? 'Ferrari · Анализ ДНК дизайна' : 'Ferrari · Design DNA Analysis'}
+                  </p>
                   <h3 className="font-display text-2xl font-bold text-text-primary leading-tight">
                     {t('home.analysisHeadline')}
                   </h3>
                 </div>
               </div>
               <p className="text-text-secondary leading-relaxed mb-6 text-sm">
-                Across eight decades, Ferrari has continuously redefined what it means to build the ideal sports car — while desperately trying to preserve the soul that made the F40 transcend mere machinery. The tension between raw mechanical purity and modern hybrid complexity defines the brand's contemporary identity crisis.
+                {locale === 'ru'
+                  ? 'На протяжении восьми десятилетий Ferrari постоянно переопределяла идеал спортивного автомобиля — пытаясь сохранить душу, сделавшую F40 чем-то большим, чем просто машина. Напряжение между механической чистотой и современной гибридной сложностью определяет современный кризис идентичности бренда.'
+                  : 'Across eight decades, Ferrari has continuously redefined what it means to build the ideal sports car — while desperately trying to preserve the soul that made the F40 transcend mere machinery. The tension between raw mechanical purity and modern hybrid complexity defines the brand\'s contemporary identity crisis.'}
               </p>
               <div className="flex flex-wrap gap-2 mb-8">
                 {[t('home.analysisInsight1'), t('home.analysisInsight2'), t('home.analysisInsight3')].map(tag => (
@@ -692,7 +696,7 @@ export default function HomePage() {
                 </span>
               </div>
               <p className="text-text-muted text-sm leading-relaxed max-w-xs">
-                The world&apos;s first automotive evolution intelligence platform. Explore 80+ years of design history through AI.
+                {t('home.footerTagline')}
               </p>
             </div>
             {/* Links */}
@@ -792,3 +796,14 @@ function FAQSection({ t }: { t: (key: string) => string }) {
     </section>
   )
 }
+
+// Главная для автомобилей — страница выше как есть; для других справочников — главная выбранного справочника
+// (переключатель справочников в шапке, см. components/industry).
+export default function HomePage() {
+  return (
+    <IndustryGate section="home">
+      <AutoHomePage />
+    </IndustryGate>
+  );
+}
+

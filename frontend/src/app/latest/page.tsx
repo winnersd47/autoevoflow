@@ -163,8 +163,14 @@ export default function LatestCarsPage() {
               <div className="flex items-center gap-1.5 text-[11px] text-white/30">
                 <Clock className="w-3 h-3" />
                 {isRu
-                  ? updatedAgo < 1 ? 'только что' : `${updatedAgo} мин. назад`
-                  : updatedAgo < 1 ? 'just now' : `${updatedAgo}m ago`}
+                  ? updatedAgo < 1 ? 'только что'
+                    : updatedAgo < 60 ? `${updatedAgo} мин. назад`
+                    : updatedAgo < 1440 ? `${Math.round(updatedAgo / 60)} ч. назад`
+                    : `${Math.round(updatedAgo / 1440)} дн. назад`
+                  : updatedAgo < 1 ? 'just now'
+                    : updatedAgo < 60 ? `${updatedAgo}m ago`
+                    : updatedAgo < 1440 ? `${Math.round(updatedAgo / 60)}h ago`
+                    : `${Math.round(updatedAgo / 1440)}d ago`}
               </div>
             )}
             <button

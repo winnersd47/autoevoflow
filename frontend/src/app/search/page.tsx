@@ -132,7 +132,7 @@ export default function SearchPage() {
                 className="w-64 shrink-0 glass rounded-2xl p-5 border border-border sticky top-24"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-semibold text-sm">Filters</h3>
+                  <h3 className="font-semibold text-sm">Фильтры</h3>
                   <button onClick={() => setFilterOpen(false)}>
                     <X className="w-4 h-4 text-text-muted hover:text-text-primary" />
                   </button>
@@ -140,7 +140,7 @@ export default function SearchPage() {
                 <div className="space-y-5">
                   {/* Body Type */}
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-2">Body Type</p>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-2">Тип кузова</p>
                     <div className="flex flex-wrap gap-1.5">
                       {["sedan", "suv", "coupe", "hatchback", "wagon", "convertible"].map((bt) => {
                         const active = filters.bodyTypes?.includes(bt as never);
@@ -166,7 +166,7 @@ export default function SearchPage() {
 
                   {/* Year range */}
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-2">Year Range</p>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-2">Год выпуска</p>
                     <div className="flex gap-2">
                       <input
                         type="number"
@@ -204,7 +204,7 @@ export default function SearchPage() {
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <p className="text-text-secondary text-sm">
-                    <span className="text-text-primary font-semibold">{totalResults}</span> results
+                    <span className="text-text-primary font-semibold">{totalResults}</span> результатов
                   </p>
                 </div>
                 <button
@@ -216,7 +216,7 @@ export default function SearchPage() {
                     }`}
                 >
                   <Filter className="w-4 h-4" />
-                  Filters
+                  Фильтры
                 </button>
               </div>
             )}
@@ -227,7 +227,7 @@ export default function SearchPage() {
             {/* Error */}
             {error && !isLoading && (
               <div className="glass rounded-2xl p-10 border border-danger/30 text-center">
-                <p className="text-danger mb-2 font-semibold">Search failed</p>
+                <p className="text-danger mb-2 font-semibold">Поиск не выполнен</p>
                 <p className="text-text-muted text-sm">{String(error)}</p>
               </div>
             )}
@@ -236,8 +236,8 @@ export default function SearchPage() {
             {!isLoading && !error && resultList.length === 0 && query && results !== undefined && (
               <div className="text-center py-20 text-text-muted">
                 <Search className="w-12 h-12 mx-auto mb-4 opacity-30" />
-                <p className="text-lg font-semibold mb-2">No results found</p>
-                <p className="text-sm">Try a different query or adjust your filters</p>
+                <p className="text-lg font-semibold mb-2">Ничего не найдено</p>
+                <p className="text-sm">Измените запрос или уберите фильтры</p>
               </div>
             )}
 
@@ -245,14 +245,14 @@ export default function SearchPage() {
             {!isLoading && !error && results === undefined && (
               <div className="text-center py-16">
                 <div className="mb-10">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-6">Try searching for</p>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-6">Попробуй найти</p>
                   <div className="flex flex-wrap justify-center gap-2">
                     {[
-                      "BMW E30 coupe",
-                      "similar to Ferrari 458",
-                      "Japanese sports cars 1990s",
-                      "electric SUV evolution",
-                      "classic American muscle",
+                      "BMW E30 купе",
+                      "похожие на Ferrari 458",
+                      "японские спорткары 1990-х",
+                      "эволюция электрических кроссоверов",
+                      "американский маслкар",
                     ].map((suggestion) => (
                       <button
                         key={suggestion}
@@ -274,7 +274,7 @@ export default function SearchPage() {
                   <div className="text-left max-w-lg mx-auto">
                     <p className="text-xs font-semibold uppercase tracking-widest text-text-muted mb-3 flex items-center gap-2">
                       <Clock className="w-3 h-3" />
-                      History
+                      История
                     </p>
                     <div className="space-y-1">
                       {searchHistory.slice(0, 5).map((item) => (

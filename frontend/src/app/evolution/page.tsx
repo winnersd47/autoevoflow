@@ -240,8 +240,7 @@ function EvolutionPageInner() {
   const dismissWelcome = () => {
     sessionStorage.setItem('evo_welcomed', '1');
     setShowWelcome(false);
-    // Don't set graphReady here — user must select a brand first
-    // setGraphReady(true) will be called when first brand is selected
+    toggleBrand('bmw'); // auto-load BMW as a starting point
   };
 
   // ── Translated option arrays (must be inside component) ────────────────
@@ -425,7 +424,7 @@ function EvolutionPageInner() {
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search nodes…"
+                  placeholder={isRu ? "Поиск по названию…" : "Search nodes…"}
                   className="w-full pl-8 pr-3 py-2 rounded-xl bg-white/5 border border-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-primary/40"
                 />
               </div>
@@ -674,8 +673,8 @@ function EvolutionPageInner() {
                 </h3>
                 <p className="text-sm text-text-muted max-w-xs">
                   {isRu
-                    ? 'Нажмите на бренд в боковой панели слева — граф загрузится автоматически'
-                    : 'Click a brand in the left sidebar — the graph will load automatically'}
+                    ? 'Нажмите кнопку бренда ниже или найдите нужный в поиске слева'
+                    : 'Click a brand button below or find one using the search on the left'}
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-2 mt-2">
