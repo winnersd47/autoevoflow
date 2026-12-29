@@ -48,9 +48,22 @@ function isGenuineNewRelease(car) {
   return true
 }
 const CLICKBAIT_PHRASES = /\b(wasn.t (supposed|meant|ready) to|you won.t believe|here.s (why|what|how)|this is why|isn.t what (it|you) (seems|think)|is not what (it|you) (seems|think)|will (shock|surprise) you|the truth about|everything you need to know|what happened (next|when)|nobody (expected|saw)|no one (expected|saw)|why .+ (matters|changes everything)|changes everything)\b/i
+// Бытовая история покупателя или владельца вместо факта о модели. Живой случай (22.12.2026): Torque News «Man Buys New 2027 Honda
+// CR-V Hybrid And Pays $1,250 For 10-Year Warranty, Then Learns It Isn't Honda» ушла в канал как «новинка» (в тексте — выдумка «появился
+// как coupe, заменив RN1»). У Torque News name/fullName уже очищены от хука («2027 Honda CR-V Hybrid»), а полный заголовок остаётся
+// в адресе статьи и в id записи («tn-3929-man-buys-new-2027-honda-cr-v-hybrid-and-pays-…») — поэтому смотрим и туда. Описание
+// (description) не берём: слова про гарантию и владельцев бывают в нормальных анонсах.
+const CONSUMER_STORY_PHRASES = /\b(?:(?:man|woman|guy|owner|buyer|customer|driver|couple|dad|mom)s?\s+(?:buys?|bought|pays?|paid|learns?|learned|discovers?|discovered|finds?|found|sues?|sued|says?|claims?|regrets?|ordered|wonder(?:s|ing)?)|(?:owner|buyer|customer)s?\s+(?:has|have|had)\s+(?:ordered|bought|paid|learned|discovered)|class[-\s]action|lawsuit|sues?|sued)\b/i
+function urlSlugWords(car) {
+  const u = String(car.pageUrl || car.url || car.sourceUrl || '')
+  let last = u.split(/[?#]/)[0].split('/').filter(Boolean).pop() || ''
+  try { last = decodeURIComponent(last) } catch { /* битый адрес — берём как есть */ }
+  return (last + ' ' + String(car.id || '')).replace(/[-_]+/g, ' ')
+}
 function isClickbaitHeadline(car) {
   const text = `${car.name || ''} ${car.fullName || ''}`
-  return CLICKBAIT_PHRASES.test(text)
+  if (CLICKBAIT_PHRASES.test(text)) return true
+  return CONSUMER_STORY_PHRASES.test(`${text} ${urlSlugWords(car)}`)
 }
 const NCS_SOURCES = new Set(['netcarshow', 'netcarshow-concept'])
 

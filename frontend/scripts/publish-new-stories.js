@@ -32,6 +32,7 @@
 'use strict'
 const fs   = require('fs')
 const path = require('path')
+const { execFileSync } = require('child_process')
 
 // ─── Загрузка .env.local ──────────────────────────────────────────────────────
 const envPath = path.join(__dirname, '../.env.local')
@@ -124,9 +125,22 @@ function isGenuineNewRelease(car) {
 // подпись поста (кликбейт-фраза вместо названия модели) даже когда ЭВОЛЮЦИЯ
 // матчится по токенам корректно — сам факт для читателя нечитаем.
 const CLICKBAIT_PHRASES = /\b(wasn.t (supposed|meant|ready) to|you won.t believe|here.s (why|what|how)|this is why|isn.t what (it|you) (seems|think)|is not what (it|you) (seems|think)|will (shock|surprise) you|the truth about|everything you need to know|what happened (next|when)|nobody (expected|saw)|no one (expected|saw)|why .+ (matters|changes everything)|changes everything)\b/i
+// Бытовая история покупателя или владельца вместо факта о модели. Живой случай (22.12.2026): Torque News «Man Buys New 2027 Honda
+// CR-V Hybrid And Pays $1,250 For 10-Year Warranty, Then Learns It Isn't Honda» ушла в канал как «новинка» (в тексте — выдумка «появился
+// как coupe, заменив RN1»). У Torque News name/fullName уже очищены от хука («2027 Honda CR-V Hybrid»), а полный заголовок остаётся
+// в адресе статьи и в id записи («tn-3929-man-buys-new-2027-honda-cr-v-hybrid-and-pays-…») — поэтому смотрим и туда. Описание
+// (description) не берём: слова про гарантию и владельцев бывают в нормальных анонсах.
+const CONSUMER_STORY_PHRASES = /\b(?:(?:man|woman|guy|owner|buyer|customer|driver|couple|dad|mom)s?\s+(?:buys?|bought|pays?|paid|learns?|learned|discovers?|discovered|finds?|found|sues?|sued|says?|claims?|regrets?|ordered|wonder(?:s|ing)?)|(?:owner|buyer|customer)s?\s+(?:has|have|had)\s+(?:ordered|bought|paid|learned|discovered)|class[-\s]action|lawsuit|sues?|sued)\b/i
+function urlSlugWords(car) {
+  const u = String(car.pageUrl || car.url || car.sourceUrl || '')
+  let last = u.split(/[?#]/)[0].split('/').filter(Boolean).pop() || ''
+  try { last = decodeURIComponent(last) } catch { /* битый адрес — берём как есть */ }
+  return (last + ' ' + String(car.id || '')).replace(/[-_]+/g, ' ')
+}
 function isClickbaitHeadline(car) {
   const text = `${car.name || ''} ${car.fullName || ''}`
-  return CLICKBAIT_PHRASES.test(text)
+  if (CLICKBAIT_PHRASES.test(text)) return true
+  return CONSUMER_STORY_PHRASES.test(`${text} ${urlSlugWords(car)}`)
 }
 
 // ─── Фильтр «имя = реальное название модели, а не обрывок предложения» ───────
@@ -275,6 +289,47 @@ function loadGraph() {
   catch { return { nodes: [], edges: [] } }
 }
 
+// Связь, которую скрайпер проставил сам (id «sync-ev-…» / «sync-var-…», sync-latest-to-project.js: «родитель» = подходящая нода
+// бренда), человек не проверял. Для текста поста доверяем ей, только если у двух узлов есть общее слово названия (CR-V ↔ CR-V RN1,
+// Maverick ↔ Maverick Lariat, Z RZ34 ↔ Nissan Z); иначе это догадка вроде «GT-R R35 → Skyline». Остальные связи (курированные) берём
+// как есть. Однобуквенные слова («Z», «C» в C-Class) считаем, однобуквенные цифры («3» в Mazda 3 и CX-3) — нет.
+const FAMILY_STOP_WORDS = new Set(['new', 'all', 'the', 'and', 'hybrid', 'electric', 'ev', 'phev', 'suv', 'sedan', 'coupe', 'wagon', 'pickup', 'concept', 'edition', 'sport', 'series', 'class', 'line', 'range', 'model', 'gen', 'generation', 'facelift', 'lci', 'plus', 'pro', 'max'])
+function familyTokens(n) {
+  const brandWords = String(n.brandName || '').toLowerCase().split(/\s+/).filter(Boolean)
+  return new Set(String(n.label || '').toLowerCase().split(/[^a-z0-9а-яё]+/i)
+    .filter(t => (t.length >= 2 || /^[a-zа-яё]$/.test(t)) && !/^\d{4}$/.test(t) && !brandWords.includes(t) && !FAMILY_STOP_WORDS.has(t)))
+}
+function isTrustedEdge(e, byId) {
+  if (!/^sync-(ev|var)-/.test(String(e.id || ''))) return true
+  const a = byId[e.source], b = byId[e.target]
+  if (!a || !b) return false
+  const A = familyTokens(a)
+  for (const t of familyTokens(b)) if (A.has(t)) return true
+  return false
+}
+
+// id узла, который sync-latest-to-project.js (makeGraphNode) создаёт из статьи: ncs-<brandSlug>-<год>-<модель>. Для статей NCS он
+// совпадает с id статьи, для Torque News / Car and Driver / The Drive — нет. Правило там помечено «не менять без миграции id узлов»;
+// здесь повторено, потому что подключить sync-скрипт нельзя: при подключении он сразу запускает синхронизацию.
+function scraperNodeId(car) {
+  let rest = String(car.name || '')
+  const b = String(car.brand || '')
+  // как в makeGraphNode: убрать бренд из начала названия, если за ним идёт пробел («Ferrari 296 GTB» → «296 GTB»)
+  if (b && rest.toLowerCase().startsWith(b.toLowerCase()) && /^\s/.test(rest.slice(b.length))) rest = rest.slice(b.length).replace(/^\s+/, '')
+  const body = rest.toLowerCase().replace(/^\d{4}\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+  return ('ncs-' + car.brandSlug + '-' + (car.year || 'x') + '-' + body).substring(0, 60)
+}
+
+// Узел того же бренда и года с ТЕМ ЖЕ названием (после снятия года в начале или «(2027)» в конце и знаков препинания): статья второго
+// источника об уже заведённой новинке своего узла не имеет, но это он. Подстроку («Valhalla» внутри «Valhalla Spider», «X5» внутри
+// «X5 M60e») НЕ берём: это соседняя версия, а не та же машина, и цепочка базовой модели терялась бы. От 4 знаков — у «Z» совпадений нет.
+function sameCarNode(car, brandNodes, carYear) {
+  const norm = x => String(x || '').toLowerCase().replace(/\(\s*\d{4}\s*\)\s*$/, '').replace(/^\d{4}\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim()
+  const c = norm(car.name)
+  if (!carYear || c.length < 4) return null
+  return brandNodes.find(n => n.year === carYear && norm(n.label) === c) || null
+}
+
 // ─── Контекст из графа для конкретного автомобиля ────────────────────────────
 function getGraphContext(car, graph) {
   const brandId = normBrand(car.brandSlug || car.brand?.toLowerCase().replace(/\s+/g, '-'))
@@ -295,6 +350,13 @@ function getGraphContext(car, graph) {
 
   const byId   = Object.fromEntries(graph.nodes.map(n => [n.id, n]))
   const brand  = graph.nodes.filter(n => n.brandId === brandId)
+  const edges  = graph.edges.filter(e => isTrustedEdge(e, byId))
+  const carYear = parseInt(String(car.year || '').match(/\d{4}/)?.[0] || '0', 10)
+  // Узел, который скрайпер создал из ЭТОЙ ЖЕ статьи (id узла = id статьи, «ncs-nissan-2028-skyline»), — точное совпадение: берём его,
+  // а не угадываем по словам. Живой случай (14.12.2026): у «Nissan Skyline» 2028 слово «skyline» совпало с узлами Skyline GT-R
+  // R32/R33/R34, и «победил» первый в массиве (R32, 1989): в подсказку ушла цепочка старой линейки «… → R34 → GT-R R35», модель написала
+  // «заменён предшествующий GT-R R35», а ссылка поста повела на страницу R32.
+  const exact  = byId[car.id] || byId[scraperNodeId(car)] || sameCarNode(car, brand, carYear) || null
 
   // Находим ноду с наибольшим совпадением по имени.
   // Живой найденный баг: "Hyundai Tucson N Line [EU]" матчился на узел "Sonata
@@ -313,21 +375,20 @@ function getGraphContext(car, graph) {
   }).filter(x => x.score >= 2 || (x.score === 1 && (x.matchedTokens[0].length >= 5 || SHORT_MODEL_CODE.test(x.matchedTokens[0]))))
     .sort((a, b) => b.score - a.score)
 
-  const match = scored[0]?.node
+  const match = exact || scored[0]?.node
+  const noMatch = () => ({
+    matchedNode: null, ancestorChain: [], descendants: [],
+    crossBrandLinks: [], siblingLinks: [], brandSample: brand.sort((a, b) => (a.year || 0) - (b.year || 0)).slice(0, 6),
+  })
 
-  if (!match) {
-    return {
-      matchedNode: null, ancestorChain: [], descendants: [],
-      crossBrandLinks: [], siblingLinks: [], brandSample: brand.sort((a, b) => (a.year || 0) - (b.year || 0)).slice(0, 6),
-    }
-  }
+  if (!match) return noMatch()
 
   // Цепочка предков (идём назад по evolves_into)
   const ancestorChain = []
   const seen = new Set([match.id])
   let cur = match
   for (let i = 0; i < 12; i++) {
-    const e = graph.edges.find(e => e.target === cur.id && e.type === 'evolves_into')
+    const e = edges.find(e => e.target === cur.id && e.type === 'evolves_into')
     if (!e) break
     const prev = byId[e.source]
     if (!prev || seen.has(prev.id)) break
@@ -340,7 +401,7 @@ function getGraphContext(car, graph) {
   const descendants = []
   cur = match
   for (let i = 0; i < 4; i++) {
-    const e = graph.edges.find(e => e.source === cur.id && e.type === 'evolves_into')
+    const e = edges.find(e => e.source === cur.id && e.type === 'evolves_into')
     if (!e) break
     const next = byId[e.target]
     if (!next || seen.has(next.id)) break
@@ -349,13 +410,25 @@ function getGraphContext(car, graph) {
     cur = next
   }
 
+  // Узла этой машины в графе нет, а подобранный по словам узел — старое поколение, и его цепочка УХОДИТ ОТ НАЗВАНИЯ машины (у
+  // конца цепочки нет ни одного из совпавших слов) и кончается за 4+ года до неё: Skyline → … → GT-R R35, Corolla AE86 → GR86, Volvo
+  // XC90 → EX90. Такая цепочка — не родословная машины, а модель дописывает «заменила последнее звено» (14.12.2026: «GT-R R35 заменён
+  // Skyline»). Узел считаем не найденным: текст поста строится из статьи, ссылка идёт на /latest/. Цепочки с тем же названием (Sportage
+  // I → V для «2028 Kia Sportage», Tundra Gen1 → Gen3) и узлы без потомков (Kia EV9 2023 для «2027 Kia EV9») не трогаем — это тот же род.
+  if (!exact && descendants.length && carYear && scored[0]) {
+    const end = descendants[descendants.length - 1]
+    const endLabel = String(end.label || '').toLowerCase()
+    const sameName = scored[0].matchedTokens.some(t => endLabel.includes(t))
+    if (end.year && carYear - end.year >= 4 && !sameName) return noMatch()
+  }
+
   // Варианты
-  const variants = graph.edges
+  const variants = edges
     .filter(e => e.source === match.id && e.type === 'variant_of')
     .map(e => byId[e.target]).filter(Boolean)
 
   // Кросс-брендовые связи
-  const crossBrandLinks = graph.edges
+  const crossBrandLinks = edges
     .filter(e =>
       (e.source === match.id || e.target === match.id) &&
       ['inspired_by', 'derived_from', 'concept_to_production', 'shares_platform'].includes(e.type)
@@ -374,7 +447,7 @@ function getGraphContext(car, graph) {
   // поэтому в crossBrandLinks не попадает (там принципиально другой акцент — контраст
   // ДВУХ РАЗНЫХ брендов), но по факту это самый интересный факт о модели, просто без
   // межбрендового твиста. seen уже содержит все ноды chain — не дублируем их здесь.
-  const siblingLinks = graph.edges
+  const siblingLinks = edges
     .filter(e =>
       (e.source === match.id || e.target === match.id) &&
       ['inspired_by', 'derived_from', 'concept_to_production', 'shares_platform'].includes(e.type)
@@ -1269,7 +1342,20 @@ function safeSliceHTML(html, maxVisible) {
 // модели). Теперь у каждой публикации есть конкретная страница: /model/{id}
 // для реального узла графа (там богаче — таймлайн, граф эволюции), иначе —
 // собственная /latest/{id} (см. src/app/latest/[id]/page.tsx).
-function resolvePageUrl(car, matchedNode) {
+// Узлы графа, которые уже лежат в git (в коммите, из которого собран сайт). Узел, созданный скрайпером в ЭТОМ прогоне
+// (sync-latest-to-project.js в CI пишет его только в рабочую копию), на сайте появится лишь после выкладки графа: ссылка /model/{id}
+// на него до тех пор ведёт на «Модель не найдена» (Mercedes-AMG GT55: пост 23.12.2026, ссылка заработала 28.12).
+let _committedIds
+function committedNodeIds() {
+  if (_committedIds !== undefined) return _committedIds
+  try {
+    const out = execFileSync('git', ['show', 'HEAD:./public/data/evolution/graph.json'], { cwd: path.join(__dirname, '..'), stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 29 })
+    _committedIds = new Set(JSON.parse(out.toString('utf8')).nodes.map(n => n.id))
+  } catch { _committedIds = null } // нет git или файла в коммите — прежнее поведение (ссылка на узел из рабочей копии)
+  return _committedIds
+}
+
+function resolvePageUrl(car, matchedNode, committed = committedNodeIds()) {
   const siteUrl = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
   if (car.source === 'graph' && car.pageUrl) return car.pageUrl
   // matchedNode — результат getGraphContext(car, graph).matchedNode, найденный
@@ -1282,7 +1368,7 @@ function resolvePageUrl(car, matchedNode) {
   // и Telegram кэширует превью по URL — разные машины показывали бы одну и ту же
   // ссылку/превью. /api/models/[id] понимает id конкретного узла (резолвит в его
   // modelSlug-группу) так же, как и голый modelSlug — см. route.ts.
-  if (matchedNode) return `${siteUrl}/model/${matchedNode.id}`
+  if (matchedNode && (!committed || committed.has(matchedNode.id))) return `${siteUrl}/model/${matchedNode.id}`
   return `${siteUrl}/latest/${car.id}`
 }
 
@@ -2334,6 +2420,7 @@ async function dryRun(car, graph, { skipThin = false } = {}) {
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 async function main() {
+  if (require.main !== module) return // подключили как модуль (test-publish-guards.js) — публикацию не запускаем
   const args    = process.argv.slice(2)
   const isDry   = args.includes('--dry-run')
   const isForce = args.includes('--force')
@@ -2661,6 +2748,9 @@ async function main() {
   if (enrichGroups.length > toEdit.length)
     console.log(`  ℹ️  Ещё ${enrichGroups.length - toEdit.length} правок — в следующем запуске`)
 }
+
+// Для test-publish-guards.js
+module.exports = { getGraphContext, resolvePageUrl, isClickbaitHeadline, isTrustedEdge, urlSlugWords, scraperNodeId, sameCarNode }
 
 main().catch(e => {
   console.error('[publish-stories] ОШИБКА:', e.message)
