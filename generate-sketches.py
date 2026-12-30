@@ -247,6 +247,13 @@ def brand_color(slug: str) -> tuple:
 
 # ── Выбор лучшего фото ───────────────────────────────────────────────────────
 
+# Интерьерные снимки — исключаем
+INTERIOR_KEYWORDS = [
+    "interior", "cockpit", "dashboard", "inside", "cabin",
+    "steering", "wheel", "seat", "instrument", "console",
+    "салон", "интерьер", "руль",
+]
+
 # Ракурс 3/4 — наиболее выразительный для скетча
 THREEQUARTER_KEYWORDS = [
     "front left", "front right", "front_left", "front_right",
@@ -262,8 +269,10 @@ REAR_KEYWORDS  = [
 
 
 def _angle_score(title: str) -> int:
-    """Возвращает приоритет ракурса: 3 = 3/4 фронт, 2 = фронт, 1 = нейтральный, 0 = задний."""
+    """Возвращает приоритет ракурса: 3=3/4 фронт, 2=фронт, 1=нейтральный, 0=задний/-1=интерьер."""
     t = title.lower()
+    if any(k in t for k in INTERIOR_KEYWORDS):
+        return -1  # хуже заднего
     if any(k in t for k in REAR_KEYWORDS):
         return 0
     if any(k in t for k in THREEQUARTER_KEYWORDS):
@@ -290,11 +299,11 @@ def pick_best_image(images: list) -> dict:
         return (-angle, ratio_penalty)   # сначала лучший угол, потом ближе к 1.8:1
 
     ranked = sorted(images, key=sort_key)
-    # Если лучшее — задний ракурс, всё же берём первое из не-задних (или первое вообще)
+    # Если лучшее — задний/интерьер, берём первый экстерьер (или первое вообще)
     best = ranked[0]
-    if _angle_score(best.get("title", "")) == 0:
-        non_rear = [img for img in images if _angle_score(img.get("title", "")) > 0]
-        return non_rear[0] if non_rear else images[0]
+    if _angle_score(best.get("title", "")) <= 0:
+        exterior = [img for img in images if _angle_score(img.get("title", "")) > 0]
+        return exterior[0] if exterior else images[0]
     return best
 
 
