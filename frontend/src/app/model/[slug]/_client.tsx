@@ -117,6 +117,20 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
       >
         <div className="absolute inset-0 bg-gradient-radial from-primary/5 via-transparent to-transparent" />
 
+        {/* Neon sketch — black bg becomes transparent via screen blend */}
+        <div
+          className="absolute inset-y-0 right-0 w-[480px] overflow-hidden pointer-events-none select-none hidden md:block"
+          aria-hidden="true"
+        >
+          <img
+            src={`/images/sketches/${slug}.png`}
+            alt=""
+            className="absolute right-0 top-1/2 -translate-y-1/2 h-[130%] w-auto max-w-none"
+            style={{ mixBlendMode: "screen", opacity: 0.55 }}
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+          />
+        </div>
+
         <div className="relative max-w-7xl mx-auto px-6">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-text-muted mb-6">
