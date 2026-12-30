@@ -302,9 +302,14 @@ test('подсказки: у рассказа правила языка и об�
   assert.ok(!text.includes('склеивать их в «единый рассказ» не нужно'), 'осталась старая установка «короткий блок фактов»')
   const ed = buildRetroEditMessages(RETRO_DRAFT).map(m => m.content).join('\n')
   for (const must of [RETRO_DRAFT, '🏛 ИСТОРИЯ', '🧬 ЭВОЛЮЦИЯ', '⚡ ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ', '🧭 НАСЛЕДИЕ', 'ТОЛЬКО язык']) assert.ok(ed.includes(must), `в подсказке редактора нет: ${must}`)
-  // Примеры в подсказке — обезличенные: числа образца не должны подсказываться модели как «факты».
+  // Примеры в подсказках — обезличенные: числа и названия образца не должны подсказываться модели как «факты».
   const edInstr = ed.replace(RETRO_DRAFT, '')
-  for (const leak of ['56 428', 'Cd=0.37', ' 164', '1986', '120 л.с.']) assert.ok(!edInstr.includes(leak), `в подсказке редактора остался пример с реальным числом: ${leak}`)
+  for (const leak of ['56 428', 'Cd=0.37', ' 164', '1986', '120 л.с.', 'Torino', 'Turin', 'Giulietta', 'Alfetta', 'Bertone']) assert.ok(!edInstr.includes(leak), `в подсказке редактора остался пример с реальным числом или названием: ${leak}`)
+  // Правила против «дрейфа слов» (30.12, проба №131: «снятыми с производства», «неполные четыре года» — в источнике иначе).
+  for (const must of ['Слова-уточнения тоже только из данных', 'Порядок и время событий — как в данных', 'без образов и метафор']) assert.ok(text.includes(must), `в подсказке рассказчика нет правила: ${must}`)
+  assert.ok(ed.includes('вводить слова-уточнения') && ed.includes('менять порядок и время событий'), 'в подсказке редактора нет запрета на уточнения и смену порядка событий')
+  const genInstr = buildRetroMessages({ brand: 'Марка', name: 'Модель', year: 2000 }, 'ДАННЫЕ: тест').map(m => m.content).join('\n')
+  for (const leak of ['56 428', 'Cd=0.37', 'Giulietta', 'Alfetta', 'Bertone', 'Alfa', 'Torino', 'Turin']) assert.ok(!genInstr.includes(leak), `в подсказке рассказчика остался пример с реальным числом или названием: ${leak}`)
 })
 test('образцы: и черновик, и хорошая правка — годный по форме текст', () => {
   assert.strictEqual(whyNotWellFormed(RETRO_DRAFT, RETRO_CAR), null)
