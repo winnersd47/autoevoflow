@@ -112,12 +112,35 @@ jobs:
         working-directory: frontend
         run: node scripts/publish-new-stories.js --dry-run
 
+      # Пробный показ рассказа для ОБЩЕГО канала (поток retro, см. шаг ниже): подпись выводится в лог, ничего не
+      # отправляется. Сбой не краснит пробный прогон — основной тест выше важнее.
+      - name: Тест retro (dry-run, без отправки)
+        if: ${{ inputs.dry_run }}
+        continue-on-error: true
+        working-directory: frontend
+        run: node scripts/publish-new-stories.js --retro --dry-run
+
       # scrape-latest.js сам тянет sync-latest-to-project → обогащение → публикацию
       # в Telegram (до 3 постов за прогон), как раньше делал локальный pipeline.js.
       - name: Скрапер + публикация
         if: ${{ !inputs.dry_run }}
         working-directory: frontend
         run: node scripts/scrape-latest.js
+
+      # Поток «retro» для ОБЩЕГО канала: один полный рассказ про малоизвестную модель (статья Википедии с малым числом
+      # просмотров + лицензионное фото из галереи), не чаще раза в ~20 часов (RETRO_MIN_HOURS в publish-new-stories.js).
+      # ВЫКЛЮЧЕН, пока в репозитории нет переменной RETRO_ENABLED со значением true
+      # (Settings → Secrets and variables → Actions → вкладка Variables → New repository variable).
+      # Строка «📷 автор · лицензия» под текстом включается переменной RETRO_CREDIT со значением 1: лицензии CC BY и
+      # CC BY-SA требуют указывать автора фото. Сбой шага прогон не краснит — основной поток новинок важнее; состояние
+      # (published-ids.json → records["retro__<slug>"]) сохраняет следующий шаг.
+      - name: Retro-рассказ для общего канала
+        if: ${{ !inputs.dry_run && vars.RETRO_ENABLED == 'true' }}
+        continue-on-error: true
+        working-directory: frontend
+        env:
+          RETRO_CREDIT: ${{ vars.RETRO_CREDIT }}
+        run: node scripts/publish-new-stories.js --retro
 
       # Сливаем (объединение, не перезапись) и пушим состояние: published-stories.json —
       # это и есть лента /latest, published-ids.json — защита от дублей в канале.

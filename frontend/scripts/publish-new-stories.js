@@ -1476,7 +1476,9 @@ function buildCaption(car, story, matchedNode) {
   // проект, и всегда на страницу ИМЕННО этой модели (не на общий раздел
   // "Новинки") — см. resolvePageUrl().
   const footerLink = `🔗 <a href="${resolvePageUrl(car, matchedNode)}">Открыть в AutoEvoFlow</a>`
-  const footer = `\n\n${footerLink}`
+  // Фото из Wikimedia Commons под лицензией CC BY / CC BY-SA требует указать автора: строка с автором и
+  // лицензией (car._credit, только режим --retro) стоит прямо над ссылкой. У новостных постов её нет.
+  const footer = car._credit ? `\n\n${car._credit}\n${footerLink}` : `\n\n${footerLink}`
 
   return header + story + footer
 }
@@ -1579,6 +1581,13 @@ function whyNotWellFormed(text, car) {
     .trim()
   // Нормальный разбор — от ~430 знаков (замер по 58 опубликованным); 300 — запас.
   if (plain.length < 300) return `короче 300 знаков (${plain.length})`
+  // Только для режима --retro (рассказ про малоизвестную модель): свой набор разделов и потолок длины,
+  // чтобы подпись с шапкой, строкой об авторе фото и ссылкой уложилась в 1024 знака Telegram.
+  if (car && car._maxPlain && plain.length > car._maxPlain) return `длиннее ${car._maxPlain} знаков (${plain.length})`
+  if (car && car._requireSections) {
+    const lost = car._requireSections.filter(e => !String(text).includes(e))
+    if (lost.length) return `нет разделов: ${lost.join(' ')}`
+  }
   // Канал русскоязычный. Слабые free-модели (LFM2.5 2.6B и т.п.) на русский
   // промпт отвечают ПО-АНГЛИЙСКИ, оставляя русскими только заголовки секций —
   // структурную проверку это проходило, и 9–10.11.2026 такие тексты (0% кириллицы)
@@ -2418,6 +2427,490 @@ async function dryRun(car, graph, { skipThin = false } = {}) {
   return enough
 }
 
+// ═══════════════════════════════════════════════════════════════════════════════
+// RETRO — рассказы про малоизвестные модели для ОБЩЕГО канала (режим --retro)
+// ═══════════════════════════════════════════════════════════════════════════════
+// Зачем. Общий канал (SECONDARY_CH) получал в основном тизеры «полный разбор — в основном канале», а полные
+// посты шли только из Car and Driver (GENERAL_CHANNEL_SOURCES) — редко и про самые известные модели
+// (Toyota Sienna 2027 — «внешность повторяет модель 2026 года»). Здесь отдельный поток: модель из графа,
+// про которую мало пишут (мало просмотров статьи в Википедии), с лицензионным фото из нашей галереи.
+//   • факты — Википедия (ru и/или en) и заметки графа; нет подходящей статьи — поста нет;
+//   • текст — та же проверка формы и фактов, что у новостей (generateWithProviders → whyNotWellFormed,
+//     checkStoryFacts): каждое число, год и латинское название обязаны стоять в данных;
+//   • фото — public/data/gallery/<modelSlug>.json (лицензии проверены при сборке галереи); автор и лицензия
+//     CC BY / CC BY-SA указываются строкой в подписи;
+//   • не больше одного поста за прогон и не чаще раза в RETRO_MIN_HOURS часов;
+//   • в ленту /latest («Новинки») такие посты не попадают и реестр ссылок на модели не трогается — иначе
+//     настоящая новость об этой же модели потом отбрасывалась бы как «уже публиковалась».
+// Состояние — published-ids.json: records["retro__<slug>"] с kind:"retro" (sync-published-to-git.js сливает
+// его так же, как состояние новостей).
+// Запуск: node scripts/publish-new-stories.js --retro [--dry-run] [--model <modelSlug>] [--count N] [--seed S]
+//         [--no-ai] [--ignore-views] [--force] [--force-local]
+const GALLERY_DIR           = path.join(__dirname, '../public/data/gallery')
+const MODEL_CARDS_DIR       = path.join(__dirname, '../public/data/models')
+const RETRO_MIN_HOURS       = Number(process.env.RETRO_MIN_HOURS) || 20
+const RETRO_MAX_VIEWS       = Number(process.env.RETRO_MAX_VIEWS) || 8000   // просмотров статьи в месяц; выше — «слишком известна» (замер 14.12: F40 29 тыс., McLaren F1 28 тыс., Peugeot 205 7,9 тыс., Hyundai Pony 4,8 тыс.)
+const RETRO_TIME_BUDGET_S   = Number(process.env.RETRO_TIME_BUDGET_S) || 240 // сколько секунд за прогон искать подходящую модель (Википедия часто отвечает 429)
+const RETRO_RU_VIEWS_FACTOR = 3      // ru-статьи смотрят реже en: сравниваем «просмотры × 3» (замер 16.12: ГАЗ-69 — 5,4 тыс. в ru, при ×5 выходило 26,8 тыс.)
+const RETRO_MAX_CANDIDATES  = 12     // сколько моделей просмотреть за прогон
+const RETRO_MAX_AI_TRIES    = 3      // сколько раз за прогон дойти до генерации текста
+const RETRO_SECTIONS        = ['🏛', '🧬', '⚡', '🧭']
+const RETRO_MAX_PLAIN       = 880    // знаков текста без заголовков; шапка + автор фото + ссылка вместе — в лимите 1024
+
+// Сравнение названий: без регистра, диакритики и знаков препинания; кириллица → латиница (транслитом), чтобы
+// «ГАЗ-М1» в ru-вики и «GAZ-M1» в en-вики совпали («gazm1»), а марка «ГАЗ» узнавалась по brandId «gaz».
+const CYR_TRANSLIT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' }
+function foldName(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[а-яё]/g, ch => CYR_TRANSLIT[ch] ?? '').replace(/[^a-z0-9]+/g, '')
+}
+// Слова текста в свёрнутом виде («2.7» → «27»): для проверки «название стоит в тексте именно словом».
+function foldWords(s) {
+  return new Set((String(s || '').match(/[\p{L}\p{N}]+(?:[.,][\p{N}]+)*/gu) || []).map(foldName).filter(Boolean))
+}
+
+// Запросы к Википедии/Викимедии: по одному, с паузой, повтор при 429/5xx (Википедия быстро отвечает
+// «слишком много запросов», и тогда статьи «не находятся» молча — именно так выглядел первый пробный прогон).
+let retroLastRequestAt = 0
+async function retroFetchJson(url, label) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const wait = Math.max(0, retroLastRequestAt + 600 - Date.now())
+    if (wait) await new Promise(r => setTimeout(r, wait))
+    retroLastRequestAt = Date.now()
+    try {
+      // User-Agent в стиле, который просит Викимедиа (имя клиента/версия, без маскировки под браузер): обезличенный
+      const res = await fetch(url, { headers: { 'User-Agent': 'CarHistoryBot/1.0 (Node.js; low volume, about 1 request per second)', Accept: 'application/json' }, signal: AbortSignal.timeout(15000) })
+      if (res.status === 429 || res.status >= 500) {
+        const ra = Number(res.headers.get('retry-after'))
+        const delay = Math.min(30, ra > 0 ? ra : 3 * (attempt + 1)) * 1000
+        console.log(`    ⏳ ${label}: HTTP ${res.status}, жду ${delay / 1000} с (попытка ${attempt + 1}/4)`)
+        await new Promise(r => setTimeout(r, delay)); continue
+      }
+      if (res.status === 404) return { notFound: true }
+      if (!res.ok) { console.log(`    ⚠ ${label}: HTTP ${res.status}`); return null }
+      return await res.json()
+    } catch (e) {
+      if (attempt === 3) { console.log(`    ⚠ ${label}: ${e.message}`); return null }
+    }
+  }
+  console.log(`    ⚠ ${label}: Википедия не отвечает (слишком много запросов)`)
+  return null
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0
+    let t = Math.imul(a ^ a >>> 15, 1 | a)
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t
+    return ((t ^ t >>> 14) >>> 0) / 4294967296
+  }
+}
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
+const escHtml = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+function loadRetroState() {
+  let saved = {}
+  try { saved = JSON.parse(fs.readFileSync(PUBLISHED_IDS, 'utf-8')) } catch {}
+  const recs = Object.values(saved.records || {}).filter(r => r && r.kind === 'retro')
+  return {
+    saved,
+    doneSlugs: new Set(recs.map(r => r.slug).filter(Boolean)),
+    lastAt: recs.map(r => r.updatedAt).filter(Boolean).sort().pop() || null,
+  }
+}
+
+function saveRetroPost(slug, sent) {
+  const { saved } = loadRetroState()   // читаем заново: к моменту записи файл мог измениться
+  const id = `retro:${slug}`, key = `retro__${slug}`
+  const ids  = [...new Set([...(saved.ids || []), id])]
+  const keys = [...new Set([...(saved.keys || []), key])]
+  const records = { ...(saved.records || {}) }
+  const now = new Date().toISOString()
+  records[key] = { kind: 'retro', slug, messageId: sent.messageId, hasPhoto: !!sent.hasPhoto, channelId: SECONDARY_CH, ids: [id], updatedAt: now }
+  fs.mkdirSync(path.dirname(PUBLISHED_IDS), { recursive: true })
+  fs.writeFileSync(PUBLISHED_IDS, JSON.stringify({ ids, keys, records, updatedAt: now, total: ids.length }, null, 2))
+}
+
+// Кандидаты: модели графа, у которых есть галерея с лицензионными фото, которых ещё не публиковали в этом потоке
+// и по которым не было новостного поста (реестр ссылок на модели).
+function loadRetroPool(graph, state, onlySlug) {
+  let reg = {}
+  try { reg = JSON.parse(fs.readFileSync(MODEL_LINK_REGISTRY, 'utf-8')) } catch {}
+  const groups = new Map()
+  for (const n of graph.nodes) {
+    const slug = n.modelSlug || n.id
+    if (!groups.has(slug)) groups.set(slug, [])
+    groups.get(slug).push(n)
+  }
+  const pool = []
+  for (const [slug, nodes] of groups) {
+    if (onlySlug && slug !== onlySlug) continue
+    if (!fs.existsSync(path.join(GALLERY_DIR, `${slug}.json`))) continue
+    if (!onlySlug && (state.doneSlugs.has(slug) || nodes.some(n => reg[n.modelSlug || n.id]))) continue
+    pool.push({ slug, nodes: nodes.sort((a, b) => (a.year || 0) - (b.year || 0)) })
+  }
+  return pool
+}
+
+// Название для заголовка поста. Поле name в карточке бывает битым («M2 (» у BMW M2, «F1» без марки у McLaren F1),
+// поэтому берём общее начало названий всех поколений модели в графе: «BMW M2 F87» + «BMW M2 G87» + «BMW M2 CS
+// (F87)» → «BMW M2»; у модели с одним поколением — его название без «(год)» и без кода кузова в скобках.
+// Части названия марки: у «Москвич / АЗЛК» их две, остальные — одна; плюс идентификатор марки (brandId).
+function retroBrandParts(node) {
+  const parts = String(node.brandName || '').split(/\s*\/\s*/).map(s => s.trim()).filter(Boolean)
+  const id = String(node.brandId || '').replace(/-/g, ' ').trim()
+  return [...new Set(id ? [...parts, id] : parts)]
+}
+
+function retroDisplayName(slug, nodes) {
+  const parts = retroBrandParts(nodes[0])
+  const brand = String(nodes[0].brandName || '').split(/\s*\/\s*/)[0].trim() || parts[0] || ''
+  const lists = nodes.map(n => {
+    let s = String(n.fullName || n.label || '')
+      .replace(/\s*\((?:19|20)\d{2}\)/g, '').replace(/\s*\([^)]*\)?\s*$/, '').replace(/\s+/g, ' ').trim()
+    const hasBrand = parts.some(b => foldName(s).startsWith(foldName(b))) || (/[а-яё]/i.test(s) && !/[а-яё]/i.test(brand))   // «ГАЗ-67» — марка уже в названии
+    if (!hasBrand) s = `${brand} ${s}`
+    return s.split(' ')
+  })
+  let common = lists[0]
+  for (const t of lists.slice(1)) {
+    let i = 0
+    while (i < common.length && i < t.length && foldName(common[i]) === foldName(t[i])) i++
+    common = common.slice(0, i)
+  }
+  // Общее начало — одна лишь марка (поколения названы по-разному) → берём название самого раннего поколения.
+  const onlyBrand = foldName(common.join('')) === foldName(brand)
+  return ((common.length >= 2 || (common.length === 1 && /[а-яё]/i.test(common[0]))) && !onlyBrand ? common : lists[0]).join(' ')
+}
+
+// Отличительные части названия (без марки и года): «Hyundai Pony» → [pony]; «ГАЗ-67» → [67]; «Citroën Visa 1000 Pistes» →
+// [visa, 1000, pistes]. Дефис внутри слова («ГАЗ-67») — разделитель, а «2.7» остаётся одним словом.
+function retroModelTokens(name, node) {
+  const brandFold = [foldName(node.brandName), foldName(node.brandId), ...retroBrandParts(node).map(foldName)]
+  return (String(name).match(/[\p{L}\p{N}]+(?:[.,][\p{N}]+)*/gu) || [])
+    .filter(t => !/^(19|20)\d{2}$/.test(t))
+    .map(t => ({ raw: t, f: foldName(t) }))
+    .filter(t => t.f && !brandFold.includes(t.f) && !/^(co|and|und|et)$/.test(t.f))
+}
+
+// Фото: поколение, у которого больше всего снимков в галерее (при равенстве — более раннее); меньше трёх фото в галерее — не берём.
+// preferNodeId — поколение, о котором статья (см. retroSubjectNode): фото берём от него, чтобы снимок и текст были про одно и то же.
+function pickRetroPhoto(slug, nodes, preferNodeIds = null) {
+  let g
+  try { g = JSON.parse(fs.readFileSync(path.join(GALLERY_DIR, `${slug}.json`), 'utf-8')) } catch { return null }
+  const imgs = (g.images || []).filter(i => /^https:\/\//.test(i.url || ''))
+  if (imgs.length < 3) return null
+  const perGen = new Map()
+  for (const i of imgs) perGen.set(i.gen, (perGen.get(i.gen) || 0) + 1)
+  const yearOf = id => nodes.find(n => n.id === id)?.year || 9999
+  const best = entries => entries.sort((a, b) => b[1] - a[1] || yearOf(a[0]) - yearOf(b[0]))[0]?.[0]
+  const preferred = preferNodeIds?.length ? best([...perGen.entries()].filter(([g2]) => preferNodeIds.includes(g2))) : null
+  const gen = preferred || best([...perGen.entries()])
+  const img = imgs.find(i => i.gen === gen) || imgs[0]
+  return { img, node: nodes.find(n => n.id === img.gen) || nodes[0], total: imgs.length }
+}
+
+// Поколения, о которых написана найденная статья: те, у кого больше всего общих слов с заголовком статьи (без марки).
+// Если таких несколько (статья про всю линейку: «Audi TT») — вернутся все они; если общих слов нет ни у кого — пусто.
+function retroSubjectNodes(nodes, wiki) {
+  const brand = new Set(retroBrandParts(nodes[0]).map(foldName))
+  const titleWords = new Set()
+  for (const t of [wiki.en?.title, wiki.ru?.title].filter(Boolean)) for (const w of foldWords(t)) if (w.length >= 2 && !brand.has(w)) titleWords.add(w)
+  const scored = nodes.map(n => {
+    const words = foldWords(`${n.label || ''} ${n.fullName || ''} ${n.codeName || ''}`)
+    return { n, score: [...titleWords].filter(w => words.has(w)).length }
+  })
+  const top = Math.max(0, ...scored.map(s => s.score))
+  return top > 0 ? scored.filter(s => s.score === top).map(s => s.n) : []
+}
+
+// Строка об авторе для лицензий CC BY / CC BY-SA; у PD/CC0 указывать автора не требуется.
+function retroCredit(img) {
+  const c = img.credit || {}
+  const lic = String(c.license || '').trim()
+  if (!lic || /^(cc0|pd\b|public\s*domain)/i.test(lic)) return null
+  const author = escHtml(String(c.author || 'Wikimedia Commons').slice(0, 80))
+  const safe = u => /^https:\/\/[^\s"<>]+$/.test(u || '') ? u : null
+  const who = safe(c.pageUrl) ? `<a href="${safe(c.pageUrl)}">${author}</a>` : author
+  const what = safe(c.licenseUrl) ? `<a href="${safe(c.licenseUrl)}">${escHtml(lic)}</a>` : escHtml(lic)
+  return `📷 ${who} · ${what}`
+}
+
+// ── Википедия ───────────────────────────────────────────────────────────────────
+// Поиск: один запрос на язык; в ответе у каждой найденной статьи только начало (до ~1200 знаков — предел API при
+// нескольких статьях сразу). Полный текст выбранной статьи берётся отдельным запросом — wikiArticleText.
+async function wikiSearchPages(lang, query, limit = 5) {
+  const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=${limit}&gsrnamespace=0` +
+    `&prop=extracts|pageprops&ppprop=disambiguation&exintro=1&explaintext=1&exlimit=${limit}&format=json&formatversion=2`
+  const j = await retroFetchJson(url, `поиск ${lang}.wikipedia «${query}»`)
+  if (!j) return null   // null = не получилось спросить (≠ «спросили, ничего нет»)
+  return (j.query?.pages || []).sort((a, b) => (a.index || 99) - (b.index || 99))
+    .map(p => ({ title: p.title, extract: String(p.extract || '').replace(/\s+/g, ' ').trim(), disambig: !!p.pageprops && 'disambiguation' in p.pageprops }))
+}
+
+// Статья годится, если она про ЭТУ модель, а не про марку или родственную модель: главное слово названия стоит в
+// заголовке, ВСЕ остальные отличительные слова («1000 Pistes», «Carrera RS 2.7») — в заголовке или начале статьи, а марка
+// (или её латинский идентификатор, или первые 5 знаков — «moskvich» ↔ «Moskvitch») — в заголовке или начале текста.
+// Возвращает null, если статья подходит, иначе — причину отказа (её видно в пробном прогоне).
+function retroWikiPageReject(page, tokens, node) {
+  if (!page) return 'нет страницы'
+  if (page.disambig) return 'страница неоднозначностей'
+  if (page.extract.length < 60) return `пустое начало (${page.extract.length} зн.)`   // длину самой статьи проверяем позже, по полному тексту: у ГАЗ-69 вступление 128 знаков, а статья длинная
+  const brandKeys = [foldName(node.brandName), foldName(node.brandId), ...retroBrandParts(node).map(foldName)].filter(k => k.length >= 3)
+  const pre = foldName(node.brandId).slice(0, 5)
+  if (pre.length >= 5) brandKeys.push(pre)
+  const lead = `${page.title} ${page.extract.slice(0, 1200)}`
+  if (!brandKeys.some(k => foldName(lead).includes(k))) return `в заголовке и начале нет марки (${brandKeys.join('/')})`
+  const titleWords = foldWords(page.title), leadWords = foldWords(lead)
+  const inWords = (w, t) => w.has(t.f) || (t.f.length >= 5 && [...w].some(x => x.includes(t.f)))   // «pistes» ↔ «pistes1000», «sandrider» ↔ «sandriders»
+  const [main, ...rest] = tokens
+  if (!main) return 'в названии модели нет отличительных слов'
+  if (!inWords(titleWords, main)) return `в заголовке нет «${main.raw}»`
+  const lost = rest.filter(t => !inWords(leadWords, t))
+  return lost.length ? `в начале статьи нет: ${lost.map(t => t.raw).join(', ')}` : null
+}
+
+// Полный текст статьи (без заголовков разделов), с началом — для ссылки на факты из текста; до maxChars знаков.
+async function wikiArticleText(lang, title, maxChars = 3800) {
+  const url = `https://${lang}.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exsectionformat=plain&redirects=1&titles=${encodeURIComponent(title)}&format=json&formatversion=2`
+  const j = await retroFetchJson(url, `текст ${lang}.wikipedia «${title}»`)
+  const text = String(j?.query?.pages?.[0]?.extract || '').replace(/\n{2,}/g, '\n').replace(/[ \t]+/g, ' ').trim()
+  return text.slice(0, maxChars)
+}
+
+// Ищем сначала на «родном» языке модели (русские машины — ru, остальные — en), второй язык — только если первого мало.
+async function fetchRetroWiki(display, node) {
+  const tokens = retroModelTokens(display, node).filter(t => t.f.length >= 1)
+  const out = { ru: null, en: null, failed: false, rejected: [] }
+  if (!tokens.length) { out.rejected.push('в названии модели нет отличительных слов'); return out }
+  const cyr = /[а-яё]/i.test(display)
+  const brandLat = String(node.brandId).replace(/-/g, ' ')
+  const order = cyr ? ['ru', 'en'] : ['en', 'ru']
+  for (const lang of order) {
+    if (out[order[0]] && lang === order[1] && out[order[0]].text.length >= 1800) break   // первого языка хватило
+    const query = lang === 'ru' ? display : (cyr ? `${brandLat} ${tokens.map(t => t.raw).join(' ')}` : display)
+    const pages = await wikiSearchPages(lang, query)
+    if (pages === null) { out.failed = true; continue }
+    const verdicts = pages.map(p => ({ p, why: retroWikiPageReject(p, tokens, node) }))
+    const hit = verdicts.find(v => !v.why)?.p
+    if (!hit) { out.rejected.push(...verdicts.slice(0, 3).map(v => `${lang} «${v.p.title}»: ${v.why}`)); if (!pages.length) out.rejected.push(`${lang}: поиск «${query}» ничего не нашёл`); continue }
+    const full = await wikiArticleText(lang, hit.title)
+    out[lang] = { title: hit.title, text: full.length > hit.extract.length ? full : hit.extract }
+  }
+  return out
+}
+
+// Среднее число просмотров статьи в месяц за три последних полных месяца; null — не удалось узнать.
+async function wikiMonthlyViews(lang, title) {
+  const d = new Date()
+  const end = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 0))
+  const start = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 3, 1))
+  const f = x => x.toISOString().slice(0, 10).replace(/-/g, '')
+  const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/${lang}.wikipedia/all-access/user/${encodeURIComponent(title.replace(/ /g, '_'))}/monthly/${f(start)}/${f(end)}`
+  const j = await retroFetchJson(url, `просмотры ${lang}.wikipedia «${title}»`)
+  const v = (j?.items || []).map(i => i.views).filter(Number.isFinite)
+  return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null
+}
+
+// ── Данные и промпт ─────────────────────────────────────────────────────────────
+// Числа (л.с.) из полей графа в промпт НЕ идут (см. buildGraphContext: у узлов бывают чужие данные) — только названия
+// и годы поколений, заметки графа и справка из Википедии. Проверка фактов сверяет текст поста именно с этим набором.
+function buildRetroData(car, nodes, wiki) {
+  const gens = nodes.map(n => `  ${n.year}  ${n.label}${n.codeName ? `  [${n.codeName}]` : ''}`).join('\n')
+  const notes = nodes.map(n => String(n.note || '').trim()).filter(Boolean).slice(0, 3).map(t => `— ${t.slice(0, 500)}`)
+  const blocks = [`ПОКОЛЕНИЯ В ГРАФЕ AUTOEVOFLOW (только названия и годы):\n${gens}`]
+  if (notes.length) blocks.push(`ЗАМЕТКИ AUTOEVOFLOW:\n${notes.join('\n')}`)
+  const cap = wiki.ru && wiki.en ? 2400 : 3800   // общий объём справки ≈ 4–5 тыс. знаков: хватает любому провайдеру
+  if (wiki.ru) blocks.push(`ВИКИПЕДИЯ (ru), статья «${wiki.ru.title}»:\n${wiki.ru.text.slice(0, cap)}`)
+  if (wiki.en) blocks.push(`WIKIPEDIA (en), статья «${wiki.en.title}»:\n${wiki.en.text.slice(0, cap)}`)
+  const dataText = blocks.join('\n\n')
+  return { dataText, grounding: [`${car.brand} ${car.name} ${car.year || ''}`, dataText].join('\n') }
+}
+
+function buildRetroMessages(car, dataText) {
+  const system = 'Ты — автомобильный историк-фактолог для познавательного Telegram-канала об истории и эволюции автомобилей. Пишешь короткий рассказ о малоизвестной модели ТОЛЬКО по данным ниже: даты, названия и цифры берёшь из них, ничего не выдумываешь и не домысливаешь.'
+  const user = `АВТОМОБИЛЬ: ${car.brand} ${car.name}${car.year ? ` (с ${car.year} года)` : ''}
+
+${dataText}
+
+ПОДАЧА: рассказ-знакомство с моделью, о которой мало кто знает: что это за машина, когда и для чего появилась, чем отличалась от других. Новости, цены и продажи не нужны.
+
+СТРУКТУРА — заголовки дословно, каждый на отдельной строке:
+🏛 ИСТОРИЯ
+🧬 ЭВОЛЮЦИЯ
+⚡ ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ
+🧭 НАСЛЕДИЕ
+
+КАК ПИСАТЬ РАЗДЕЛЫ — каждый это короткий блок фактов из данных, склеивать их в «единый рассказ» не нужно:
+ИСТОРИЯ — когда, где и кем создана, для чего предназначалась (только названное в данных).
+ЭВОЛЮЦИЯ — какие поколения или модели были до и после (названия и годы из блока «ПОКОЛЕНИЯ В ГРАФЕ» и справки); что менялось между ними — только если названо в данных. Поколение в графе одно — одна короткая фраза.
+ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ — 2–3 конкретных факта из данных: конструкция, двигатель, тираж, необычная деталь.
+НАСЛЕДИЕ — чем запомнилась, где использовалась или что стало с линейкой дальше — только из данных. Без прогнозов на будущее.
+
+ГЛАВНОЕ ПРАВИЛО — ТОЛЬКО ФАКТЫ ИЗ ДАННЫХ ВЫШЕ. Текст проверяет программа: пост, в котором есть что-то лишнее, не будет опубликован.
+— Каждое число с единицей (л.с., кВт, Н·м, секунды, км/ч, цена, тираж, проценты) и каждое название латиницей (платформа, двигатель, город, конкурент) обязаны БУКВАЛЬНО присутствовать в данных выше. Нет в данных — не пиши. Не подставляй «похожие» цифры из памяти, не пересчитывай единицы.
+— Каждый год и каждый срок («через 50 лет», «за 22 года») тоже должны быть названы в данных выше. Сроки сам не вычисляй, годы из памяти не называй: нет года в данных — пиши без него.
+— С конкурентами сравнивай, только если они и их цифры названы в данных. Иначе не сравнивай.
+— Мало данных — пиши короче: лучше 50 слов точных фактов, чем 95 слов с догадками.
+
+ЖЁСТКИЕ ТРЕБОВАНИЯ — нарушение = плохой пост:
+ДЛИНА: от 60 до 95 слов суммарно. Короткие предложения, никакой воды.
+ЗАПРЕЩЕНО: «является», «представляет собой», «позиционируется», «знаковый», «культовый», «легендарный», «уникальный».
+ЗАПРЕЩЕНЫ ПОЛНОСТЬЮ (программа отклоняет текст с ними, даже если в данных есть похожее): «первый/первая/впервые», «самый …», «рекорд», «вдвое/втрое», «единственный», «лучший», «быстрейший», «мощнейший», «эпоха», «дух времени». Пиши факт без оценки: не «первый серийный автомобиль», а «серийный автомобиль».
+ИСТОЧНИКИ: не упоминай Википедию, граф, заметки и сами «данные» — просто излагай факты.
+ЯЗЫК: связный русский текст; единицы по-русски (л.с., кВт, Н·м, км/ч); названия моделей и технические названия — как в данных; без цепочек слов через дефис.
+ФОРМАТИРОВАНИЕ: <b>ключевые числа и факты из данных</b>, <i>технические названия и кодовые имена</i>. Тегов <b> столько, сколько реальных фактов.
+HTML: только <b> и <i>. Запрещены * # _ ~ [ ] ( ).`
+  return [{ role: 'system', content: system }, { role: 'user', content: user }]
+}
+
+// 🧭 НАСЛЕДИЕ — не из набора SECTION_HEADERS, поэтому жирное начертание заголовка ставим здесь.
+const fixRetroHeaders = s => s.replace(/^🧭\s*(?:<b>)?\s*НАСЛЕДИ[ЕЯ]\s*(?:<\/b>)?\s*$/gmu, '🧭 <b>НАСЛЕДИЕ</b>')
+
+// Один кандидат → { skip: причина } или готовый к отправке пост. Дешёвые проверки идут первыми, ИИ — последним.
+async function prepareRetro(cand, opts) {
+  const { slug, nodes } = cand
+  const last = nodes[nodes.length - 1]
+  const display = retroDisplayName(slug, nodes)
+  let photo = pickRetroPhoto(slug, nodes)
+  if (!photo) return { slug, display, skip: 'в галерее меньше трёх фото' }
+
+  const wiki = await fetchRetroWiki(display, last)
+  if (!wiki.ru && !wiki.en) return { slug, display, rejected: wiki.rejected, skip: wiki.failed ? 'Википедия не ответила (пробую другую модель)' : 'нет подходящей статьи в Википедии (ru/en)' }
+  const wikiNames = { wikiRu: wiki.ru?.title || null, wikiEn: wiki.en?.title || null }
+  // Снимок и текст должны быть про одно поколение: если статья про конкретное поколение (а не про всю линейку),
+  // а фото именно его в галерее нет, — модель не подходит («Hyundai Excel» в линейке Accent: в галерее только Accent).
+  const subjects = retroSubjectNodes(nodes, wiki)
+  if (subjects.length) {
+    const p = pickRetroPhoto(slug, nodes, subjects.map(n => n.id))
+    if (p && subjects.some(n => n.id === p.node.id)) photo = p
+    else if (subjects.length < nodes.length) return { slug, display, ...wikiNames, skip: `в галерее нет фото поколения, о котором статья («${subjects[0].label}», ${subjects[0].year})` }
+  }
+  const textLen = (wiki.ru?.text.length || 0) + (wiki.en?.text.length || 0)
+  if (textLen < 600) return { slug, display, ...wikiNames, skip: `мало текста в Википедии (${textLen} зн.)` }
+
+  // Статья должна быть про те же годы: хотя бы один год поколения из графа (±1) назван в её тексте. Это ловит чужую статью
+  // с похожим названием (замер 14.12: «Fiat Abarth 500» нашёл «Fiat-Abarth 750», 1956–1960, — другая машина).
+  const textYears = new Set([...`${wiki.ru?.text || ''} ${wiki.en?.text || ''}`.matchAll(/(?<![\d.,])((?:18|19|20)\d{2})(?!\d)/g)].map(m => Number(m[1])))
+  const nodeYears = [...new Set(nodes.map(n => n.year).filter(Boolean))].sort((a, b) => a - b)
+  if (nodeYears.length && !nodeYears.some(y => textYears.has(y) || textYears.has(y - 1) || textYears.has(y + 1)))
+    return { slug, display, ...wikiNames, skip: `в статье нет годов поколений из графа (${nodeYears.join(', ')})` }
+
+  // Известность: просмотры статьи в месяц; ru-статьи смотрят реже en, поэтому их просмотры умножаем на
+  // RETRO_RU_VIEWS_FACTOR; если есть обе статьи — берём бо́льшее (осторожно: сомнение = «слишком известна»).
+  const vs = []
+  if (wiki.en) vs.push({ v: await wikiMonthlyViews('en', wiki.en.title), via: 'en', k: 1 })
+  if (wiki.ru) vs.push({ v: await wikiMonthlyViews('ru', wiki.ru.title), via: `ru×${RETRO_RU_VIEWS_FACTOR}`, k: RETRO_RU_VIEWS_FACTOR })
+  const known = vs.filter(x => x.v != null).map(x => ({ views: x.v * x.k, via: x.via })).sort((a, b) => b.views - a.views)
+  const views = known.length ? known[0].views : null, via = known.length ? known[0].via : ''
+  if (!opts.ignoreViews) {
+    if (views == null) return { slug, display, ...wikiNames, skip: 'не удалось узнать число просмотров статьи' }
+    if (views > RETRO_MAX_VIEWS) return { slug, display, ...wikiNames, views, skip: `слишком известна: ${views} просмотров в месяц (${via}) при пороге ${RETRO_MAX_VIEWS}` }
+  }
+
+  const siteUrl = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
+  const car = {
+    id: `retro:${slug}`, source: 'graph', sourceLabel: 'AutoEvoFlow',
+    brand: last.brandName || last.brandId, brandSlug: last.brandId,
+    name: display, fullName: display, year: nodes[0].year, description: '',
+    pageUrl: `${siteUrl}/model/${slug}`, imageUrl: photo.img.url, thumbUrl: null,
+    // Строка «📷 автор · лицензия» на этапе разработки и тестов выключена (решение владельца 16.12); включается
+    // флагом --credit или RETRO_CREDIT=1. ПЕРЕД боевым запуском вернуться к вопросу: лицензии CC BY / CC BY-SA требуют указать автора.
+    _requireSections: RETRO_SECTIONS, _maxPlain: RETRO_MAX_PLAIN, _credit: opts.credit ? retroCredit(photo.img) : null,
+  }
+  const meta = { slug, display, views, via, ...wikiNames, textLen, photo }
+  if (!hasModelName(car)) return { ...meta, skip: 'в названии нет модели' }
+  if (opts.noAi) return { ...meta, car, skip: null, noAi: true }
+
+  const { dataText, grounding } = buildRetroData(car, nodes, wiki)
+  if (opts.showData) console.log(`\n----- ДАННЫЕ ДЛЯ МОДЕЛИ (${dataText.length} зн.) -----\n${dataText}\n----- конец данных -----`)
+  let result
+  if (opts.storyFile) {
+    // Для разработки: текст берётся из файла, но проходит те же проверки формы и фактов, что и ответ ИИ-провайдера.
+    const raw = fs.readFileSync(opts.storyFile, 'utf-8').trim()
+    const why = whyNotWellFormed(raw, car)
+    if (why) return { ...meta, skip: `текст из файла не прошёл проверку формы: ${why}` }
+    const facts = checkStoryFacts(raw, grounding)
+    if (!facts.ok) return { ...meta, skip: `в тексте из файла есть то, чего нет в данных: ${formatFactIssues(facts.issues, 20)}` }
+    result = { story: raw, provider: 'файл (написан вручную)' }
+  } else {
+    if (opts.aiTries.n >= RETRO_MAX_AI_TRIES) return { ...meta, skip: 'лимит попыток генерации за прогон' }
+    opts.aiTries.n++
+    result = await generateWithProviders(buildRetroMessages(car, dataText), car, grounding, { indent: '    ' })
+  }
+  if (!result) return { ...meta, skip: 'ни один ИИ-провайдер не дал годный текст (недоступны или не прошли проверку формы/фактов)' }
+  const story = fixRetroHeaders(sanitizeStory(result.story))
+  const caption = buildCaption(car, story, photo.node)
+  const visible = caption.replace(/<[^>]+>/g, '').length
+  if (visible > 1000) return { ...meta, skip: `подпись длиннее лимита Telegram (${visible} знаков)` }
+  return { ...meta, car, story, provider: result.provider, caption, visible, node: photo.node, skip: null }
+}
+
+async function runRetro(args) {
+  const isDry = args.includes('--dry-run'), isForce = args.includes('--force')
+  const opt = name => { const i = args.indexOf(name); return i !== -1 ? args[i + 1] : null }
+  const onlySlug = opt('--model')
+  const count = Number(opt('--count')) || 1
+  const opts = {
+    noAi: args.includes('--no-ai'), ignoreViews: args.includes('--ignore-views') || !!onlySlug, aiTries: { n: 0 },
+    credit: args.includes('--credit') || process.env.RETRO_CREDIT === '1',
+    showData: args.includes('--show-data'), storyFile: opt('--story-file'),   // только для разработки (пробный режим)
+  }
+  if (opts.storyFile && !isDry) { console.log('[retro] --story-file только вместе с --dry-run'); return }
+  const startedAt = Date.now()
+
+  if (!isDry) {
+    if (process.env.PUBLISH_OWNER === 'ci' && process.env.GITHUB_ACTIONS !== 'true' && !args.includes('--force-local')) {
+      console.log('[retro] публикацию ведёт GitHub Actions (PUBLISH_OWNER=ci) — локально не публикую (разово: --force-local)'); return
+    }
+    const token = process.env.TELEGRAM_BOT_TOKEN
+    if (!token || token === 'your_bot_token_here') { console.log('[retro] TELEGRAM_BOT_TOKEN не задан — пропускаю'); return }
+    if (!SECONDARY_CH) { console.log('[retro] TELEGRAM_CHANNEL_SECONDARY не задан — пропускаю'); return }
+  }
+
+  const state = loadRetroState()
+  if (!isDry && !isForce && state.lastAt) {
+    const hours = (Date.now() - new Date(state.lastAt).getTime()) / 3600e3
+    if (hours < RETRO_MIN_HOURS) { console.log(`[retro] прошлый рассказ был ${hours.toFixed(1)} ч назад (< ${RETRO_MIN_HOURS} ч) — жду`); return }
+  }
+
+  const graph = loadGraph()
+  const pool = loadRetroPool(graph, state, onlySlug)
+  if (!pool.length) { console.log(onlySlug ? `[retro] модель «${onlySlug}» не найдена или без галереи` : '[retro] нет подходящих моделей'); return }
+  const rnd = mulberry32(hashStr(`${new Date().toISOString().slice(0, 10)}|${opt('--seed') || ''}`))
+  const order = pool.map(c => ({ c, k: rnd() })).sort((a, b) => a.k - b.k).map(x => x.c)
+  const maxLook = Number(opt('--max-look')) || RETRO_MAX_CANDIDATES
+  console.log(`[retro] кандидатов: ${pool.length}${onlySlug ? '' : `, просмотрю до ${maxLook}`}; режим: ${isDry ? 'ПРОБНЫЙ (без отправки)' : 'боевой'}`)
+
+  let done = 0, looked = 0
+  for (const cand of order) {
+    if (done >= count || looked >= maxLook) break
+    if ((Date.now() - startedAt) / 1000 > RETRO_TIME_BUDGET_S) { console.log(`\n[retro] вышло время поиска (${RETRO_TIME_BUDGET_S} с) — продолжу в следующий раз`); break }
+    looked++
+    console.log(`\n▶ ${cand.slug}`)
+    let r
+    try { r = await prepareRetro(cand, opts) } catch (e) { console.log(`  ❌ ${e.message}`); continue }
+    const wikiInfo = `Википедия: ${[r.wikiRu && `ru «${r.wikiRu}»`, r.wikiEn && `en «${r.wikiEn}»`].filter(Boolean).join(', ') || '—'}`
+    if (r.skip) {
+      console.log(`  ⏭  ${r.display}: ${r.skip}${r.wikiRu || r.wikiEn ? ` [${wikiInfo}]` : ''}`)
+      if (isDry && r.rejected?.length) for (const why of r.rejected.slice(0, 6)) console.log(`       · отклонено: ${why}`)
+      continue
+    }
+    console.log(`  ✔ ${r.display}: ${wikiInfo}; просмотров/мес: ${r.views} (${r.via}); текста ${r.textLen} зн.; фото в галерее: ${r.photo.total}; кадр: поколение «${r.photo.node.label}» (${r.photo.node.year})`)
+    if (r.noAi) { console.log('  (--no-ai: генерацию пропускаю)'); done++; continue }
+    if (isDry) {
+      console.log(`\n${'─'.repeat(60)}\n${r.caption.replace(/<a href="[^"]*">(.*?)<\/a>/g, '$1').replace(/<\/?[bi]>/g, '')}\n${'─'.repeat(60)}`)
+      console.log(`  фото: ${r.car.imageUrl.split('?')[0]} (поколение «${r.node.label}», ${r.node.year}${r.photo.img.credit?.license ? `; лицензия ${r.photo.img.credit.license}` : ''})`)
+      console.log(`  провайдер: ${r.provider}; подпись ${r.visible}/1024 знаков; строка автора фото в подписи: ${r.car._credit ? 'есть' : 'нет (выключена, включает --credit)'}`)
+      done++; continue
+    }
+    const sent = await publishToTelegram(r.car, r.story, SECONDARY_CH, r.node)
+    saveRetroPost(r.slug, sent)
+    console.log(`  ✅ Опубликовано в общий канал [${r.provider}], сообщение ${sent.messageId}`)
+    done++
+  }
+  console.log(`\n[retro] ${isDry ? 'показано' : 'опубликовано'}: ${done}/${count}; просмотрено кандидатов: ${looked}`)
+}
+
 // ─── Main ─────────────────────────────────────────────────────────────────────
 async function main() {
   if (require.main !== module) return // подключили как модуль (test-publish-guards.js) — публикацию не запускаем
@@ -2428,6 +2921,9 @@ async function main() {
   const modelId  = modelIdx !== -1 ? args[modelIdx + 1] : null
   const carIdx   = args.indexOf('--car-id')
   const carId    = carIdx !== -1 ? args[carIdx + 1] : null
+
+  // ── Режим --retro: рассказ про малоизвестную модель для общего канала (см. блок RETRO выше) ──
+  if (args.includes('--retro')) { await runRetro(args); return }
 
   // ── Режим --car-id <id>: публикуем конкретную машину из latest-cars.json ─────
   if (carId) {
