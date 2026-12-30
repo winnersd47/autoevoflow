@@ -282,29 +282,89 @@ def _angle_score(title: str) -> int:
     return 1
 
 
+def _visual_exterior_score(url: str) -> float:
+    """Быстрая визуальная оценка: насколько фото похоже на экстерьер.
+
+    Скачивает 200px миниатюру (кешируется). Возвращает 0.0–1.0.
+    Метрики:
+      - Насыщенность цвета: яркий кузов > серый интерьер
+      - Гладкость центра: панели кузова гладкие > приборная панель детальная
+    """
+    small_url = re.sub(r'/(\d+)px-', '/200px-', url)
+    cache_key  = "v_" + hashlib.md5(small_url.encode()).hexdigest()[:16]
+    cache_path = CACHE_DIR / f"{cache_key}.jpg"
+    try:
+        if cache_path.exists() and cache_path.stat().st_size > 500:
+            img = Image.open(cache_path).convert("RGB")
+        else:
+            req = urllib.request.Request(small_url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = resp.read()
+            cache_path.write_bytes(data)
+            time.sleep(0.3)
+            img = Image.open(BytesIO(data)).convert("RGB")
+    except Exception:
+        return 0.5  # нейтральная оценка при ошибке
+
+    arr = np.array(img, dtype=np.float32) / 255.0
+    h, w = arr.shape[:2]
+
+    # 1. Насыщенность — экстерьер ярче
+    r, g, b = arr[:,:,0], arr[:,:,1], arr[:,:,2]
+    max_c = np.maximum(np.maximum(r, g), b)
+    min_c = np.minimum(np.minimum(r, g), b)
+    sat = ((max_c - min_c) / (max_c + 0.001)).mean()
+
+    # 2. Градиент центра — высокий = много деталей (интерьер)
+    gray = np.mean(arr, axis=2)
+    gy = np.abs(np.diff(gray, axis=0))
+    gx = np.abs(np.diff(gray, axis=1))
+    cy0, cy1 = h // 4, 3 * h // 4
+    cx0, cx1 = w // 4, 3 * w // 4
+    center_grad = (gy[cy0:cy1, :].mean() + gx[:, cx0:cx1].mean()) / 2
+    smooth = max(0.0, 1.0 - center_grad * 8)
+
+    return float(sat * 0.4 + smooth * 0.6)
+
+
 def pick_best_image(images: list) -> dict:
     """Выбирает фото с лучшим ракурсом 3/4 спереди.
 
-    Приоритет: 3/4 фронт > фронт > нейтральный > задний.
-    Внутри одного уровня — соотношение ближе к 1.8:1 (типичный 3/4-снимок).
+    Этап 1 (title-based): 3/4 фронт > фронт > нейтральный > задний > интерьер.
+    Этап 2 (visual, только для нейтральных): скачивает 200px миниатюры и
+    выбирает с наибольшим визуальным экстерьер-скором.
     """
     if not images:
         return None
 
-    def sort_key(img):
+    def sort_key_text(img):
         angle = _angle_score(img.get("title", ""))
         w, h = img.get("w", 1280), img.get("h", 720)
         ratio = w / max(h, 1)
-        ratio_penalty = abs(ratio - 1.8)  # 1.8:1 — идеальный 3/4-ракурс
-        return (-angle, ratio_penalty)   # сначала лучший угол, потом ближе к 1.8:1
+        ratio_penalty = abs(ratio - 1.8)
+        return (-angle, ratio_penalty)
 
-    ranked = sorted(images, key=sort_key)
-    # Если лучшее — задний/интерьер, берём первый экстерьер (или первое вообще)
+    ranked = sorted(images, key=sort_key_text)
     best = ranked[0]
-    if _angle_score(best.get("title", "")) <= 0:
+    best_angle = _angle_score(best.get("title", ""))
+
+    # Если только задние/интерьерные — берём первый не-задний и не-интерьер
+    if best_angle <= 0:
         exterior = [img for img in images if _angle_score(img.get("title", "")) > 0]
         return exterior[0] if exterior else images[0]
-    return best
+
+    # Нашли явный 3/4 или front → берём без визуальной проверки
+    if best_angle >= 2:
+        return best
+
+    # Нейтральные заголовки: визуальная проверка среди топ-5 кандидатов
+    neutral_top = [img for img in ranked if _angle_score(img.get("title", "")) == 1][:5]
+    if len(neutral_top) <= 1:
+        return best
+
+    scored = [(img, _visual_exterior_score(img.get("url", ""))) for img in neutral_top]
+    scored.sort(key=lambda x: -x[1])
+    return scored[0][0]
 
 
 # ── Алгоритм скетча ──────────────────────────────────────────────────────────
