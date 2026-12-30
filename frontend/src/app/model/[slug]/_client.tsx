@@ -58,11 +58,14 @@ function getNftRarity(tags: string[] = [], segment = '', bodyType = '') {
 }
 
 function NftSketchCard({ slug, model, isRu }: { slug: string; model: { tags?: string[]; segment?: string; bodyType?: string; fullName?: string; name?: string; brand?: { name?: string } }; isRu: boolean }) {
+  const [visible, setVisible] = React.useState(true);
   const rarity = getNftRarity(model.tags, model.segment, model.bodyType);
   const displayName = model.fullName ?? `${model.brand?.name ?? ''} ${model.name ?? ''}`.trim();
   const mintLabel = isRu ? 'Минт NFT' : 'Mint NFT';
   const collectionLabel = isRu ? 'Genesis Collection' : 'Genesis Collection';
   const comingSoonLabel = isRu ? 'Скоро' : 'Coming soon';
+
+  if (!visible) return null;
 
   return (
     <div className="hidden md:flex flex-shrink-0 items-center justify-center">
@@ -82,7 +85,7 @@ function NftSketchCard({ slug, model, isRu }: { slug: string; model: { tags?: st
               alt={displayName}
               className="w-full h-full object-cover"
               style={{ mixBlendMode: 'screen', opacity: 0.9 }}
-              onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+              onError={() => setVisible(false)}
             />
             {/* Rarity badge */}
             <div className="absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-black tracking-widest"
