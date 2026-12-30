@@ -2440,12 +2440,15 @@ async function dryRun(car, graph, { skipThin = false } = {}) {
 //   • фото — public/data/gallery/<modelSlug>.json (лицензии проверены при сборке галереи); автор и лицензия
 //     CC BY / CC BY-SA указываются строкой в подписи;
 //   • не больше одного поста за прогон и не чаще раза в RETRO_MIN_HOURS часов;
+//   • язык: после проверок черновик проходит «редактор» — второй вызов ИИ исправляет согласование, кальки и телеграфный
+//     стиль, ничего не добавляя (editRetroStory). Правка принимается, только если сохранила все числа и разделы, не выросла
+//     в длину и снова прошла проверки формы и фактов; иначе остаётся черновик. Выключатель — RETRO_EDIT=0 или --no-edit;
 //   • в ленту /latest («Новинки») такие посты не попадают и реестр ссылок на модели не трогается — иначе
 //     настоящая новость об этой же модели потом отбрасывалась бы как «уже публиковалась».
 // Состояние — published-ids.json: records["retro__<slug>"] с kind:"retro" (sync-published-to-git.js сливает
 // его так же, как состояние новостей).
 // Запуск: node scripts/publish-new-stories.js --retro [--dry-run] [--model <modelSlug>] [--count N] [--seed S]
-//         [--no-ai] [--ignore-views] [--force] [--force-local]
+//         [--no-ai] [--no-edit] [--ignore-views] [--force] [--force-local]
 const GALLERY_DIR           = path.join(__dirname, '../public/data/gallery')
 const MODEL_CARDS_DIR       = path.join(__dirname, '../public/data/models')
 const RETRO_MIN_HOURS       = Number(process.env.RETRO_MIN_HOURS) || 20
@@ -2456,6 +2459,7 @@ const RETRO_MAX_CANDIDATES  = 12     // сколько моделей просм
 const RETRO_MAX_AI_TRIES    = 3      // сколько раз за прогон дойти до генерации текста
 const RETRO_SECTIONS        = ['🏛', '🧬', '⚡', '🧭']
 const RETRO_MAX_PLAIN       = 880    // знаков текста без заголовков; шапка + автор фото + ссылка вместе — в лимите 1024
+const RETRO_EDIT            = process.env.RETRO_EDIT !== '0'   // проход-«редактор»: второй вызов ИИ вычитывает язык черновика (см. editRetroStory); RETRO_EDIT=0 — выключить
 
 // Сравнение названий: без регистра, диакритики и знаков препинания; кириллица → латиница (транслитом), чтобы
 // «ГАЗ-М1» в ru-вики и «GAZ-M1» в en-вики совпали («gazm1»), а марка «ГАЗ» узнавалась по brandId «gaz».
@@ -2727,7 +2731,7 @@ function buildRetroData(car, nodes, wiki) {
 }
 
 function buildRetroMessages(car, dataText) {
-  const system = 'Ты — автомобильный историк-фактолог для познавательного Telegram-канала об истории и эволюции автомобилей. Пишешь короткий рассказ о малоизвестной модели ТОЛЬКО по данным ниже: даты, названия и цифры берёшь из них, ничего не выдумываешь и не домысливаешь.'
+  const system = 'Ты — автомобильный историк-рассказчик для познавательного Telegram-канала об истории и эволюции автомобилей. Пишешь короткий связный рассказ о малоизвестной модели грамотным литературным русским языком и ТОЛЬКО по данным ниже: даты, названия и цифры берёшь из них, ничего не выдумываешь и не домысливаешь.'
   const user = `АВТОМОБИЛЬ: ${car.brand} ${car.name}${car.year ? ` (с ${car.year} года)` : ''}
 
 ${dataText}
@@ -2740,11 +2744,11 @@ ${dataText}
 ⚡ ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ
 🧭 НАСЛЕДИЕ
 
-КАК ПИСАТЬ РАЗДЕЛЫ — каждый это короткий блок фактов из данных, склеивать их в «единый рассказ» не нужно:
+КАК ПИСАТЬ РАЗДЕЛЫ — под каждым заголовком 1–2 законченных предложения (подлежащее и сказуемое); читается как рассказ живого человека, а не как перечень данных, но факты — только из данных:
 ИСТОРИЯ — когда, где и кем создана, для чего предназначалась (только названное в данных).
 ЭВОЛЮЦИЯ — какие поколения или модели были до и после (названия и годы из блока «ПОКОЛЕНИЯ В ГРАФЕ» и справки); что менялось между ними — только если названо в данных. Поколение в графе одно — одна короткая фраза.
-ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ — 2–3 конкретных факта из данных: конструкция, двигатель, тираж, необычная деталь.
-НАСЛЕДИЕ — чем запомнилась, где использовалась или что стало с линейкой дальше — только из данных. Без прогнозов на будущее.
+ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ — одна главная особенность из данных (конструкция, двигатель, тираж, необычная деталь) и одно–два предложения о ней; цифры вплетай в предложение, а не перечисляй через точку с запятой; чисел с единицами в разделе не больше трёх.
+НАСЛЕДИЕ — что стало с линейкой дальше, какая модель пришла на смену, чем эта запомнилась или где использовалась — только из данных; технику (двигатели, шасси) здесь заново не пересказывай. Без прогнозов на будущее.
 
 ГЛАВНОЕ ПРАВИЛО — ТОЛЬКО ФАКТЫ ИЗ ДАННЫХ ВЫШЕ. Текст проверяет программа: пост, в котором есть что-то лишнее, не будет опубликован.
 — Каждое число с единицей (л.с., кВт, Н·м, секунды, км/ч, цена, тираж, проценты) и каждое название латиницей (платформа, двигатель, город, конкурент) обязаны БУКВАЛЬНО присутствовать в данных выше. Нет в данных — не пиши. Не подставляй «похожие» цифры из памяти, не пересчитывай единицы.
@@ -2753,11 +2757,14 @@ ${dataText}
 — Мало данных — пиши короче: лучше 50 слов точных фактов, чем 95 слов с догадками.
 
 ЖЁСТКИЕ ТРЕБОВАНИЯ — нарушение = плохой пост:
-ДЛИНА: от 60 до 95 слов суммарно. Короткие предложения, никакой воды.
+ДЛИНА: от 70 до 100 слов суммарно, не больше 850 знаков без заголовков. Предложения короткие, без воды.
 ЗАПРЕЩЕНО: «является», «представляет собой», «позиционируется», «знаковый», «культовый», «легендарный», «уникальный».
 ЗАПРЕЩЕНЫ ПОЛНОСТЬЮ (программа отклоняет текст с ними, даже если в данных есть похожее): «первый/первая/впервые», «самый …», «рекорд», «вдвое/втрое», «единственный», «лучший», «быстрейший», «мощнейший», «эпоха», «дух времени». Пиши факт без оценки: не «первый серийный автомобиль», а «серийный автомобиль».
 ИСТОЧНИКИ: не упоминай Википедию, граф, заметки и сами «данные» — просто излагай факты.
-ЯЗЫК: связный русский текст; единицы по-русски (л.с., кВт, Н·м, км/ч); названия моделей и технические названия — как в данных; без цепочек слов через дефис.
+ЯЗЫК — грамотный русский, как в хорошем журнале:
+— согласуй прилагательные, местоимения и глаголы с существительными в роде, числе и падеже («новая решётка», «новый седан»); перед ответом перечитай текст и исправь ошибки согласования;
+— не переводи английские слова дословно: executive car — «автомобиль бизнес-класса» или «представительский седан», grille — «решётка радиатора», facelift — «рестайлинг», saloon — «седан», estate или wagon — «универсал», trim — «комплектация», unveiled — «представлен»;
+— единицы по-русски (л.с., кВт, Н·м, км/ч); названия моделей и технические названия — как в данных; слова через дефис не склеивай (кроме общепринятых: «бизнес-класс», «концепт-кар»).
 ФОРМАТИРОВАНИЕ: <b>ключевые числа и факты из данных</b>, <i>технические названия и кодовые имена</i>. Тегов <b> столько, сколько реальных фактов.
 HTML: только <b> и <i>. Запрещены * # _ ~ [ ] ( ).`
   return [{ role: 'system', content: system }, { role: 'user', content: user }]
@@ -2765,6 +2772,94 @@ HTML: только <b> и <i>. Запрещены * # _ ~ [ ] ( ).`
 
 // 🧭 НАСЛЕДИЕ — не из набора SECTION_HEADERS, поэтому жирное начертание заголовка ставим здесь.
 const fixRetroHeaders = s => s.replace(/^🧭\s*(?:<b>)?\s*НАСЛЕДИ[ЕЯ]\s*(?:<\/b>)?\s*$/gmu, '🧭 <b>НАСЛЕДИЕ</b>')
+
+// ── Проход-«редактор» ────────────────────────────────────────────────────────────────────────────────────────────────
+// Черновик уже прошёл проверки формы и фактов, но у бесплатных моделей в русском бывают ошибки рода и падежа, кальки с
+// английского и телеграфный стиль (пробный прогон №130, 30.12.2026: «в 1986 г. появился новый решётка», «седан‑исполнитель»,
+// цифры через точку с запятой). Второй вызов ИИ вычитывает ТОЛЬКО язык; правка принимается, лишь если сохранила все числа и
+// разделы черновика, не выросла в длину, не принесла «казённых» слов и снова прошла проверки формы и фактов
+// (generateWithProviders). Иначе остаётся черновик: редактор текст ухудшить не может.
+
+// Кальки с английского, которые модели повторяют: «executive car» → «седан‑исполнитель», «исполнительный класс».
+// Падеж берём из окончания существительного; заглавная буква в начале предложения сохраняется.
+const CALQUE_SEDAN_ENDINGS = { '': 'ий', 'а': 'ого', 'у': 'ому', 'ом': 'им', 'е': 'ом' }
+const keepFirstCase = (orig, repl) => (orig[0] !== orig[0].toLowerCase() ? repl[0].toUpperCase() + repl.slice(1) : repl)
+function fixRetroCalques(text) {
+  return String(text)
+    .replace(/седан(а|у|ом|е)?[-\u2010-\u2015]исполнител(?:ь|я|ю|ем|е)(?![а-яё])/giu,
+      (m, end) => keepFirstCase(m, `представительск${CALQUE_SEDAN_ENDINGS[(end || '').toLowerCase()]} седан${end || ''}`))
+    .replace(/исполнительн(?:ый|ого|ому|ым|ом) класс(а|у|ом|е)?(?![а-яё])/giu,
+      (m, end) => keepFirstCase(m, `бизнес-класс${end || ''}`))
+}
+
+const retroPlain = s => sanitizeStory(s).replace(SECTION_HEADER_RE, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+
+// Числа текста в нормальном виде («56 428» → «56428», «0,37» → «0.37»): так видно, что редактор ничего не потерял и не добавил.
+function retroNumberTokens(text) {
+  const out = new Set()
+  for (const m of retroPlain(text).matchAll(/\d+(?:[ \u00a0\u202f]\d{3}(?!\d))*(?:[.,]\d+)?/g)) out.add(m[0].replace(/[ \u00a0\u202f]/g, '').replace(',', '.'))
+  return out
+}
+
+const RETRO_STYLE_BANNED = /является|представляет собой|позиционируется|знаков(?:ый|ая|ое|ые|ого|ому|ым|ых)|культов|легендарн|уникальн/iu
+// → null, если правка годна, иначе причина отказа.
+function retroEditRejectReason(draft, edited, sections = RETRO_SECTIONS) {
+  const a = retroNumberTokens(draft), b = retroNumberTokens(edited)
+  const lost = [...a].filter(x => !b.has(x)), added = [...b].filter(x => !a.has(x))
+  if (lost.length) return `потеряны числа: ${lost.join(', ')}`
+  if (added.length) return `добавлены числа: ${added.join(', ')}`
+  const pos = sections.map(e => String(edited).indexOf(e))
+  if (pos.some(p => p < 0) || pos.some((p, i) => i && p <= pos[i - 1])) return 'нарушены разделы или их порядок'
+  const pa = retroPlain(draft), pb = retroPlain(edited)
+  // Связные предложения вместо обрывков закономерно длиннее (замер на образце №130: +17%), но «воды» редактор добавлять не должен.
+  if (pb.length > Math.min(RETRO_MAX_PLAIN, Math.ceil(pa.length * 1.25) + 20)) return `текст вырос: ${pa.length} → ${pb.length} знаков`
+  if (pb.length < pa.length * 0.6) return `текст сильно сократился: ${pa.length} → ${pb.length} знаков`
+  const bad = RETRO_STYLE_BANNED.exec(pb)
+  if (bad && !RETRO_STYLE_BANNED.test(pa)) return `появилось слово «${bad[0]}»`
+  return null
+}
+
+function buildRetroEditMessages(draft) {
+  const system = 'Ты — строгий литературный редактор русскоязычного Telegram-канала об автомобилях. Исправляешь язык и стиль готового текста, не меняя его фактов.'
+  const user = `Ниже — готовый пост. Отредактируй ТОЛЬКО язык.
+
+ИСПРАВЬ:
+1. Ошибки согласования рода, числа и падежа («новый решётка» → «новая решётка»).
+2. Кальки с английского и неуклюжие обороты: «седан‑исполнитель» (executive car) → «представительский седан»; grille — «решётка радиатора»; facelift — «рестайлинг»; «была заменена моделью X» → «её сменила модель X».
+3. Телеграфный стиль: обрывки и перечни через точку с запятой («тираж — N; двигатель — M л.с.; в таком-то году новая решётка») превращай в связные предложения со сказуемым, сохраняя ВСЕ факты и числа.
+4. Склейки слов через дефис, кроме общепринятых («бизнес-класс», «концепт-кар»).
+
+НЕЛЬЗЯ:
+— добавлять новые факты, числа, годы, названия, оценки; убирать факты и числа;
+— менять написание названий: латиницей оставляй ровно так, как в тексте, кириллицей — как в тексте; «Торино» не превращай в «Torino» или «Turin», а новых латинских слов не вводи (программа сверяет их с данными и отклоняет правку);
+— менять заголовки разделов (🏛 ИСТОРИЯ, 🧬 ЭВОЛЮЦИЯ, ⚡ ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ, 🧭 НАСЛЕДИЕ), их порядок и то, что каждый заголовок стоит на отдельной строке;
+— использовать слова «является», «представляет собой», «знаковый», «культовый», «легендарный», «уникальный», а также «первый», «впервые», «самый», «рекорд», «единственный», «лучший» (программа отклоняет текст с ними);
+— делать текст длиннее исходного больше чем на 20% и добавлять «воду».
+Теги <b> и <i> оставь вокруг тех же фактов (если слово изменилось — перенеси тег на новое слово). Другой разметки не добавляй.
+
+ТЕКСТ:
+${draft}
+
+Верни ТОЛЬКО исправленный текст в том же формате: без пояснений, без кавычек вокруг текста.`
+  return [{ role: 'system', content: system }, { role: 'user', content: user }]
+}
+
+// → { story, edited, provider?, note }. generate подменяется в тестах.
+async function editRetroStory(draft, car, grounding, { generate = generateWithProviders, indent = '    ', enabled = RETRO_EDIT } = {}) {
+  const base = fixRetroCalques(draft)
+  if (!enabled) return { story: base, edited: false, note: 'редактор выключен (RETRO_EDIT=0)' }
+  console.log(`${indent}✏️  Редактор: вычитываю язык`)
+  let res
+  try { res = await generate(buildRetroEditMessages(base), car, grounding, { indent }) }
+  catch (e) { return { story: base, edited: false, note: `редактор: ошибка «${e.message}» — остаётся черновик` } }
+  if (!res) return { story: base, edited: false, note: 'редактор не дал годный текст — остаётся черновик' }
+  const cand = fixRetroCalques(fixRetroHeaders(sanitizeStory(res.story)))
+  // К правке те же требования, что к черновику: разделы, потолок длины, кириллица, название модели.
+  const why = retroEditRejectReason(base, cand) || whyNotWellFormed(cand, car)
+  if (why) return { story: base, edited: false, provider: res.provider, note: `правка редактора отклонена (${why}) — остаётся черновик` }
+  if (retroPlain(cand) === retroPlain(base)) return { story: base, edited: false, provider: res.provider, note: 'редактор ничего не изменил' }
+  return { story: cand, edited: true, provider: res.provider, note: 'правка редактора принята' }
+}
 
 // Один кандидат → { skip: причина } или готовый к отправке пост. Дешёвые проверки идут первыми, ИИ — последним.
 async function prepareRetro(cand, opts) {
@@ -2838,11 +2933,21 @@ async function prepareRetro(cand, opts) {
     result = await generateWithProviders(buildRetroMessages(car, dataText), car, grounding, { indent: '    ' })
   }
   if (!result) return { ...meta, skip: 'ни один ИИ-провайдер не дал годный текст (недоступны или не прошли проверку формы/фактов)' }
-  const story = fixRetroHeaders(sanitizeStory(result.story))
-  const caption = buildCaption(car, story, photo.node)
-  const visible = caption.replace(/<[^>]+>/g, '').length
+  const draft = fixRetroHeaders(sanitizeStory(result.story))
+  // Проход-«редактор» — только для текста, который написал ИИ (текст из --story-file уже вычитан автором).
+  let edit = (opts.storyFile || opts.noEdit)
+    ? { story: fixRetroCalques(draft), edited: false, note: opts.storyFile ? 'текст из файла: редактор не нужен' : 'редактор выключен (--no-edit)' }
+    : await editRetroStory(draft, car, grounding)
+  const captionOf = s => { const c = buildCaption(car, s, photo.node); return { caption: c, visible: c.replace(/<[^>]+>/g, '').length } }
+  let { caption, visible } = captionOf(edit.story)
+  // Правка не должна стоить поста: не влезла в подпись Telegram — возвращаем черновик (он влезал бы по тем же правилам длины).
+  if (visible > 1000 && edit.edited) {
+    edit = { story: fixRetroCalques(draft), edited: false, provider: edit.provider, note: `правка редактора отклонена (подпись ${visible} знаков длиннее лимита) — остаётся черновик` };
+    ({ caption, visible } = captionOf(edit.story))
+  }
+  console.log(`    ✏️  ${edit.note}${edit.edited ? ` [${edit.provider}]` : ''}`)
   if (visible > 1000) return { ...meta, skip: `подпись длиннее лимита Telegram (${visible} знаков)` }
-  return { ...meta, car, story, provider: result.provider, caption, visible, node: photo.node, skip: null }
+  return { ...meta, car, story: edit.story, draft, edit, provider: result.provider, caption, visible, node: photo.node, skip: null }
 }
 
 async function runRetro(args) {
@@ -2851,7 +2956,7 @@ async function runRetro(args) {
   const onlySlug = opt('--model')
   const count = Number(opt('--count')) || 1
   const opts = {
-    noAi: args.includes('--no-ai'), ignoreViews: args.includes('--ignore-views') || !!onlySlug, aiTries: { n: 0 },
+    noAi: args.includes('--no-ai'), noEdit: args.includes('--no-edit'), ignoreViews: args.includes('--ignore-views') || !!onlySlug, aiTries: { n: 0 },
     credit: args.includes('--credit') || process.env.RETRO_CREDIT === '1',
     showData: args.includes('--show-data'), storyFile: opt('--story-file'),   // только для разработки (пробный режим)
   }
@@ -2898,9 +3003,11 @@ async function runRetro(args) {
     console.log(`  ✔ ${r.display}: ${wikiInfo}; просмотров/мес: ${r.views} (${r.via}); текста ${r.textLen} зн.; фото в галерее: ${r.photo.total}; кадр: поколение «${r.photo.node.label}» (${r.photo.node.year})`)
     if (r.noAi) { console.log('  (--no-ai: генерацию пропускаю)'); done++; continue }
     if (isDry) {
+      // Что именно исправил редактор: черновик до правки — рядом с итогом (по журналу прогона видно, помог ли он).
+      if (r.edit?.edited) console.log(`\n  ── черновик до редактора (${retroPlain(r.draft).length} зн.) ──\n${r.draft.replace(/<\/?[bi]>/g, '')}`)
       console.log(`\n${'─'.repeat(60)}\n${r.caption.replace(/<a href="[^"]*">(.*?)<\/a>/g, '$1').replace(/<\/?[bi]>/g, '')}\n${'─'.repeat(60)}`)
       console.log(`  фото: ${r.car.imageUrl.split('?')[0]} (поколение «${r.node.label}», ${r.node.year}${r.photo.img.credit?.license ? `; лицензия ${r.photo.img.credit.license}` : ''})`)
-      console.log(`  провайдер: ${r.provider}; подпись ${r.visible}/1024 знаков; строка автора фото в подписи: ${r.car._credit ? 'есть' : 'нет (выключена, включает --credit)'}`)
+      console.log(`  провайдер: ${r.provider}${r.edit?.edited ? ` + редактор ${r.edit.provider}` : ''}; подпись ${r.visible}/1024 знаков; строка автора фото в подписи: ${r.car._credit ? 'есть' : 'нет (выключена, включает --credit)'}`)
       done++; continue
     }
     const sent = await publishToTelegram(r.car, r.story, SECONDARY_CH, r.node)
@@ -3246,7 +3353,8 @@ async function main() {
 }
 
 // Для test-publish-guards.js
-module.exports = { getGraphContext, resolvePageUrl, isClickbaitHeadline, isTrustedEdge, urlSlugWords, scraperNodeId, sameCarNode }
+module.exports = { getGraphContext, resolvePageUrl, isClickbaitHeadline, isTrustedEdge, urlSlugWords, scraperNodeId, sameCarNode,
+  fixRetroCalques, retroNumberTokens, retroEditRejectReason, buildRetroMessages, buildRetroEditMessages, editRetroStory, whyNotWellFormed }
 
 main().catch(e => {
   console.error('[publish-stories] ОШИБКА:', e.message)

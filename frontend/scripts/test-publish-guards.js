@@ -8,20 +8,29 @@
  *  • «Nissan Skyline» 2028 (пост 14.12.2026): слово «skyline» совпало с узлами Skyline GT-R R32/R33/R34, победил первый в массиве,
  *    в подсказку ушла цепочка старой линейки «… → R34 → GT-R R35», модель написала «заменён GT-R R35», ссылка повела на страницу R32;
  *  • «2027 Honda CR-V Hybrid» (пост 22.12.2026): бытовая история «Man Buys New … Pays $1,250 For 10-Year Warranty» принята за новинку;
- *  • ссылка на /model/{id} для узла, который скрайпер создал только в рабочей копии прогона и которого на сайте ещё нет.
+ *  • ссылка на /model/{id} для узла, который скрайпер создал только в рабочей копии прогона и которого на сайте ещё нет;
+ *  • retro-поток (пробный прогон №130, 30.12.2026): в черновике ИИ «новый решётка», «седан‑исполнитель», цифры через точку
+ *    с запятой — язык вычитывает «редактор» (второй вызов ИИ), а решает код: правка принимается, только если сохранила все
+ *    числа и разделы, не раздулась и не принесла «казённых» слов; иначе остаётся черновик.
  */
 const assert = require('assert')
 const fs = require('fs')
 const path = require('path')
 
 process.env.SITE_URL = 'https://site.test'
-const { getGraphContext, resolvePageUrl, isClickbaitHeadline, isTrustedEdge, scraperNodeId } = require('./publish-new-stories.js')
+const {
+  getGraphContext, resolvePageUrl, isClickbaitHeadline, isTrustedEdge, scraperNodeId,
+  fixRetroCalques, retroNumberTokens, retroEditRejectReason, buildRetroMessages, buildRetroEditMessages, editRetroStory, whyNotWellFormed,
+} = require('./publish-new-stories.js')
 
 let passed = 0, failed = 0
 function test(name, fn) {
   try { fn(); passed++; console.log(`  ✓ ${name}`) }
   catch (e) { failed++; console.log(`  ✗ ${name}\n      ${String(e.message).split('\n').join('\n      ')}`) }
 }
+// Асинхронные проверки (редактор вызывает ИИ — здесь подставляется заглушка) идут после синхронных, по очереди.
+const asyncTests = []
+const testAsync = (name, fn) => asyncTests.push({ name, fn })
 const ids = list => list.map(n => n.id)
 
 // ── Синтетический граф линейки Skyline ────────────────────────────────────────
@@ -198,6 +207,147 @@ test('обычные новинки не задеваются (слово «warr
   assert.strictEqual(isClickbaitHeadline({ id: 'cad-ford-mustang-2028', name: '2028 Ford Mustang Raptor', pageUrl: 'https://www.caranddriver.com/ford/mustang-2028' }), false)
 })
 
+// ── Retro: язык рассказа и проход-«редактор» ──────────────────────────────────────────────────────────────────
+// Образец — первый настоящий черновик retro-потока (пробный прогон №130, 30.12.2026, Groq): факты верны, а язык слабый —
+// «новый решётка», «седан‑исполнитель» (executive car), цифры через точку с запятой.
+console.log('\nRetro: язык рассказа и проход-редактор')
+
+const RETRO_DRAFT = `🏛 <b>ИСТОРИЯ</b>
+Alfa Romeo 90 (<i>Type 162A</i>) появился на 1984 Торино Motor Show, разработан Bertone как седан‑исполнитель между Giulietta (nuova) и Alfa 6.
+
+🧬 <b>ЭВОЛЮЦИЯ</b>
+Платформа <i>Alfetta</i> (шасси, задний трансэксл) использовалась в 1984‑1987 гг.; модель была заменена 164 в 1987.
+
+⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>
+<b>56 428</b> автомобилей выпущено за четыре года; базовый двигатель — <i>1.8 I4</i> — <b>120 л.с.</b>; аэродинамика — Cd=0.37; в 1986 г. появился новый решётка; 1985 г. прототип «Station Wagon» от Carrozzeria Marazzi.
+
+🧭 <b>НАСЛЕДИЕ</b>
+Модель сохранила шасси Alfetta, использовала двигатели Alfa 6 и V6 с системой CEM от SPICA, а также дизель VM Motori.`
+
+// То, что должен вернуть хороший редактор: те же факты и числа, но связные предложения и правильный русский.
+const RETRO_GOOD_EDIT = `🏛 <b>ИСТОРИЯ</b>
+Alfa Romeo 90 (<i>Type 162A</i>) дебютировал на Торино Motor Show 1984 года. Ателье Bertone разработало его как представительский седан между Giulietta (nuova) и Alfa 6.
+
+🧬 <b>ЭВОЛЮЦИЯ</b>
+Модель строилась на платформе <i>Alfetta</i> (шасси, задний трансэксл) с 1984 по 1987 год, а в 1987 её сменила 164.
+
+⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>
+За четыре года выпустили <b>56 428</b> автомобилей. Базовый двигатель — <i>1.8 I4</i> мощностью <b>120 л.с.</b>, коэффициент аэродинамического сопротивления — Cd=0.37. В 1986 году машина получила новую решётку радиатора, а в 1985-м Carrozzeria Marazzi построила прототип «Station Wagon».
+
+🧭 <b>НАСЛЕДИЕ</b>
+Модель сохранила шасси Alfetta, использовала двигатели Alfa 6 и V6 с системой CEM от SPICA, а также дизель VM Motori.`
+
+const RETRO_CAR = { brand: 'Alfa Romeo', name: 'Alfa Romeo 90', fullName: 'Alfa Romeo 90', year: 1984, _requireSections: ['🏛', '🧬', '⚡', '🧭'], _maxPlain: 880 }
+
+test('fixRetroCalques: «седан‑исполнитель» → «представительский седан» во всех падежах', () => {
+  const cases = [
+    ['как седан‑исполнитель между', 'как представительский седан между'],
+    ['Седан-исполнитель появился', 'Представительский седан появился'],
+    ['для седана‑исполнителя', 'для представительского седана'],
+    ['к седану‑исполнителю', 'к представительскому седану'],
+    ['с седаном‑исполнителем', 'с представительским седаном'],
+    ['о седане‑исполнителе', 'о представительском седане'],
+    ['седан–исполнитель', 'представительский седан'],     // среднее тире вместо дефиса
+  ]
+  for (const [from, to] of cases) assert.strictEqual(fixRetroCalques(from), to, from)
+})
+test('fixRetroCalques: «исполнительный класс» → «бизнес-класс»; чужие слова не трогает', () => {
+  assert.strictEqual(fixRetroCalques('автомобиль исполнительного класса'), 'автомобиль бизнес-класса')
+  assert.strictEqual(fixRetroCalques('в исполнительном классе'), 'в бизнес-классе')
+  assert.strictEqual(fixRetroCalques('Исполнительный класс'), 'Бизнес-класс')
+  const untouched = 'Седан и исполнительный директор; седан-купе, спортседан-хэтчбек, исполнительность.'
+  assert.strictEqual(fixRetroCalques(untouched), untouched)
+})
+test('retroNumberTokens: «56 428» и «56 428» (неразрывный пробел) — одно число, «0,37» = «0.37»', () => {
+  const a = retroNumberTokens('Выпущено 56 428 штук, Cd = 0,37, 1984‑1987, 120 л.с.')
+  const b = retroNumberTokens('Cd=0.37; 120 л.с.; 56\u00a0428 автомобилей; с 1984 по 1987')
+  assert.deepStrictEqual([...a].sort(), [...b].sort())
+  assert.ok(a.has('56428') && a.has('0.37') && a.has('1984') && a.has('1987') && a.has('120'))
+})
+test('retroEditRejectReason: хорошая правка проходит; тот же текст — тоже', () => {
+  assert.strictEqual(retroEditRejectReason(RETRO_DRAFT, RETRO_GOOD_EDIT), null)
+  assert.strictEqual(retroEditRejectReason(RETRO_DRAFT, RETRO_DRAFT), null)
+})
+test('retroEditRejectReason: потерянное число — отказ', () => {
+  const r = retroEditRejectReason(RETRO_DRAFT, RETRO_GOOD_EDIT.replace('Cd=0.37', 'малый коэффициент'))
+  assert.ok(/потеряны числа: 0\.37/.test(r), r)
+  assert.ok(/потеряны числа: 1985/.test(retroEditRejectReason(RETRO_DRAFT, RETRO_GOOD_EDIT.replace('а в 1985-м Carrozzeria Marazzi построила прототип «Station Wagon»', ''))))
+})
+test('retroEditRejectReason: появившееся число — отказ', () => {
+  const r = retroEditRejectReason(RETRO_DRAFT, RETRO_GOOD_EDIT.replace('За четыре года', 'За четыре года (1990–1993)'))
+  assert.ok(/добавлены числа: 1990, 1993/.test(r), r)
+  assert.ok(/добавлены числа: 150/.test(retroEditRejectReason(RETRO_DRAFT, RETRO_GOOD_EDIT.replace('120 л.с.', '120 л.с. (в турбоверсии 150 л.с.)'))))
+})
+test('retroEditRejectReason: потерян раздел или нарушен порядок — отказ', () => {
+  assert.ok(/разделы/.test(retroEditRejectReason(RETRO_DRAFT, RETRO_GOOD_EDIT.replace('🧭 <b>НАСЛЕДИЕ</b>\n', ''))))
+  const swapped = RETRO_GOOD_EDIT.replace('🏛', '§').replace('🧬', '🏛').replace('§', '🧬')
+  assert.ok(/разделы/.test(retroEditRejectReason(RETRO_DRAFT, swapped)))
+})
+test('retroEditRejectReason: рост длины, сильное сокращение, «казённые» слова — отказ', () => {
+  const longer = RETRO_GOOD_EDIT.replace('<b>56 428</b> автомобилей.', '<b>56 428</b> автомобилей — это немало для седана такого класса и такой непростой судьбы на рынке тех лет, когда спрос на них был непостоянным.')
+  assert.ok(/вырос/.test(retroEditRejectReason(RETRO_DRAFT, longer)), 'рост длины не замечен')
+  const shorter = '🏛 <b>ИСТОРИЯ</b>\nAlfa Romeo 90, 1984.\n🧬 <b>ЭВОЛЮЦИЯ</b>\n1987, 164.\n⚡ <b>ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ</b>\n56 428, 1.8 I4, 120, Cd=0.37, 1986, 1985, V6, 162, 90.\n🧭 <b>НАСЛЕДИЕ</b>\nV6.'
+  assert.ok(/сократился/.test(retroEditRejectReason(RETRO_DRAFT, shorter)))
+  assert.ok(/появилось слово «является»/.test(retroEditRejectReason(RETRO_DRAFT, RETRO_GOOD_EDIT.replace('Модель сохранила', 'Модель является носителем'))))
+  assert.ok(/появилось слово/.test(retroEditRejectReason(RETRO_DRAFT, RETRO_GOOD_EDIT.replace('Модель сохранила', 'Культовая модель сохранила'))))
+})
+test('retroEditRejectReason: слово, которое уже было в черновике, правке не вменяется', () => {
+  const withWord = RETRO_DRAFT.replace('Модель сохранила', 'Эта модель является носителем и сохранила')
+  assert.strictEqual(retroEditRejectReason(withWord, withWord.replace('Платформа', 'Основа — платформа')), null)
+})
+test('подсказки: у рассказа правила языка и объём 70–100 слов; у редактора — черновик дословно и все четыре раздела', () => {
+  const sys = buildRetroMessages({ brand: 'Alfa Romeo', name: 'Alfa Romeo 90', year: 1984 }, 'ДАННЫЕ: тест')
+  const text = sys.map(m => m.content).join('\n')
+  for (const must of ['от 70 до 100 слов', 'решётка радиатора', 'согласуй', '🏛 ИСТОРИЯ', '🧭 НАСЛЕДИЕ', 'ДАННЫЕ: тест']) assert.ok(text.includes(must), `в подсказке нет: ${must}`)
+  assert.ok(!text.includes('склеивать их в «единый рассказ» не нужно'), 'осталась старая установка «короткий блок фактов»')
+  const ed = buildRetroEditMessages(RETRO_DRAFT).map(m => m.content).join('\n')
+  for (const must of [RETRO_DRAFT, '🏛 ИСТОРИЯ', '🧬 ЭВОЛЮЦИЯ', '⚡ ЧТО ДЕЛАЕТ ЕЁ ОСОБЕННОЙ', '🧭 НАСЛЕДИЕ', 'ТОЛЬКО язык']) assert.ok(ed.includes(must), `в подсказке редактора нет: ${must}`)
+  // Примеры в подсказке — обезличенные: числа образца не должны подсказываться модели как «факты».
+  const edInstr = ed.replace(RETRO_DRAFT, '')
+  for (const leak of ['56 428', 'Cd=0.37', ' 164', '1986', '120 л.с.']) assert.ok(!edInstr.includes(leak), `в подсказке редактора остался пример с реальным числом: ${leak}`)
+})
+test('образцы: и черновик, и хорошая правка — годный по форме текст', () => {
+  assert.strictEqual(whyNotWellFormed(RETRO_DRAFT, RETRO_CAR), null)
+  assert.strictEqual(whyNotWellFormed(RETRO_GOOD_EDIT, RETRO_CAR), null)
+})
+
+const stub = story => { const calls = []; const fn = async (...a) => { calls.push(a); if (story instanceof Error) throw story; return story === null ? null : { story, provider: 'stub' } }; fn.calls = calls; return fn }
+testAsync('editRetroStory: хорошая правка принята, кальки убраны, вызов один', async () => {
+  const gen = stub(RETRO_GOOD_EDIT)
+  const r = await editRetroStory(RETRO_DRAFT, RETRO_CAR, {}, { generate: gen, enabled: true })
+  assert.strictEqual(r.edited, true, r.note)
+  assert.strictEqual(r.provider, 'stub')
+  assert.ok(r.story.includes('представительский седан') && !/исполнител/.test(r.story) && r.story.includes('решётку радиатора'))
+  assert.strictEqual(gen.calls.length, 1)
+  assert.ok(gen.calls[0][0].some(m => m.content.includes('Alfa Romeo 90 (<i>Type 162A</i>) появился')), 'редактору передан не черновик')
+})
+testAsync('editRetroStory: правка со сменой чисел отклонена — остаётся черновик (с исправленной калькой)', async () => {
+  const r = await editRetroStory(RETRO_DRAFT, RETRO_CAR, {}, { generate: stub(RETRO_GOOD_EDIT.replace('56 428', '56 000')), enabled: true })
+  assert.strictEqual(r.edited, false)
+  assert.ok(/отклонена \(потеряны числа: 56428\)/.test(r.note), r.note)
+  assert.ok(r.story.includes('представительский седан') && r.story.includes('новый решётка'), 'остался не черновик')
+})
+testAsync('editRetroStory: правка не прошла проверку формы (цепочка слов через дефис) — остаётся черновик', async () => {
+  const r = await editRetroStory(RETRO_DRAFT, RETRO_CAR, {}, { generate: stub(RETRO_GOOD_EDIT.replace('представительский седан', 'седан-бизнес-класса')), enabled: true })
+  assert.strictEqual(r.edited, false)
+  assert.ok(/бессмыслица через дефис/.test(r.note), r.note)
+})
+testAsync('editRetroStory: провайдеры не ответили / бросили ошибку — остаётся черновик', async () => {
+  const a = await editRetroStory(RETRO_DRAFT, RETRO_CAR, {}, { generate: stub(null), enabled: true })
+  assert.strictEqual(a.edited, false); assert.ok(/не дал годный текст/.test(a.note))
+  const b = await editRetroStory(RETRO_DRAFT, RETRO_CAR, {}, { generate: stub(new Error('сеть упала')), enabled: true })
+  assert.strictEqual(b.edited, false); assert.ok(/ошибка «сеть упала»/.test(b.note))
+  assert.ok(a.story.includes('представительский седан'))
+})
+testAsync('editRetroStory: редактор вернул тот же текст — «ничего не изменил»; выключатель не вызывает ИИ', async () => {
+  const same = await editRetroStory(RETRO_DRAFT, RETRO_CAR, {}, { generate: stub(RETRO_DRAFT), enabled: true })
+  assert.strictEqual(same.edited, false); assert.ok(/ничего не изменил/.test(same.note), same.note)
+  const gen = stub(RETRO_GOOD_EDIT)
+  const off = await editRetroStory(RETRO_DRAFT, RETRO_CAR, {}, { generate: gen, enabled: false })
+  assert.strictEqual(off.edited, false); assert.strictEqual(gen.calls.length, 0)
+  assert.ok(/выключен/.test(off.note) && off.story.includes('представительский седан'))
+})
+
 console.log('\nНастоящие данные (без утверждений о конкретных моделях)')
 
 test('getGraphContext отрабатывает на всех машинах из latest-cars.json; цепочки не уходят в бесконечность', () => {
@@ -218,5 +368,12 @@ test('getGraphContext отрабатывает на всех машинах из
   console.log(`      машин: ${cars.length}, с найденным узлом: ${matched}`)
 })
 
-console.log(`\n${failed ? '✗ ПРОВАЛ' : '✓ Всё в порядке'}: пройдено ${passed}, провалено ${failed}`)
-process.exit(failed ? 1 : 0)
+;(async () => {
+  console.log('\nRetro: проход-редактор с заглушкой вместо ИИ')
+  for (const { name, fn } of asyncTests) {
+    try { await fn(); passed++; console.log(`  ✓ ${name}`) }
+    catch (e) { failed++; console.log(`  ✗ ${name}\n      ${String(e.message).split('\n').join('\n      ')}`) }
+  }
+  console.log(`\n${failed ? '✗ ПРОВАЛ' : '✓ Всё в порядке'}: пройдено ${passed}, провалено ${failed}`)
+  process.exit(failed ? 1 : 0)
+})()
