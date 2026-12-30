@@ -115,32 +115,56 @@ def brand_color(slug: str) -> tuple:
 
 
 # ── Выбор лучшего фото ───────────────────────────────────────────────────────
+
+# Ракурс 3/4 — наиболее выразительный для скетча
+THREEQUARTER_KEYWORDS = [
+    "front left", "front right", "front_left", "front_right",
+    "frontleft", "frontright", "three quarter", "three-quarter",
+    "three_quarter", "3/4", "3-4", "3_4",
+    "fl ", " fl_", "_fl_", "fr ", " fr_", "_fr_",
+]
 FRONT_KEYWORDS = ["front", "_front", "front_", "front-", "-front"]
-REAR_KEYWORDS  = ["rear", "back", "_rear", "rear_", "-rear", "rear-"]
+REAR_KEYWORDS  = [
+    "rear", "back", "behind", "_rear", "rear_", "-rear", "rear-",
+    "rl ", " rl_", "_rl_", "rr ", " rr_", "_rr_",
+]
+
+
+def _angle_score(title: str) -> int:
+    """Возвращает приоритет ракурса: 3 = 3/4 фронт, 2 = фронт, 1 = нейтральный, 0 = задний."""
+    t = title.lower()
+    if any(k in t for k in REAR_KEYWORDS):
+        return 0
+    if any(k in t for k in THREEQUARTER_KEYWORDS):
+        return 3
+    if any(k in t for k in FRONT_KEYWORDS):
+        return 2
+    return 1
 
 
 def pick_best_image(images: list) -> dict:
-    """Выбирает лучшее фото: предпочтение фронту, избегаем заднего ракурса."""
+    """Выбирает фото с лучшим ракурсом 3/4 спереди.
+
+    Приоритет: 3/4 фронт > фронт > нейтральный > задний.
+    Внутри одного уровня — соотношение ближе к 1.8:1 (типичный 3/4-снимок).
+    """
     if not images:
         return None
-    front_imgs = []
-    other_imgs = []
-    for img in images:
-        t = img.get("title", "").lower()
-        if any(k in t for k in REAR_KEYWORDS):
-            continue  # пропускаем задние
-        if any(k in t for k in FRONT_KEYWORDS):
-            front_imgs.append(img)
-        else:
-            other_imgs.append(img)
-    # Приоритет: front → остальные не-задние → первое фото вообще
-    candidates = front_imgs or other_imgs or images
-    # Из кандидатов выбираем с наилучшим соотношением (ближе к 2:1)
-    def ratio_score(img):
-        w, h = img.get("w", 1), img.get("h", 1)
+
+    def sort_key(img):
+        angle = _angle_score(img.get("title", ""))
+        w, h = img.get("w", 1280), img.get("h", 720)
         ratio = w / max(h, 1)
-        return abs(ratio - 2.0)  # чем ближе к 2:1 — тем лучше
-    return min(candidates, key=ratio_score)
+        ratio_penalty = abs(ratio - 1.8)  # 1.8:1 — идеальный 3/4-ракурс
+        return (-angle, ratio_penalty)   # сначала лучший угол, потом ближе к 1.8:1
+
+    ranked = sorted(images, key=sort_key)
+    # Если лучшее — задний ракурс, всё же берём первое из не-задних (или первое вообще)
+    best = ranked[0]
+    if _angle_score(best.get("title", "")) == 0:
+        non_rear = [img for img in images if _angle_score(img.get("title", "")) > 0]
+        return non_rear[0] if non_rear else images[0]
+    return best
 
 
 # ── Алгоритм скетча ──────────────────────────────────────────────────────────
