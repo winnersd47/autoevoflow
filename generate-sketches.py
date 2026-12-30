@@ -3,20 +3,26 @@
 
 Читает: frontend/public/data/gallery/*.json
 Пишет: frontend/public/images/sketches/[slug].png (640px wide)
+Создаёт gallery JSON если его нет (поиск на Wikimedia Commons).
 
 Запуск:
   python generate-sketches.py               # все модели
   python generate-sketches.py --slug bmw-m1 # одна модель
   python generate-sketches.py --limit 20    # первые 20
   python generate-sketches.py --force       # перезаписать существующие
+  python generate-sketches.py --no-search   # не искать фото если нет gallery
 
 Требования: pip install pillow numpy
 """
 import argparse
+import datetime
+import hashlib
 import json
 import pathlib
+import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from io import BytesIO
 
@@ -34,10 +40,135 @@ CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 # ── HTTP ──────────────────────────────────────────────────────────────────────
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0",
+    "User-Agent": "AutoEvoFlow/1.0 (https://autoevo.agc-flow.online; gallery-bot)",
     "Referer":    "https://en.wikipedia.org/",
 }
-RATE_LIMIT = 1.2  # сек между запросами к Wikimedia
+RATE_LIMIT = 1.5  # сек между запросами к Wikimedia
+
+# ── Wikimedia Commons поиск ───────────────────────────────────────────────────
+WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
+ALLOWED_LICENSE_KEYS = ("cc by", "cc-by", "cc0", "public domain")
+
+
+def slug_to_name(slug: str) -> str:
+    """'toyota-camry-v90' → 'Toyota Camry V90' (3 буквы и меньше — CAPS)"""
+    return " ".join(
+        w.upper() if len(w) <= 3 else w.capitalize()
+        for w in slug.replace("-", " ").split()
+    )
+
+
+def _api_get(params: dict) -> dict:
+    url = WIKIMEDIA_API + "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read())
+
+
+def search_commons_images(slug: str, max_results: int = 20) -> list:
+    """Ищет CC BY/SA фото на Wikimedia Commons.
+
+    Шаг 1 — allimages по префиксу названия (получаем имена файлов).
+    Шаг 2 — imageinfo batch (получаем thumburl 1280px + extmetadata).
+    Возвращает список в формате gallery JSON (совместим с fill-gallery-commons.js).
+    """
+    name = slug_to_name(slug)
+    name_parts = name.split(maxsplit=1)
+    gen_label = name_parts[1] if len(name_parts) > 1 else name_parts[0]
+
+    # Шаг 1: список имён файлов через allimages
+    raw = _api_get({
+        "action": "query", "list": "allimages", "format": "json",
+        "aifrom": name, "ailimit": max_results,
+        "aiprop": "url",
+    })
+    time.sleep(0.5)
+
+    all_imgs = raw.get("query", {}).get("allimages", [])
+    # Фильтр: имя файла должно содержать все слова названия
+    name_words = name.lower().split()
+    file_names = []
+    for img in all_imgs:
+        fn = img.get("name", "")
+        if all(w in fn.lower() for w in name_words):
+            file_names.append("File:" + fn)
+    if not file_names:
+        file_names = ["File:" + img.get("name", "") for img in all_imgs]
+    if not file_names:
+        return []
+
+    # Шаг 2: imageinfo batch — thumburl + метаданные
+    info = _api_get({
+        "action": "query", "format": "json",
+        "titles": "|".join(file_names[:20]),
+        "prop": "imageinfo",
+        "iiprop": "url|size|extmetadata",
+        "iiurlwidth": "1280",
+    })
+    time.sleep(0.5)
+
+    images = []
+    for page in info.get("query", {}).get("pages", {}).values():
+        ii = (page.get("imageinfo") or [{}])[0]
+        if not ii:
+            continue
+
+        meta = ii.get("extmetadata", {})
+        lic = meta.get("LicenseShortName", {}).get("value", "").lower()
+        if not any(k in lic for k in ALLOWED_LICENSE_KEYS):
+            continue
+
+        thumb_url = ii.get("thumburl", "")
+        if not thumb_url:
+            continue
+
+        w = ii.get("thumbwidth") or 0
+        h = ii.get("thumbheight") or 0
+        if not w or not h:
+            continue
+
+        raw_title = page.get("title", "File:").replace("File:", "")
+        title = re.sub(r"\.[a-z]{2,4}$", "", raw_title.replace("_", " "), flags=re.IGNORECASE)
+        page_url = (
+            "https://commons.wikimedia.org/wiki/"
+            + urllib.parse.quote(page["title"].replace(" ", "_"), safe=":/")
+        )
+        artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip() or "Unknown"
+        lic_full = meta.get("LicenseShortName", {}).get("value", "")
+        lic_url  = meta.get("LicenseUrl", {}).get("value", "")
+        img_id   = "commons-" + hashlib.md5(page_url.encode()).hexdigest()[:12]
+
+        images.append({
+            "id":       img_id,
+            "gen":      slug,
+            "genLabel": gen_label,
+            "url":      thumb_url,
+            "full":     ii.get("url", ""),
+            "w":        w,
+            "h":        h,
+            "title":    title,
+            "credit":   {
+                "author":     artist,
+                "license":    lic_full,
+                "licenseUrl": lic_url,
+                "pageUrl":    page_url,
+            },
+        })
+
+    return images
+
+
+def create_gallery_json(slug: str, images: list) -> pathlib.Path:
+    """Создаёт gallery JSON в том же формате что fill-gallery-commons.js."""
+    gallery_path = GALLERY_DIR / f"{slug}.json"
+    data = {
+        "v":           1,
+        "slug":        slug,
+        "generatedAt": datetime.datetime.utcnow().isoformat() + "Z",
+        "images":      images,
+    }
+    gallery_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return gallery_path
 
 # ── Цвета марок ──────────────────────────────────────────────────────────────
 BRAND_COLORS = {
@@ -222,15 +353,27 @@ def download_image(url: str, cache_path: pathlib.Path) -> Image.Image:
 
 # ── Основной цикл ─────────────────────────────────────────────────────────────
 
-def process_one(slug: str, force: bool = False) -> str:
-    """Обрабатывает одну модель. Возвращает статус: 'ok' | 'skip' | 'error:<msg>'"""
+def process_one(slug: str, force: bool = False, search: bool = True) -> str:
+    """Обрабатывает одну модель. Возвращает статус: 'ok' | 'skip' | 'found+ok' | 'error:<msg>'"""
     out_path = OUT_DIR / f"{slug}.png"
     if out_path.exists() and not force:
         return "skip"
 
     gallery_path = GALLERY_DIR / f"{slug}.json"
+    found_on_commons = False
+
     if not gallery_path.exists():
-        return "error:no gallery file"
+        if not search:
+            return "error:no gallery file"
+        # Автопоиск на Commons
+        try:
+            images = search_commons_images(slug)
+        except Exception as ex:
+            return f"error:commons-search:{ex}"
+        if not images:
+            return "error:commons-empty"
+        create_gallery_json(slug, images)
+        found_on_commons = True
 
     data = json.loads(gallery_path.read_text("utf-8"))
     images = data.get("images", [])
@@ -261,15 +404,16 @@ def process_one(slug: str, force: bool = False) -> str:
         return f"error:sketch:{ex}"
 
     save_sketch(sketch, out_path)
-    return "ok"
+    return "found+ok" if found_on_commons else "ok"
 
 
 def main():
     parser = argparse.ArgumentParser(description="Generate neon sketches for AutoEvoFlow models")
-    parser.add_argument("--slug",  help="Process single model by slug")
-    parser.add_argument("--limit", type=int, help="Max models to process")
-    parser.add_argument("--force", action="store_true", help="Overwrite existing sketches")
-    parser.add_argument("--dry-run", action="store_true", help="Show what would be processed, no downloads")
+    parser.add_argument("--slug",      help="Process single model by slug")
+    parser.add_argument("--limit",     type=int, help="Max models to process")
+    parser.add_argument("--force",     action="store_true", help="Overwrite existing sketches")
+    parser.add_argument("--dry-run",   action="store_true", help="Show what would be processed, no downloads")
+    parser.add_argument("--no-search", action="store_true", help="Skip Commons auto-search for missing galleries")
     args = parser.parse_args()
 
     if args.slug:
@@ -281,10 +425,12 @@ def main():
         slugs = slugs[:args.limit]
 
     total = len(slugs)
-    ok = skip = errors = 0
+    ok = skip = errors = found = 0
 
     print(f"AutoEvoFlow Sketch Generator — {total} моделей")
     print(f"Output: {OUT_DIR}")
+    if not args.no_search:
+        print("Commons-поиск: включён (--no-search чтобы отключить)")
     print()
 
     for i, slug in enumerate(slugs, 1):
@@ -292,11 +438,13 @@ def main():
         prefix = f"[{i:3d}/{total}]"
 
         if args.dry_run:
-            exists = "✓" if out_path.exists() else "·"
-            print(f"{prefix} {exists} {slug}")
+            has_gallery = (GALLERY_DIR / f"{slug}.json").exists()
+            has_sketch  = out_path.exists()
+            mark = "✓" if has_sketch else ("G" if has_gallery else "?")
+            print(f"{prefix} {mark} {slug}")
             continue
 
-        status = process_one(slug, force=args.force)
+        status = process_one(slug, force=args.force, search=not args.no_search)
 
         if status == "skip":
             skip += 1
@@ -305,13 +453,20 @@ def main():
         elif status == "ok":
             ok += 1
             color = brand_color(slug)
-            print(f"{prefix} OK  {slug}  rgb{color}")
+            print(f"{prefix} OK   {slug}  rgb{color}")
+        elif status == "found+ok":
+            ok += 1
+            found += 1
+            color = brand_color(slug)
+            print(f"{prefix} FIND {slug}  rgb{color}  ← gallery создан из Commons")
         else:
             errors += 1
-            print(f"{prefix} ERR {slug}: {status}", file=sys.stderr)
+            print(f"{prefix} ERR  {slug}: {status}", file=sys.stderr)
 
     print()
-    print(f"Готово: {ok} новых, {skip} пропущено, {errors} ошибок")
+    if found:
+        print(f"Найдено на Commons: {found} новых gallery JSON")
+    print(f"Готово: {ok} новых скетчей, {skip} пропущено, {errors} ошибок")
 
 
 if __name__ == "__main__":
