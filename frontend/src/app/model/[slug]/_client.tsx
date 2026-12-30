@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ChevronLeft, Network, BarChart3, Layers, Info, Sparkles, Gamepad2 } from "lucide-react";
+import { ChevronLeft, Network, BarChart3, Layers, Info, Sparkles, MessagesSquare, Gamepad2 } from "lucide-react";
 import { useModel, useModelGenerations, useModelEvolution, useAnalysis } from "@/lib/api";
 import { useDemoModel } from "@/lib/demo-data";
 import { useLocale } from "@/contexts/LocaleContext";
@@ -39,6 +39,86 @@ function humanizeTag(value: string | undefined | null, isRu: boolean): string {
   const key = value.toLowerCase();
   if (isRu && TAG_RU[key]) return TAG_RU[key];
   return value.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+}
+
+// ─── NFT Sketch Card ──────────────────────────────────────────────────────────
+
+const NFT_RARITY: Array<{ tags: string[]; segments: string[]; label: string; labelRu: string; clr: string; glow: string }> = [
+  { tags: ['hypercar','formula','f1','lmp','dtm','race-car'], segments: [], label: 'LEGENDARY', labelRu: 'Легендарный', clr: '#f59e0b', glow: '0 0 32px rgba(245,158,11,0.6)' },
+  { tags: ['classic','rally','supercar','sports_car'], segments: ['sports'], label: 'EPIC', labelRu: 'Эпический', clr: '#a855f7', glow: '0 0 32px rgba(168,85,247,0.5)' },
+  { tags: ['turbo','coupe','sport_coupe','roadster'], segments: ['premium'], label: 'RARE', labelRu: 'Редкий', clr: '#3b82f6', glow: '0 0 32px rgba(59,130,246,0.4)' },
+];
+
+function getNftRarity(tags: string[] = [], segment = '', bodyType = '') {
+  const all = [...tags, segment, bodyType].map(s => s?.toLowerCase?.() ?? '');
+  for (const tier of NFT_RARITY) {
+    if (tier.tags.some(t => all.includes(t)) || tier.segments.some(s => all.includes(s))) return tier;
+  }
+  return { label: 'COMMON', labelRu: 'Обычный', clr: '#6b7280', glow: '0 0 16px rgba(107,114,128,0.3)' };
+}
+
+function NftSketchCard({ slug, model, isRu }: { slug: string; model: { tags?: string[]; segment?: string; bodyType?: string; fullName?: string; name?: string; brand?: { name?: string } }; isRu: boolean }) {
+  const rarity = getNftRarity(model.tags, model.segment, model.bodyType);
+  const displayName = model.fullName ?? `${model.brand?.name ?? ''} ${model.name ?? ''}`.trim();
+  const mintLabel = isRu ? 'Минт NFT' : 'Mint NFT';
+  const collectionLabel = isRu ? 'Genesis Collection' : 'Genesis Collection';
+  const comingSoonLabel = isRu ? 'Скоро' : 'Coming soon';
+
+  return (
+    <div className="hidden md:flex flex-shrink-0 items-center justify-center">
+      <div className="relative group" style={{ width: 280 }}>
+        {/* Outer glow matching rarity */}
+        <div className="absolute -inset-2 rounded-2xl opacity-60 blur-xl transition-opacity group-hover:opacity-90"
+          style={{ background: rarity.clr, opacity: 0.18 }} />
+
+        {/* Card */}
+        <div className="relative rounded-2xl overflow-hidden border"
+          style={{ borderColor: rarity.clr + '55', boxShadow: rarity.glow, background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(12px)' }}>
+
+          {/* Artwork */}
+          <div className="relative bg-black overflow-hidden" style={{ height: 180 }}>
+            <img
+              src={`/images/sketches/${slug}.png`}
+              alt={displayName}
+              className="w-full h-full object-cover"
+              style={{ mixBlendMode: 'screen', opacity: 0.9 }}
+              onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+            />
+            {/* Rarity badge */}
+            <div className="absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-black tracking-widest"
+              style={{ background: rarity.clr + '22', border: `1px solid ${rarity.clr}88`, color: rarity.clr }}>
+              {isRu ? rarity.labelRu : rarity.label}
+            </div>
+            {/* Top label */}
+            <div className="absolute top-2 left-2 text-[9px] font-bold tracking-widest opacity-50 text-white uppercase">
+              {collectionLabel}
+            </div>
+          </div>
+
+          {/* Metadata strip */}
+          <div className="px-4 py-3 flex flex-col gap-2" style={{ borderTop: `1px solid ${rarity.clr}33` }}>
+            <div>
+              <div className="text-[10px] text-gray-500 uppercase tracking-widest">AutoEvoFlow</div>
+              <div className="text-sm font-bold text-white leading-tight">{displayName}</div>
+            </div>
+
+            {/* Price + CTA */}
+            <div className="flex items-center justify-between mt-1">
+              <div>
+                <div className="text-[9px] text-gray-500 uppercase tracking-wider">{comingSoonLabel}</div>
+                <div className="text-base font-black" style={{ color: rarity.clr }}>NFT</div>
+              </div>
+              <button
+                className="px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide cursor-default"
+                style={{ background: rarity.clr + '22', border: `1px solid ${rarity.clr}66`, color: rarity.clr }}>
+                {mintLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 // ─── Spec Table ───────────────────────────────────────────────────────────────
@@ -117,20 +197,6 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
       >
         <div className="absolute inset-0 bg-gradient-radial from-primary/5 via-transparent to-transparent" />
 
-        {/* Neon sketch — black bg becomes transparent via screen blend */}
-        <div
-          className="absolute inset-y-0 right-0 w-[480px] overflow-hidden pointer-events-none select-none hidden md:block"
-          aria-hidden="true"
-        >
-          <img
-            src={`/images/sketches/${slug}.png`}
-            alt=""
-            className="absolute right-0 top-1/2 -translate-y-1/2 h-[130%] w-auto max-w-none"
-            style={{ mixBlendMode: "screen", opacity: 0.55 }}
-            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
-          />
-        </div>
-
         <div className="relative max-w-7xl mx-auto px-6">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-text-muted mb-6">
@@ -147,8 +213,9 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
             <span className="text-text-primary">{model.name}</span>
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-end gap-6">
-            <div className="flex-1">
+          <div className="flex flex-col md:flex-row md:items-center gap-10">
+            {/* ── Left: model info ── */}
+            <div className="flex-1 min-w-0">
               <div className="flex items-center gap-3 mb-3">
                 <span className="badge-primary">{humanizeTag(model.bodyType, isRu)}</span>
                 <span className="badge-surface">{humanizeTag(model.segment, isRu)}</span>
@@ -160,31 +227,28 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
                 )}
                 {model.name}
               </h1>
-              <p className="text-text-secondary mt-3 max-w-2xl">{model.description}</p>
+              <p className="text-text-secondary mt-3 max-w-xl">{model.description}</p>
+
+              <div className="flex gap-6 mt-6 text-center">
+                <div>
+                  <div className="font-display text-3xl font-bold text-primary">{model.startYear}</div>
+                  <div className="text-xs text-text-muted">{t("model.introduced")}</div>
+                </div>
+                {model.endYear && (
+                  <div>
+                    <div className="font-display text-3xl font-bold text-gold">{model.endYear}</div>
+                    <div className="text-xs text-text-muted">{t("model.ended")}</div>
+                  </div>
+                )}
+                <div>
+                  <div className="font-display text-3xl font-bold text-success">{model.generationCount}</div>
+                  <div className="text-xs text-text-muted">{t("model.generationsLabel")}</div>
+                </div>
+              </div>
             </div>
 
-            <div className="flex gap-4 text-center">
-              <div>
-                <div className="font-display text-3xl font-bold text-primary">
-                  {model.startYear}
-                </div>
-                <div className="text-xs text-text-muted">{t("model.introduced")}</div>
-              </div>
-              {model.endYear && (
-                <div>
-                  <div className="font-display text-3xl font-bold text-gold">
-                    {model.endYear}
-                  </div>
-                  <div className="text-xs text-text-muted">{t("model.ended")}</div>
-                </div>
-              )}
-              <div>
-                <div className="font-display text-3xl font-bold text-success">
-                  {model.generationCount}
-                </div>
-                <div className="text-xs text-text-muted">{t("model.generationsLabel")}</div>
-              </div>
-            </div>
+            {/* ── Right: NFT Card ── */}
+            <NftSketchCard slug={slug} model={model} isRu={isRu} />
           </div>
         </div>
       </motion.section>
@@ -207,6 +271,15 @@ export default function ModelPage({ params }: { params: { slug: string } }) {
                 {tab.label}
               </button>
             ))}
+            {/* Обсуждение этой модели в сообществе (темы, привязанные к модели, из всех каналов) */}
+            <Link
+              href={`/community/all?model=${encodeURIComponent(slug)}`}
+              className="ml-auto flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-text-secondary
+                hover:text-text-primary hover:bg-white/5 transition-all duration-200"
+            >
+              <MessagesSquare className="w-4 h-4" />
+              {t("model.discuss")}
+            </Link>
           </div>
         </div>
       </div>
